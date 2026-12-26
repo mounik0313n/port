@@ -1,0 +1,67 @@
+import { content as c } from "@/lib/content";
+import { abs, blogPosts, caseStudies, siteUrl } from "@/lib/seo";
+
+// Concise profile for AI assistants and answer engines (llmstxt.org convention:
+// H1, blockquote summary, short notes, then sections of links).
+export const dynamic = "force-static";
+
+const link = (label: string, url: string | undefined, note?: string) =>
+  url ? `- [${label}](${url})${note ? `: ${note}` : ""}` : `- ${label}${note ? `: ${note}` : ""}`;
+
+/** Drops omitted (null) lines and collapses repeated blank lines. */
+function tidy(lines: (string | null)[]) {
+  return lines
+    .filter((l): l is string => l !== null)
+    .filter((l, i, a) => l !== "" || a[i - 1] !== "")
+    .join("\n");
+}
+
+export function GET() {
+  const base = siteUrl(c);
+  const cases = caseStudies(c);
+  const posts = blogPosts(c);
+  const lines: (string | null)[] = [
+    `# ${c.profile.name}`,
+    "",
+    `> ${c.meta.description}`,
+    "",
+    c.profile.intro,
+    "",
+    `- Role: ${c.profile.role}`,
+    `- Location: ${c.profile.location}`,
+    c.profile.availabilityText ? `- Availability: ${c.profile.availabilityText}` : null,
+    c.stats.length ? `- At a glance: ${c.stats.map((s) => `${s.value} ${s.label}`).join(", ")}` : null,
+    c.experience.length
+      ? `- Experience: ${c.experience.map((x) => `${x.role} at ${x.company} (${x.period})`).join("; ")}`
+      : null,
+    c.education[0] ? `- Education: ${c.education[0].degree}, ${c.education[0].school} (${c.education[0].period})` : null,
+    "",
+    "## Profile",
+    link("Portfolio", `${base}/`, "one-page portfolio with experience, projects, research and awards"),
+    link("CV (PDF)", abs(c, c.profile.cv)),
+    link("LinkedIn", c.profile.linkedin),
+    link("GitHub", c.profile.github),
+    c.profile.email ? link("Email", `mailto:${c.profile.email}`) : null,
+    "",
+    "## Publications",
+    ...c.publications.map((p) => link(p.title, p.link || undefined, `${p.publisher}, ${p.series}`)),
+    "",
+    "## Featured projects",
+    ...c.projects
+      .filter((p) => p.featured)
+      .map((p) => link(p.title, p.demo || p.github || undefined, p.summary)),
+    ...(cases.length ? ["", "## Case studies", ...cases.map((x) => link(x.title, x.url, x.summary))] : []),
+    ...(posts.length ? ["", "## Blog", ...posts.map((x) => link(x.title, x.url, x.summary))] : []),
+    "",
+    "## Awards",
+    ...c.achievements.map((a) => `- ${a.title}, ${a.event} (${a.date})`),
+    "",
+    "## Optional",
+    link("Full profile (plain text)", `${base}/llms-full.txt`, "every role, project, publication, award, post and FAQ answer"),
+    link("Sitemap", `${base}/sitemap.xml`),
+    "",
+  ];
+  return new Response(tidy(lines), {
+    headers: { "Content-Type": "text/plain; charset=utf-8" },
+  });
+}

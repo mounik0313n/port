@@ -1,0 +1,1450 @@
+{
+  "meta": {
+    "title": "Mounik Prasad Javvaji · AI & Data Engineer",
+    "description": "AI and Data Engineer building generative-AI systems, analytics platforms and real-time telemetry dashboards. Indian Army research intern, World Robotics Championship medallist, published in Springer Nature and CRC Press.",
+    "url": "https://mounikprasadjavvaji.vercel.app",
+    "keywords": [
+      "Mounik Prasad Javvaji",
+      "Mounik Prasad",
+      "Javvaji Mounik Prasad",
+      "AI Engineer India",
+      "Data Engineer India",
+      "Forward Deployed Engineer",
+      "Generative AI Engineer",
+      "LLM Engineer AWS Bedrock",
+      "RAG and AI agents",
+      "Power BI and SQL analytics",
+      "VTOL telemetry dashboards",
+      "Indian Army research intern",
+      "Springer Nature author",
+      "CRC Press book chapter",
+      "TECHNOXIAN World Robotics Championship gold",
+      "Lovely Professional University CSE AI",
+      "Andhra Pradesh"
+    ],
+    "locale": "en_IN",
+    "languages": [
+      "English",
+      "Hindi",
+      "Telugu"
+    ],
+    "themeColor": "#e7e6e3",
+    "twitterHandle": "",
+    "googleVerification": "",
+    "bingVerification": "",
+    "ogImage": "",
+    "sameAs": []
+  },
+  "profile": {
+    "name": "Mounik Prasad Javvaji",
+    "shortName": "Mounik",
+    "brand": "MOUNIK.AI",
+    "role": "AI & Data Engineer",
+    "taglines": [
+      "Forward-deployed AI engineering",
+      "Generative AI & agents",
+      "Data pipelines & analytics",
+      "Defence & VTOL telemetry",
+      "Published researcher"
+    ],
+    "intro": "I build AI and data systems that hold up in the real world: LLM pipelines on AWS Bedrock, SQL and Power BI analytics, and telemetry dashboards for VTOL and defence programmes, recognised by the Indian Army (11 Corps Zone).",
+    "location": "Andhra Pradesh, India",
+    "email": "mounik0313n@gmail.com",
+    "phone": "+91 8500845500",
+    "showPhone": false,
+    "portrait": "/media/portrait.jpg",
+    "cv": "/cv/Mounik_Prasad_Javvaji_CV.pdf",
+    "available": true,
+    "availabilityText": "Open to FDE, AI & data roles · on-site, hybrid, remote",
+    "github": "https://github.com/mounik0313n",
+    "linkedin": "https://www.linkedin.com/in/javvaji-mounik-prasad/",
+    "portraitMono": "/media/portrait-mono.jpg"
+  },
+  "themes": [
+    {
+      "name": "Ember",
+      "accent": "#e2552c",
+      "accent2": "#9a2f12"
+    },
+    {
+      "name": "Cobalt",
+      "accent": "#2f5bff",
+      "accent2": "#1730a8"
+    },
+    {
+      "name": "Jade",
+      "accent": "#0f9f7a",
+      "accent2": "#065c46"
+    },
+    {
+      "name": "Violet",
+      "accent": "#7c4dff",
+      "accent2": "#4421b0"
+    },
+    {
+      "name": "Crimson",
+      "accent": "#e11d48",
+      "accent2": "#8f0f2c"
+    },
+    {
+      "name": "Teal",
+      "accent": "#0891b2",
+      "accent2": "#0b5a6e"
+    }
+  ],
+  "announcement": {
+    "enabled": true,
+    "text": "Certificate of Appreciation from the Indian Army, 11 Corps Zone",
+    "link": "#experience",
+    "linkLabel": "Read the story"
+  },
+  "stats": [
+    {
+      "value": "4",
+      "label": "Internships"
+    },
+    {
+      "value": "3",
+      "label": "Publications"
+    },
+    {
+      "value": "14+",
+      "label": "Projects"
+    },
+    {
+      "value": "10+",
+      "label": "Podiums"
+    }
+  ],
+  "marquee": {
+    "enabled": false,
+    "speed": 40,
+    "items": [
+      {
+        "label": "AWS Bedrock",
+        "logo": ""
+      },
+      {
+        "label": "Llama 3",
+        "logo": ""
+      },
+      {
+        "label": "Reddix Tech",
+        "logo": "/media/logo-reddix.png"
+      },
+      {
+        "label": "Power BI",
+        "logo": ""
+      },
+      {
+        "label": "PostgreSQL",
+        "logo": ""
+      },
+      {
+        "label": "Futurense",
+        "logo": "/media/logo-futurense.jpg"
+      },
+      {
+        "label": "Springer Nature",
+        "logo": ""
+      },
+      {
+        "label": "CRC Press",
+        "logo": ""
+      },
+      {
+        "label": "LPU",
+        "logo": "/media/logo-lpu.png"
+      },
+      {
+        "label": "IoT Telemetry",
+        "logo": ""
+      },
+      {
+        "label": "RAG & AI agents",
+        "logo": ""
+      },
+      {
+        "label": "Ignis Veda",
+        "logo": "/media/logo-ignisveda.jpg"
+      },
+      {
+        "label": "Microsoft Azure",
+        "logo": ""
+      },
+      {
+        "label": "Python",
+        "logo": ""
+      }
+    ]
+  },
+  "about": {
+    "paragraphs": [
+      "I'm a Computer Science graduate of Lovely Professional University (2022–2026) specialising in AI and Data Engineering. I focus on systems that perform reliably in real environments, combining applied engineering, data analytics and competitive robotics.",
+      "Most recently I was a Python full-stack intern at ZIVANEX on a cloud & AI optimisation platform. Before that, at Reddix Tech Enterprises, I worked on VTOL aerial system integration, validation and performance monitoring, building dashboards that turn flight data into decisions.",
+      "A defining experience was my research internship with the Indian Army in Jalandhar, which earned a Certificate of Appreciation from the 11 Corps Zone. With Team Reddix I've won medals at the TECHNOXIAN World Robotics Championship, and I've co-authored chapters published by Springer Nature and CRC Press."
+    ],
+    "focus": [
+      "Generative AI & LLM apps",
+      "SQL analytics & BI",
+      "VTOL & IoT telemetry",
+      "Defence-grade reliability",
+      "Robotics"
+    ]
+  },
+  "experience": [
+    {
+      "role": "Python Full-Stack Development Intern",
+      "company": "ZIVANEX Pvt. Ltd.",
+      "logo": "/media/li/logo-zivanex.jpg",
+      "period": "Jul 2026 – Nov 2026",
+      "location": "India",
+      "points": [
+        "Built Python full-stack features for a cloud & AI optimisation platform.",
+        "Worked across backend APIs, data models and the web front end.",
+        "Contributed to AI-driven cost and performance optimisation workflows."
+      ],
+      "tags": [
+        "Python",
+        "Full-stack",
+        "Cloud",
+        "AI"
+      ]
+    },
+    {
+      "role": "Intern, Research & Development",
+      "company": "Reddix Tech Enterprises",
+      "logo": "/media/li/logo-reddix-li.jpg",
+      "period": "Nov 2025 – Jul 2026",
+      "location": "Hybrid",
+      "points": [
+        "Contributed to VTOL aerial system development: system integration, validation and performance monitoring.",
+        "Built analytical dashboards tracking operational parameters and turning flight data into structured insights.",
+        "Developed Power BI dashboards for KPI tracking and IoT telemetry monitoring.",
+        "Focused on endurance, payload capability, reliability and cost-efficient deployment."
+      ],
+      "tags": [
+        "VTOL",
+        "Power BI",
+        "IoT",
+        "Telemetry"
+      ]
+    },
+    {
+      "role": "Research Intern",
+      "company": "Indian Army",
+      "logo": "/media/li/logo-indian-army.jpg",
+      "period": "Apr 2025 – Jul 2025",
+      "location": "Jalandhar, Punjab · On-site",
+      "points": [
+        "Delivered innovative design and technical solutions supporting operational readiness, as part of Team Reddix Tech Enterprises.",
+        "Awarded a Certificate of Appreciation by the 11 Corps Zone for outstanding contributions.",
+        "Attended the Arms Tech Expo and identified research gaps in practical defence technologies.",
+        "Learned to engineer for environments where failure is not acceptable: precision, testing and accountability."
+      ],
+      "tags": [
+        "Defence",
+        "Research",
+        "Systems design",
+        "Reliability"
+      ]
+    },
+    {
+      "role": "Data Science Intern · Team Lead",
+      "company": "Futurense Technologies",
+      "logo": "/media/li/logo-futurense-li.jpg",
+      "period": "Jun 2024 – Aug 2024",
+      "location": "Bengaluru · Remote",
+      "points": [
+        "Led a team on two real-time projects: US Pathway (ML & data analytics) and MED24 (web development).",
+        "Analysed 6+ datasets with 20,000+ records using EDA, preprocessing and statistics.",
+        "Shipped a real-time Power BI dashboard with 7+ KPIs for business-intelligence reporting.",
+        "Built MED24 in Flask with doctor booking, OTP email verification and bulk mailing."
+      ],
+      "tags": [
+        "Python",
+        "Flask",
+        "Power BI",
+        "ML"
+      ]
+    }
+  ],
+  "education": [
+    {
+      "degree": "B.Tech, Computer Science & Engineering (AI & Data Engineering)",
+      "school": "Lovely Professional University, Punjab",
+      "logo": "/media/logo-lpu.png",
+      "period": "2022 – 2026",
+      "score": "CGPA 7.53"
+    },
+    {
+      "degree": "Intermediate (MPC)",
+      "school": "Jaggayyapeta Residential College, Andhra Pradesh",
+      "logo": "/media/logo-college.webp",
+      "period": "2020 – 2022",
+      "score": "65.7%"
+    },
+    {
+      "degree": "Class X (SSC), State Board",
+      "school": "Dr. KKR's Gowtham International School, Vijayawada",
+      "logo": "/media/logo-school.jpg",
+      "period": "2019 – 2020",
+      "score": "CGPA 10/10"
+    }
+  ],
+  "projects": [
+    {
+      "title": "LLM Educational Assessment Generator",
+      "summary": "AI platform that generates MCQs from PDF, DOCX, PPTX and images using AWS Bedrock and Llama 3, with topic extraction, difficulty classification, distractor generation and OCR for maths with LaTeX rendering. First built at the AWS Prompt Builder Hackathon on Bedrock (Llama 3 8B Instruct), Flask + Gunicorn on EC2, IAM-secured, with PDF/DOCX/TXT streaming and FPDF output.",
+      "category": "AI",
+      "tags": [
+        "AWS Bedrock",
+        "Llama 3",
+        "OCR",
+        "Flask",
+        "LaTeX"
+      ],
+      "image": "/media/covers/llm-assessment.svg",
+      "github": "",
+      "demo": "https://www.linkedin.com/feed/update/urn:li:activity:7299527288692318209/",
+      "featured": true
+    },
+    {
+      "title": "Customer Analytics & Revenue Intelligence",
+      "summary": "Statistical preprocessing, quantile segmentation and cohort analysis on 4,000+ e-commerce records, with advanced SQL (CTEs, window functions) and a Power BI dashboard for retention and revenue insight.",
+      "category": "Data",
+      "tags": [
+        "PostgreSQL",
+        "Pandas",
+        "Power BI",
+        "Cohorts"
+      ],
+      "image": "/media/covers/customer-analytics.svg",
+      "github": "https://github.com/mounik0313n/customer-shopping-behavior-analysis",
+      "demo": "",
+      "featured": true
+    },
+    {
+      "title": "Underwater UAV Telemetry & Analytics",
+      "summary": "Real-time IoT analytics for underwater UAV monitoring: sensor telemetry, KPI tracking, anomaly detection and mission-critical decision dashboards.",
+      "category": "IoT",
+      "tags": [
+        "Python",
+        "Power BI",
+        "IoT Sensors",
+        "Anomaly detection"
+      ],
+      "image": "/media/covers/underwater-uav.svg",
+      "github": "",
+      "demo": "",
+      "featured": true
+    },
+    {
+      "title": "Defence & VTOL Telemetry Analytics",
+      "summary": "Analytical dashboards for VTOL aerial systems and defence-aligned monitoring, built across my Reddix Tech and Indian Army research internships: live telemetry, flight-parameter KPIs, endurance and payload tracking, and alerting. The work earned a Certificate of Appreciation from the Indian Army's 11 Corps Zone.",
+      "category": "IoT",
+      "tags": [
+        "VTOL",
+        "Power BI",
+        "IoT",
+        "Telemetry",
+        "Defence"
+      ],
+      "image": "/media/covers/defence-monitoring.svg",
+      "github": "",
+      "demo": "",
+      "featured": true
+    },
+    {
+      "title": "Nova · Local-LLM Chatbot",
+      "summary": "Futuristic chat app with a Flask streaming API, SQLite history, Three.js UI and local Ollama models, packaged for desktop (Electron) and Android.",
+      "category": "AI",
+      "tags": [
+        "Flask",
+        "Ollama",
+        "Three.js",
+        "Electron"
+      ],
+      "image": "",
+      "github": "https://github.com/mounik0313n/Nova",
+      "demo": "",
+      "featured": true
+    },
+    {
+      "title": "Railway Track Prediction System",
+      "summary": "Acoustic-sensor system for real-time railway track monitoring, using machine learning on acoustic patterns to predict track faults before they happen.",
+      "category": "IoT",
+      "tags": [
+        "Python",
+        "Machine Learning",
+        "IoT",
+        "Acoustic sensors"
+      ],
+      "image": "/media/proj-railway.png",
+      "github": "https://github.com/mounik0313n/Projects",
+      "demo": "https://docs.google.com/document/d/1P2r5A43rp3xBqGEZ_iwb44fHbz_a1DZJ6gySE3BHMS4/edit?usp=sharing",
+      "featured": false
+    },
+    {
+      "title": "AR STEM Explorer",
+      "summary": "Immersive 3D learning for kids: explore the solar system, human body, animals, monuments and geometry in the browser, with quizzes.",
+      "category": "Web",
+      "tags": [
+        "Three.js",
+        "WebXR",
+        "JavaScript"
+      ],
+      "image": "",
+      "github": "https://github.com/mounik0313n/arvr",
+      "demo": "",
+      "featured": false
+    },
+    {
+      "title": "Contextual Market Basket Analysis",
+      "summary": "A multi-dimensional association-rule-mining framework for online retail that adds time, customer and context dimensions to classic market basket analysis. Presented at AAIIC 2025 (Shoolini University).",
+      "category": "Data",
+      "tags": [
+        "Association rules",
+        "Apriori",
+        "Python",
+        "Retail analytics"
+      ],
+      "image": "/media/covers/customer-analytics.svg",
+      "github": "",
+      "demo": "https://www.linkedin.com/feed/update/urn:li:activity:7355265627034472448/",
+      "featured": false
+    },
+    {
+      "title": "US Pathway Analytics",
+      "summary": "Real-time Power BI dashboard analysing US immigration pathways and trends with dynamic filters, predictive analytics and reporting.",
+      "category": "Data",
+      "tags": [
+        "Power BI",
+        "SQL",
+        "ETL",
+        "Python"
+      ],
+      "image": "/media/proj-us-pathway.png",
+      "github": "",
+      "demo": "https://drive.google.com/file/d/18U399L4GLyLeUGH17i7ydEN59o_uDL9x/view?usp=drivesdk",
+      "featured": false
+    },
+    {
+      "title": "Crav · Food-Ordering Platform",
+      "summary": "Full-stack platform with admin, restaurant and customer portals, hashed-password auth and checkout.",
+      "category": "Web",
+      "tags": [
+        "Flask",
+        "JavaScript",
+        "Auth"
+      ],
+      "image": "",
+      "github": "https://github.com/mounik0313n/crav",
+      "demo": "",
+      "featured": false
+    },
+    {
+      "title": "Summarize Mate",
+      "summary": "Streamlit tool that transcribes audio with AssemblyAI and summarises text and PDFs with Gemini, aimed at education, media and support teams.",
+      "category": "AI",
+      "tags": [
+        "Streamlit",
+        "Gemini",
+        "AssemblyAI"
+      ],
+      "image": "/media/proj-summarize.jpeg",
+      "github": "https://github.com/mounik0313n/Projects",
+      "demo": "https://www.linkedin.com/feed/update/urn:li:activity:7311443819651022849/",
+      "featured": false
+    },
+    {
+      "title": "MED24 Healthcare Platform",
+      "summary": "Healthcare web app with medicine delivery, doctor consultations, lab bookings, a Gemini-powered chatbot and an ML diabetes predictor.",
+      "category": "Web",
+      "tags": [
+        "Python",
+        "Gemini",
+        "ML"
+      ],
+      "image": "/media/proj-med24.jpeg",
+      "github": "https://github.com/mounik0313n/Project-1",
+      "demo": "",
+      "featured": false
+    },
+    {
+      "title": "VC Connect",
+      "summary": "Platform connecting startups with venture capitalists: profile matching, pitch-deck sharing, virtual meetings and investment tracking.",
+      "category": "Web",
+      "tags": [
+        "Web app",
+        "Matching",
+        "Dashboards"
+      ],
+      "image": "/media/proj-vc-connect.png",
+      "github": "",
+      "demo": "",
+      "featured": false
+    },
+    {
+      "title": "Food Waste Detector",
+      "summary": "Computer-vision system that classifies plate waste with MobileNetV2 transfer learning and Roboflow detection, served through Flask.",
+      "category": "AI",
+      "tags": [
+        "TensorFlow",
+        "Roboflow",
+        "Flask",
+        "OpenCV"
+      ],
+      "image": "/media/proj-food-waste.png",
+      "github": "https://github.com/mounik0313n/Food-waste-",
+      "demo": "",
+      "featured": false
+    }
+  ],
+  "publications": [
+    {
+      "title": "Accelerating Decision Making with AI and ML: A Real-Time Approach in Smart Industrial Solutions",
+      "publisher": "CRC Press (Taylor & Francis)",
+      "series": "Disruptive Technologies · Scopus-indexed · 2026",
+      "link": "https://www.linkedin.com/feed/update/urn:li:activity:7438199710978383872/",
+      "cover": "/media/li/book-crc.jpg"
+    },
+    {
+      "title": "Blockchain Technology: Ethics and Environmental Impact",
+      "publisher": "Springer Nature",
+      "series": "Studies in Big Data, Vol. 180 · Feb 2026",
+      "link": "https://www.linkedin.com/feed/update/urn:li:activity:7429719212430057473/",
+      "cover": "/media/li/book-springer-cover.jpg"
+    },
+    {
+      "title": "Contextual Market Basket Analysis: A Multi-Dimensional Framework for Enhanced Association Rule Mining in Online Retail",
+      "publisher": "AAIIC 2025, Shoolini University",
+      "series": "Conference paper presented · Jul 2025",
+      "link": "https://www.linkedin.com/feed/update/urn:li:activity:7355265627034472448/",
+      "cover": "/media/li/aaiic-certificate.jpg"
+    }
+  ],
+  "certifications": [
+    {
+      "name": "Azure Data Scientist Associate",
+      "issuer": "Microsoft",
+      "link": "https://learn.microsoft.com/api/credentials/share/en-us/JavvajiMounikprasad-5387/EE75A5FC7E7961AB?sharingId=4F7F69A433C16FA5",
+      "logo": "/media/li/logo-microsoft.jpg"
+    },
+    {
+      "name": "Azure Fundamentals",
+      "issuer": "Microsoft",
+      "link": "https://learn.microsoft.com/api/credentials/share/en-us/JavvajiMounikprasad-5387/10A94EF37303A252?sharingId=4F7F69A433C16FA5",
+      "logo": "/media/li/logo-microsoft.jpg"
+    },
+    {
+      "name": "Data Science Orientation",
+      "issuer": "IBM · Coursera",
+      "link": "https://www.credly.com/badges/57412b00-9f0d-4073-87f1-5dacc9fcef11/linked_in?t=skzwwi",
+      "logo": "/media/li/logo-coursera.jpg"
+    }
+  ],
+  "skills": [
+    {
+      "group": "Forward-deployed delivery",
+      "items": [
+        "Customer discovery & scoping",
+        "Rapid prototyping",
+        "On-site deployment",
+        "Stakeholder demos",
+        "Technical documentation",
+        "Team leadership"
+      ]
+    },
+    {
+      "group": "GenAI & agents",
+      "items": [
+        "LLM apps (AWS Bedrock, Llama 3)",
+        "Prompt engineering",
+        "RAG",
+        "AI agents",
+        "LangChain",
+        "OCR pipelines",
+        "Gemini API",
+        "AssemblyAI"
+      ]
+    },
+    {
+      "group": "Data engineering & analytics",
+      "items": [
+        "Python",
+        "SQL (PostgreSQL, MySQL)",
+        "Pandas & NumPy",
+        "Data modelling & ETL",
+        "EDA & statistics",
+        "Power BI & KPI dashboards"
+      ]
+    },
+    {
+      "group": "Cloud, APIs & deployment",
+      "items": [
+        "AWS (Bedrock, EC2, IAM)",
+        "Microsoft Azure (certified)",
+        "Flask & Gunicorn APIs",
+        "Full-stack Python",
+        "Git & GitHub"
+      ]
+    },
+    {
+      "group": "Systems & telemetry",
+      "items": [
+        "IoT telemetry",
+        "VTOL flight-data analytics",
+        "Real-time monitoring",
+        "Robotics",
+        "Reliability testing"
+      ]
+    },
+    {
+      "group": "Learning now",
+      "items": [
+        "Docker",
+        "Agent evals",
+        "MCP & tool-calling",
+        "Vector databases"
+      ]
+    }
+  ],
+  "spotlights": [
+    {
+      "tag": "Defence",
+      "title": "Research Intern, Indian Army",
+      "subtitle": "11 Corps Zone, Jalandhar · Apr – Jul 2025",
+      "description": "Delivered design and technical solutions that advanced operational readiness, as part of Team Reddix Tech Enterprises. Recognised with a Certificate of Appreciation signed by the Commanding Officer, 11 Corps Zone Workshop.",
+      "images": [
+        "/media/li/army-2.jpg",
+        "/media/li/army-certificate.jpg"
+      ],
+      "link": "https://www.linkedin.com/feed/update/urn:li:activity:7429768840365973504/",
+      "linkLabel": "Read the post"
+    },
+    {
+      "tag": "Robotics",
+      "title": "TECHNOXIAN'25 World Robotics Championship",
+      "subtitle": "Team Reddix · Noida Indoor Stadium · Feb 2026",
+      "description": "Gold in Robo Race, silver in Robo Hockey (vs Team Ghana) and bronze in Drone Soccer (vs Team Azerbaijan): our fourth straight year on the podium, plus 2nd in RoboSoccer at ESYA'25, IIIT Delhi.",
+      "images": [
+        "/media/li/technoxian-1.jpg",
+        "/media/li/technoxian-4.jpg",
+        "/media/li/technoxian-2.jpg",
+        "/media/li/technoxian-3.jpg",
+        "/media/li/esya-2.jpg"
+      ],
+      "link": "https://www.linkedin.com/feed/update/urn:li:activity:7429727048241414144/",
+      "linkLabel": "Read the post"
+    }
+  ],
+  "gallery": {
+    "enabled": true,
+    "speed": 60,
+    "items": [
+      {
+        "image": "/media/li/technoxian-1.jpg",
+        "caption": "TECHNOXIAN'25 podium"
+      },
+      {
+        "image": "/media/li/army-2.jpg",
+        "caption": "Indian Army, 11 Corps Zone"
+      },
+      {
+        "image": "/media/li/esya-2.jpg",
+        "caption": "ESYA'25, IIIT Delhi"
+      },
+      {
+        "image": "/media/li/parliament-1.jpg",
+        "caption": "Parliament of India"
+      },
+      {
+        "image": "/media/li/technoxian-4.jpg",
+        "caption": "Medal haul"
+      },
+      {
+        "image": "/media/li/achievers-1.jpg",
+        "caption": "LPU Achievers' Meet"
+      },
+      {
+        "image": "/media/event-sih.jpg",
+        "caption": "Smart India Hackathon 2024"
+      },
+      {
+        "image": "/media/li/technoxian-3.jpg",
+        "caption": "Team Reddix"
+      },
+      {
+        "image": "/media/ach-gearblitz.jpg",
+        "caption": "Gear.Blitz, NIT Jalandhar"
+      },
+      {
+        "image": "/media/event-techsprint.jpg",
+        "caption": "Tech Sprint 2.0"
+      }
+    ]
+  },
+  "achievements": [
+    {
+      "title": "Gold, Robo Race",
+      "event": "TECHNOXIAN'25 World Robotics Championship",
+      "date": "Feb 2026",
+      "image": "/media/li/technoxian-4.jpg"
+    },
+    {
+      "title": "Silver, Robo Hockey · Bronze, Drone Soccer",
+      "event": "TECHNOXIAN'25 World Robotics Championship",
+      "date": "Feb 2026",
+      "image": "/media/li/technoxian-1.jpg"
+    },
+    {
+      "title": "2nd place, RoboSoccer",
+      "event": "ESYA'25, IIIT Delhi",
+      "date": "Feb 2026",
+      "image": "/media/li/esya-1.jpg"
+    },
+    {
+      "title": "Certificate of Appreciation",
+      "event": "Indian Army, 11 Corps Zone",
+      "date": "2025",
+      "image": "/media/li/army-certificate.jpg"
+    },
+    {
+      "title": "Recognised two years running",
+      "event": "LPU Achievers' Meet",
+      "date": "May 2025",
+      "image": "/media/li/achievers-1.jpg"
+    },
+    {
+      "title": "Runner-up, Gear.Blitz Robo-Championship",
+      "event": "UTKANSH'25, NIT Jalandhar",
+      "date": "Mar 2025",
+      "image": "/media/ach-gearblitz.jpg"
+    },
+    {
+      "title": "Runner-up, Robo War (7.5 kg)",
+      "event": "CELESTA 2024",
+      "date": "Oct 2024",
+      "image": "/media/ach-robowar.png"
+    },
+    {
+      "title": "3rd place, Cosmoclench",
+      "event": "Pushpa Gujral Science City",
+      "date": "Sep 2023",
+      "image": "/media/ach-cosmoclench-pushpa.jpg"
+    }
+  ],
+  "leadership": [
+    {
+      "title": "Smart India Hackathon 2024",
+      "role": "Technical Lead & Event Coordinator",
+      "date": "2024",
+      "description": "Ran technical infrastructure and coordination for India's premier hackathon at LPU, overseeing team operations and implementation.",
+      "image": "/media/event-sih.jpg"
+    },
+    {
+      "title": "Tech Sprint 2.0",
+      "role": "Event Director & Technical Head",
+      "date": "Feb 2024",
+      "description": "Organised Tech Sprint 2.0, leading e-sports competitions and technical operations end to end.",
+      "image": "/media/event-techsprint.jpg"
+    },
+    {
+      "title": "Parliament of India delegation",
+      "role": "LPU student delegate",
+      "date": "Aug 2025",
+      "description": "Part of LPU's civic-engagement delegation to the Lok Sabha, Rajya Sabha and Rashtrapati Bhavan; met Dr. Ashok Kumar Mittal, MP (Rajya Sabha) and Chancellor of LPU.",
+      "image": "/media/li/parliament-1.jpg"
+    }
+  ],
+  "collaborations": [
+    {
+      "name": "Ignis Veda",
+      "role": "Research & technology solutions",
+      "logo": "/media/logo-ignisveda.jpg",
+      "website": "https://ignisvedasynergies.vercel.app/",
+      "description": "Contributing to research through book chapters, academic papers and patents."
+    },
+    {
+      "name": "Reddix",
+      "role": "Digital innovation",
+      "logo": "/media/logo-reddix.png",
+      "website": "https://reddix.co.in/",
+      "description": "AI-driven solutions for business development and operational efficiency."
+    },
+    {
+      "name": "Thinkers Club",
+      "role": "Student club",
+      "logo": "/media/logo-thinkers.jpg",
+      "website": "",
+      "description": "Volunteered in a club focused on innovation, public speaking, debate and social service."
+    }
+  ],
+  "posts": [
+    {
+      "title": "Book chapter with CRC Press (Taylor & Francis)",
+      "excerpt": "Our chapter on real-time AI/ML decision-making for smart industry (predictive maintenance, efficiency and intelligent automation) is out in a Scopus-indexed CRC Press volume.",
+      "date": "Mar 2026",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7438199710978383872/",
+      "image": "/media/li/book-crc.jpg",
+      "kind": "story"
+    },
+    {
+      "title": "Certificate of Appreciation from the Indian Army",
+      "excerpt": "Recognised by the 11 Corps Zone, Jalandhar. Defence work changes how you see engineering: it isn't about a prototype running, it's about a solution that cannot fail.",
+      "date": "Feb 2026",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7429768840365973504/",
+      "image": "/media/li/army-2.jpg",
+      "kind": "story"
+    },
+    {
+      "title": "Podiums at TECHNOXIAN'25 World Robotics Championship",
+      "excerpt": "Gold in Robo Race, silver in Robo Hockey and bronze in Drone Soccer with Team Reddix, our fourth consecutive year of wins.",
+      "date": "Feb 2026",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7429727048241414144/",
+      "image": "/media/li/technoxian-1.jpg",
+      "kind": "story"
+    },
+    {
+      "title": "2nd in RoboSoccer at ESYA'25, IIIT Delhi",
+      "excerpt": "Real-time decision making, control logic and team coordination under competition constraints.",
+      "date": "Feb 2026",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7429722265665101824/",
+      "image": "/media/li/esya-2.jpg",
+      "kind": "story"
+    },
+    {
+      "title": "Springer chapter: Blockchain ethics & environmental impact",
+      "excerpt": "Published in Blockchain Innovations for a Sustainable Circular Economy (Studies in Big Data, Vol. 180): traceability, privacy, regulation and energy costs.",
+      "date": "Feb 2026",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7429719212430057473/",
+      "image": "/media/li/book-springer.jpg",
+      "kind": "story"
+    },
+    {
+      "title": "Parliament of India delegation",
+      "excerpt": "Sat in the Lok Sabha and Rajya Sabha with LPU's student delegation, visited Rashtrapati Bhavan and met Dr. Ashok Kumar Mittal, MP.",
+      "date": "Aug 2025",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7357481605893926912/",
+      "image": "/media/li/parliament-1.jpg",
+      "kind": "story"
+    },
+    {
+      "title": "Presented at AAIIC 2025",
+      "excerpt": "Contextual Market Basket Analysis: a multi-dimensional framework for association rule mining in online retail, at Shoolini University.",
+      "date": "Jul 2025",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7355265627034472448/",
+      "image": "/media/li/aaiic-certificate.jpg",
+      "kind": "story"
+    },
+    {
+      "title": "LPU Achievers' Meet, two years in a row",
+      "excerpt": "Recognised again by Lovely Professional University, with thanks to Team Reddix and my team at Femora.",
+      "date": "May 2025",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7329800909071245312/",
+      "image": "/media/li/achievers-1.jpg",
+      "kind": "story"
+    },
+    {
+      "title": "Team lead at Futurense Technologies",
+      "excerpt": "Led two real-time projects, US Pathway (ML & analytics) and MED24 (web), during my summer internship.",
+      "date": "Apr 2025",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7317952209663455232/",
+      "image": "/media/li/futurense-1.jpg",
+      "kind": "story"
+    },
+    {
+      "title": "AI transcription & summarisation",
+      "excerpt": "Exploring AssemblyAI for transcription and the Gemini API for summaries, aimed at education.",
+      "date": "Mar 2025",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7311443819651022849/",
+      "image": "/media/li/summarize-1.jpg",
+      "kind": "story"
+    },
+    {
+      "title": "AI MCQ generator at the AWS Prompt Builder Hackathon",
+      "excerpt": "AWS Bedrock + Llama 3 8B, Flask/Gunicorn on EC2, IAM roles, file parsing and AI-generated PDFs.",
+      "date": "Feb 2025",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7299527288692318209/",
+      "image": "/media/covers/llm-assessment.svg",
+      "kind": "story"
+    },
+    {
+      "title": "LangChain: connecting LLMs to data and APIs",
+      "excerpt": "",
+      "date": "Feb 2025",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7294002753603780608/",
+      "image": "/media/li/note-langchain.jpg",
+      "kind": "note"
+    },
+    {
+      "title": "AI agents explained",
+      "excerpt": "",
+      "date": "Jan 2025",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7290820426283241472/",
+      "image": "/media/li/note-ai-agents.jpg",
+      "kind": "note"
+    },
+    {
+      "title": "Python requirements for stock-market analysis",
+      "excerpt": "",
+      "date": "Jan 2025",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7288514805638778880/",
+      "image": "/media/li/note-stock-python.jpg",
+      "kind": "note"
+    },
+    {
+      "title": "Essential SQL queries",
+      "excerpt": "",
+      "date": "Jan 2025",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7288261045926641664/",
+      "image": "/media/li/note-sql.jpg",
+      "kind": "note"
+    },
+    {
+      "title": "Decoding the stock market with data science",
+      "excerpt": "",
+      "date": "Jan 2025",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7287458497082863616/",
+      "image": "/media/li/note-stock-ds.png",
+      "kind": "note"
+    },
+    {
+      "title": "NumPy: arrays, indexing and reshaping",
+      "excerpt": "",
+      "date": "Jan 2025",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7287180806765125633/",
+      "image": "/media/li/note-numpy.jpg",
+      "kind": "note"
+    },
+    {
+      "title": "Data science: the fuel for innovation",
+      "excerpt": "",
+      "date": "Jan 2025",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7286016789208080385/",
+      "image": "/media/li/note-data-science.jpg",
+      "kind": "note"
+    },
+    {
+      "title": "Transform your day with AI",
+      "excerpt": "",
+      "date": "Jan 2025",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7285721704683778049/",
+      "image": "/media/li/note-ai-day.jpg",
+      "kind": "note"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Who is Mounik Prasad Javvaji?",
+      "a": "Mounik Prasad Javvaji is an AI and Data Engineer from Andhra Pradesh, India, and a Lovely Professional University graduate (2022–2026). He builds generative-AI systems, SQL and Power BI analytics and real-time telemetry dashboards, and was a research intern with the Indian Army."
+    },
+    {
+      "q": "What does Mounik Prasad Javvaji specialise in?",
+      "a": "Data analytics and business intelligence (Python, SQL, PostgreSQL, Power BI), generative AI (AWS Bedrock, Llama 3, LLMs, RAG, AI agents) and IoT telemetry analytics."
+    },
+    {
+      "q": "Where has Mounik worked?",
+      "a": "ZIVANEX Pvt. Ltd. (Python full-stack intern, Jul–Nov 2026), Reddix Tech Enterprises (R&D intern on VTOL systems and dashboards, Nov 2025–Jul 2026), the Indian Army (research intern, Jalandhar, Apr–Jul 2025) and Futurense Technologies (data science intern and team lead, Jun–Aug 2024)."
+    },
+    {
+      "q": "What has Mounik published?",
+      "a": "A CRC Press (Taylor & Francis) chapter, \"Accelerating Decision Making with AI and ML: A Real-Time Approach in Smart Industrial Solutions\"; a Springer Nature chapter, \"Blockchain Technology: Ethics and Environmental Impact\" (Studies in Big Data, Vol. 180); and the AAIIC 2025 paper \"Contextual Market Basket Analysis\"."
+    },
+    {
+      "q": "Is Mounik open to new roles?",
+      "a": "Yes. He is open to data engineering, AI/ML engineering and backend roles, plus research and freelance collaborations. Contact him at mounik0313n@gmail.com or through LinkedIn."
+    },
+    {
+      "q": "Which certifications does Mounik hold?",
+      "a": "Microsoft Certified: Azure Data Scientist Associate, Microsoft Certified: Azure Fundamentals, and IBM Data Science Orientation."
+    },
+    {
+      "q": "What awards has Mounik won?",
+      "a": "Gold in Robo Race, silver in Robo Hockey and bronze in Drone Soccer at the TECHNOXIAN'25 World Robotics Championship, 2nd in RoboSoccer at ESYA'25 (IIIT Delhi), a Certificate of Appreciation from the Indian Army's 11 Corps Zone, and recognition at LPU's Achievers' Meet two years running."
+    }
+  ],
+  "github": {
+    "username": "mounik0313n",
+    "showLiveRepos": true,
+    "hideRepos": [
+      "mounik0313n",
+      "port",
+      "port-",
+      "Internship-1"
+    ]
+  },
+  "contact": {
+    "heading": "Let's build something useful.",
+    "text": "Hiring for a data, AI or backend role, or have a project in mind? Send a message and I'll get back within a day or two.",
+    "web3formsKey": "480acdbd-40c2-4efe-92ff-34c25a02bd37"
+  },
+  "chatbot": {
+    "name": "Mounik's assistant",
+    "greeting": "Hi! I'm Mounik's assistant. Ask me about his experience, projects, skills, publications or how to contact him.",
+    "fallback": "I'm a simple rule-based assistant, so I didn't catch that. Try one of the suggestions, or ask about experience, projects, skills, publications, education or contact.",
+    "suggestions": [
+      "Experience",
+      "Top projects",
+      "Skills",
+      "Publications",
+      "Download CV",
+      "Contact"
+    ],
+    "rules": [
+      {
+        "keywords": [
+          "hi",
+          "hello",
+          "hey",
+          "hola",
+          "namaste"
+        ],
+        "answer": "Hello! 👋 What would you like to know about Mounik?"
+      },
+      {
+        "keywords": [
+          "who",
+          "about",
+          "yourself",
+          "introduce",
+          "summary",
+          "mounik"
+        ],
+        "answer": "Mounik is an AI & Data Engineer (LPU, 2022–2026). He builds generative-AI systems, SQL/Power BI analytics and VTOL/defence telemetry dashboards, was a research intern with the Indian Army, and has three publications."
+      },
+      {
+        "keywords": [
+          "experience",
+          "work",
+          "intern",
+          "internship",
+          "job",
+          "reddix",
+          "futurense",
+          "zivanex",
+          "company",
+          "companies"
+        ],
+        "answer": "Four internships: ZIVANEX (Python full-stack, cloud & AI platform, Jul–Nov 2026), Reddix Tech (VTOL systems & telemetry dashboards, Nov 2025–Jul 2026), Indian Army research intern in Jalandhar (Apr–Jul 2025, Certificate of Appreciation from 11 Corps Zone) and Futurense (data science team lead, 2024).",
+        "link": {
+          "label": "See experience",
+          "url": "#experience"
+        }
+      },
+      {
+        "keywords": [
+          "defence",
+          "defense",
+          "army",
+          "military",
+          "11 corps",
+          "vtol",
+          "drone",
+          "uav",
+          "indian army",
+          "army internship",
+          "army intern",
+          "certificate of appreciation",
+          "appreciation",
+          "jalandhar"
+        ],
+        "answer": "Mounik was a research intern with the Indian Army (11 Corps Zone, Jalandhar) through Team Reddix and received a Certificate of Appreciation for design and technical solutions that advanced operational readiness. At Reddix he also worked on VTOL integration and flight-data dashboards.",
+        "link": {
+          "label": "Read more",
+          "url": "#experience"
+        }
+      },
+      {
+        "keywords": [
+          "fde",
+          "forward deployed",
+          "forward-deployed",
+          "case study",
+          "case studies",
+          "blog"
+        ],
+        "answer": "Mounik is targeting forward-deployed engineering roles: scoping with users, prototyping fast with LLMs and data, and deploying on-site. The case studies walk through two real deliveries.",
+        "link": {
+          "label": "Read case studies",
+          "url": "#caseStudies"
+        }
+      },
+      {
+        "keywords": [
+          "project",
+          "projects",
+          "built",
+          "portfolio",
+          "work samples"
+        ],
+        "answer": "Top projects: an LLM assessment generator on AWS Bedrock + Llama 3, a customer analytics platform in PostgreSQL + Power BI, an underwater UAV telemetry system, and Nova, a local-LLM chatbot. Scroll to Projects to see all of them.",
+        "link": {
+          "label": "See projects",
+          "url": "#projects"
+        }
+      },
+      {
+        "keywords": [
+          "skill",
+          "skills",
+          "stack",
+          "tech",
+          "tools",
+          "language",
+          "languages",
+          "python",
+          "sql"
+        ],
+        "answer": "Forward-deployed AI & data work: LLM apps on AWS Bedrock, RAG and agents, Python + SQL data pipelines, Power BI dashboards, Flask APIs on AWS/Azure, and IoT/VTOL telemetry, plus on-site delivery with real stakeholders (Indian Army, Reddix)."
+      },
+      {
+        "keywords": [
+          "publication",
+          "publications",
+          "paper",
+          "research",
+          "springer",
+          "crc",
+          "published",
+          "conference",
+          "chapter",
+          "aaiic"
+        ],
+        "answer": "Three: a CRC Press (Taylor & Francis) chapter on real-time AI/ML decision-making, a Springer Nature chapter on blockchain ethics (Studies in Big Data, Vol. 180), and a conference paper on contextual market basket analysis at AAIIC 2025.",
+        "link": {
+          "label": "See research",
+          "url": "#research"
+        }
+      },
+      {
+        "keywords": [
+          "education",
+          "college",
+          "university",
+          "degree",
+          "lpu",
+          "cgpa",
+          "study"
+        ],
+        "answer": "B.Tech in CSE (AI & Data Engineering) at Lovely Professional University, 2022–2026, CGPA 7.53. Class X: CGPA 10/10."
+      },
+      {
+        "keywords": [
+          "certification",
+          "certifications",
+          "certified",
+          "azure",
+          "microsoft",
+          "ibm"
+        ],
+        "answer": "Microsoft Certified: Azure Data Scientist Associate and Azure Fundamentals, plus IBM Data Science Orientation."
+      },
+      {
+        "keywords": [
+          "achievement",
+          "award",
+          "won",
+          "hackathon",
+          "robo",
+          "competition",
+          "sih",
+          "medal",
+          "technoxian",
+          "robotics",
+          "esya",
+          "podium",
+          "gold"
+        ],
+        "answer": "Gold (Robo Race), silver (Robo Hockey) and bronze (Drone Soccer) at the TECHNOXIAN'25 World Robotics Championship; 2nd in RoboSoccer at ESYA'25 (IIIT Delhi); an Indian Army Certificate of Appreciation; plus wins at NIT Jalandhar and CELESTA.",
+        "link": {
+          "label": "See highlights",
+          "url": "#highlights"
+        }
+      },
+      {
+        "keywords": [
+          "cv",
+          "resume",
+          "download"
+        ],
+        "answer": "You can download Mounik's CV right here.",
+        "link": {
+          "label": "Download CV",
+          "url": "/cv/Mounik_Prasad_Javvaji_CV.pdf"
+        }
+      },
+      {
+        "keywords": [
+          "contact",
+          "email",
+          "reach",
+          "hire",
+          "connect",
+          "message",
+          "talk"
+        ],
+        "answer": "Email mounik0313n@gmail.com, connect on LinkedIn, or use the contact form at the bottom of the page.",
+        "link": {
+          "label": "Open contact form",
+          "url": "#contact"
+        }
+      },
+      {
+        "keywords": [
+          "available",
+          "availability",
+          "open",
+          "role",
+          "opportunity",
+          "opportunities",
+          "looking"
+        ],
+        "answer": "Yes, Mounik is open to AI/ML engineering, data engineering and backend roles in India (on-site, hybrid or remote), plus research collaborations."
+      },
+      {
+        "keywords": [
+          "where",
+          "location",
+          "based",
+          "city",
+          "country"
+        ],
+        "answer": "He's based in Andhra Pradesh, India, and open to remote work and relocation."
+      },
+      {
+        "keywords": [
+          "github",
+          "code",
+          "repo",
+          "repositories"
+        ],
+        "answer": "His code lives on GitHub at github.com/mounik0313n.",
+        "link": {
+          "label": "Open GitHub",
+          "url": "https://github.com/mounik0313n"
+        }
+      },
+      {
+        "keywords": [
+          "linkedin",
+          "posts",
+          "network"
+        ],
+        "answer": "Connect with Mounik on LinkedIn for updates and posts.",
+        "link": {
+          "label": "Open LinkedIn",
+          "url": "https://www.linkedin.com/in/javvaji-mounik-prasad/"
+        }
+      },
+      {
+        "keywords": [
+          "thanks",
+          "thank",
+          "great",
+          "cool",
+          "awesome",
+          "bye"
+        ],
+        "answer": "Happy to help! Have a great day. ✨"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "about",
+      "label": "About",
+      "visible": true
+    },
+    {
+      "id": "experience",
+      "label": "Experience",
+      "visible": true
+    },
+    {
+      "id": "projects",
+      "label": "Projects",
+      "visible": true
+    },
+    {
+      "id": "caseStudies",
+      "label": "Case studies",
+      "visible": true
+    },
+    {
+      "id": "research",
+      "label": "Research",
+      "visible": true
+    },
+    {
+      "id": "skills",
+      "label": "Skills",
+      "visible": true
+    },
+    {
+      "id": "highlights",
+      "label": "Highlights",
+      "visible": true
+    },
+    {
+      "id": "collaborations",
+      "label": "Collaborations",
+      "visible": false
+    },
+    {
+      "id": "github",
+      "label": "GitHub",
+      "visible": true
+    },
+    {
+      "id": "posts",
+      "label": "Posts",
+      "visible": true
+    },
+    {
+      "id": "blog",
+      "label": "Blog",
+      "visible": true
+    },
+    {
+      "id": "faq",
+      "label": "FAQ",
+      "visible": true
+    },
+    {
+      "id": "contact",
+      "label": "Contact",
+      "visible": true
+    }
+  ],
+  "caseStudies": [
+    {
+      "slug": "defence-vtol-telemetry",
+      "title": "Turning VTOL flight data into decisions for a defence programme",
+      "summary": "How I built telemetry dashboards and monitoring workflows for VTOL aerial systems at Reddix Tech, work recognised by the Indian Army's 11 Corps Zone.",
+      "client": "Reddix Tech Enterprises · Indian Army (11 Corps Zone)",
+      "role": "R&D intern · data & dashboards",
+      "period": "Apr 2025 – Jul 2026",
+      "cover": "/media/li/army-2.jpg",
+      "tags": [
+        "Defence",
+        "VTOL",
+        "Telemetry"
+      ],
+      "stack": [
+        "Power BI",
+        "Python",
+        "IoT sensors",
+        "SQL"
+      ],
+      "metrics": [
+        {
+          "value": "11 Corps",
+          "label": "Certificate of Appreciation"
+        },
+        {
+          "value": "Real-time",
+          "label": "Flight-parameter monitoring"
+        },
+        {
+          "value": "On-site",
+          "label": "Deployment in Jalandhar"
+        }
+      ],
+      "body": "## The problem\n\nVTOL prototypes generate a stream of flight and sensor data, but the team was judging endurance, payload and reliability from scattered logs. Decisions needed one trustworthy view.\n\n## What I did\n\n- Mapped the operational parameters engineers actually used: endurance, payload, battery health and stability.\n- Built analytical dashboards that turn raw flight data into structured KPIs for each test run.\n- Set up IoT telemetry workflows so readings could be monitored live during trials, not after.\n- Worked on-site with the Indian Army in Jalandhar, where reliability mattered more than features.\n\n## Outcome\n\nThe work fed into technical solutions that advanced operational readiness and earned a Certificate of Appreciation from the 11 Corps Zone. The biggest lesson: in defence, a prototype that runs once isn't done. Disciplined testing is the product.",
+      "links": [
+        {
+          "label": "LinkedIn post",
+          "url": "https://www.linkedin.com/feed/update/urn:li:activity:7429768840365973504/"
+        }
+      ],
+      "published": true,
+      "featured": true,
+      "seoTitle": "",
+      "seoDescription": ""
+    },
+    {
+      "slug": "llm-assessment-generator",
+      "title": "Generating exam-ready MCQs from any document with AWS Bedrock",
+      "summary": "An LLM pipeline that turns PDFs, slides and images into difficulty-graded multiple-choice questions, first built at the AWS Prompt Builder Hackathon.",
+      "client": "AWS Prompt Builder Hackathon → personal project",
+      "role": "Lead developer",
+      "period": "2025",
+      "cover": "/media/covers/llm-assessment.svg",
+      "tags": [
+        "GenAI",
+        "AWS Bedrock",
+        "EdTech"
+      ],
+      "stack": [
+        "AWS Bedrock",
+        "Llama 3 8B Instruct",
+        "Flask",
+        "Gunicorn",
+        "EC2",
+        "IAM",
+        "OCR"
+      ],
+      "metrics": [
+        {
+          "value": "5+",
+          "label": "Input formats (PDF, DOCX, PPTX, TXT, images)"
+        },
+        {
+          "value": "3",
+          "label": "Difficulty levels"
+        },
+        {
+          "value": "Streaming",
+          "label": "File parsing"
+        }
+      ],
+      "body": "## The problem\n\nTeachers spend hours writing assessments from their own material. Generic question banks don't match what was actually taught.\n\n## What I built\n\n- File parsing for PDF, DOCX, PPTX, TXT and images, with OCR for scanned pages.\n- A Bedrock pipeline on Llama 3 8B Instruct that extracts topics, grades difficulty and writes MCQs with plausible distractors.\n- A Flask API served by Gunicorn on EC2, secured with IAM roles, that exports formatted PDFs.\n\n## What I learned\n\nPrompt structure matters more than model size for structured output. Constraining the format and validating every response made the pipeline reliable enough to demo live.",
+      "links": [
+        {
+          "label": "LinkedIn post",
+          "url": "https://www.linkedin.com/feed/update/urn:li:activity:7299527288692318209/"
+        }
+      ],
+      "published": true,
+      "featured": true,
+      "seoTitle": "",
+      "seoDescription": ""
+    }
+  ],
+  "blog": [
+    {
+      "slug": "engineering-where-failure-is-not-an-option",
+      "title": "Engineering where failure is not an option",
+      "summary": "What a research internship with the Indian Army taught me about reliability, testing and accountability.",
+      "date": "2026-02-18",
+      "cover": "/media/li/army-certificate.jpg",
+      "tags": [
+        "Defence",
+        "Engineering",
+        "Lessons"
+      ],
+      "body": "Working in a defence environment changes how you see engineering. It is no longer about making a prototype run. It's about making a solution reliable where failure is not acceptable.\n\n## Three things I now do by default\n\n- Test the boring paths: power loss, bad input, dropped connections.\n- Write down what \"done\" means before building, with the people who will use it.\n- Measure in the field, not just on the bench.\n\nWe also attended the Arms Tech Expo, which exposed real research gaps worth solving. I'm grateful to the Indian Army for trusting Team Reddix Tech Enterprises, and to Lovely Professional University for making it possible.",
+      "published": true,
+      "seoTitle": "",
+      "seoDescription": ""
+    },
+    {
+      "slug": "what-robotics-competitions-teach-about-debugging",
+      "title": "What robotics championships taught me about debugging",
+      "summary": "Four years of podiums with Team Reddix, and why theory works differently when a robot is actually moving.",
+      "date": "2026-02-18",
+      "cover": "/media/li/technoxian-1.jpg",
+      "tags": [
+        "Robotics",
+        "Debugging",
+        "Teamwork"
+      ],
+      "body": "At TECHNOXIAN'25 our team took gold in Robo Race, silver in Robo Hockey and bronze in Drone Soccer, our fourth straight year on the podium. Every successful run came after failed trials, repairs and late-night fixes.\n\n## Lessons that transfer to software\n\n- Debug under pressure with a checklist, not instinct.\n- Communication delays are bugs too: design for them.\n- Hardware reliability beats clever features.\n\nThe same habits now shape how I build data pipelines and AI systems: small, observable and easy to recover.",
+      "published": true,
+      "seoTitle": "",
+      "seoDescription": ""
+    }
+  ]
+}
