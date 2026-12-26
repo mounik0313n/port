@@ -293,3 +293,8 @@ main > section:not(#top) .glass img { transition: transform .8s cubic-bezier(.22
 /* landing photo card: solid frame, layered shadow, lifts on hover */
 .photo-card { box-shadow: 0 1px 0 var(--glass-inset) inset, 0 2px 6px -2px rgba(0,0,0,.3), 0 30px 60px -28px var(--shadow); transition: transform .5s cubic-bezier(.22,1,.36,1), box-shadow .5s ease; }
 @media (hover: hover) { .photo-card:hover { transform: translateY(-4px) rotate(-1deg); box-shadow: 0 1px 0 var(--glass-inset) inset, 0 0 0 1px color-mix(in oklab, var(--accent) 35%, transparent), 0 36px 70px -26px var(--shadow); } }
+
+/* Single-colour black brand marks (Flask, GitHub, LangChain, Ollama…) flip to white in dark mode. */
+:root:not([data-mode="light"]) :is(img[src*="flask.svg"], img[src*="github.svg"], img[src*="langchain.svg"], img[src*="langgraph.svg"], img[src*="modelcontextprotocol.svg"], img[src*="ollama.svg"], img[src*="threejs.svg"]) {
+  filter: invert(1) brightness(1.1);
+}

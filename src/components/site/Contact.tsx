@@ -40,7 +40,7 @@ export default function Contact({ c }: { c: SiteContent }) {
     }
   }
 
-  const field = "w-full rounded-2xl border border-white/80 bg-white/60 px-4 py-3 text-sm outline-none transition placeholder:text-muted/70 focus:border-accent focus:bg-white";
+  const field = "w-full rounded-2xl border border-[var(--line)] bg-[var(--bg)] px-4 py-3 text-sm text-ink outline-none transition placeholder:text-muted/70 hover:border-[color-mix(in_oklab,var(--ink)_22%,transparent)] focus:border-accent focus:shadow-[0_0_0_4px_color-mix(in_oklab,var(--accent)_18%,transparent)]";
 
   return (
     <div className="grid gap-4 lg:grid-cols-[1fr_1.25fr]">

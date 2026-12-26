@@ -1162,7 +1162,7 @@
   },
   "contact": {
     "heading": "Let's build something useful.",
-    "text": "Hiring for a data, AI or backend role, or have a project in mind? Send a message and I'll get back within a day or two.",
+    "text": "Hiring for a forward-deployed, AI or data engineering role, or have a project in mind? Send a message and I'll reply within a day or two.",
     "web3formsKey": "480acdbd-40c2-4efe-92ff-34c25a02bd37"
   },
   "chatbot": {
@@ -1481,7 +1481,7 @@
     },
     {
       "id": "moments",
-      "label": "From LinkedIn",
+      "label": "Moments",
       "visible": true,
       "title": "Moments.",
       "intro": "Straight from my posts. Tap a photo to read the story."

@@ -204,7 +204,7 @@ export default function Hero({ c, openChat }: { c: SiteContent; openChat: () => 
                 </figcaption>
               </motion.figure>
             )}
-            <div className="absolute inset-0 lg:left-[42%]">
+            <div className={`absolute inset-0 ${bento ? "lg:left-[50%] xl:left-[48%]" : "lg:left-[42%]"}`}>
               {visual === "avatar"
                 ? <HoloAvatar src={h.avatarImage || "/media/avatar-cutout.png"} lines={h.avatarLines?.length ? h.avatarLines : ["Hi, I'm Mounik"]} onActivate={openChat} />
                 : visual === "crystal" ? <HeroScene /> : <DeployGlobe />}
