@@ -36,7 +36,7 @@ export default function Spotlight({ s }: { s: SiteContent["spotlights"][number] 
           {n > 1 && (
             <div className="flex gap-1.5" aria-hidden>
               {s.images.map((_, k) => (
-                <button key={k} tabIndex={-1} onClick={() => setI(k)} className={`h-1.5 rounded-full transition-all ${k === i ? "w-6 bg-accent" : "w-1.5 bg-white/40"}`} />
+                <button key={k} type="button" tabIndex={-1} aria-label={`Show highlight ${k + 1}`} onClick={() => setI(k)} className={`h-1.5 rounded-full transition-all ${k === i ? "w-6 bg-accent" : "w-1.5 bg-snow/50 hover:bg-snow/80"}`} />
               ))}
             </div>
           )}

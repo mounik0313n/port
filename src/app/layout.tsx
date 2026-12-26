@@ -124,6 +124,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body className="min-h-dvh">
+        <a href="#experience" className="skip-link">Skip to content</a>
         <div className="scroll-progress" aria-hidden />
         {children}
       </body>

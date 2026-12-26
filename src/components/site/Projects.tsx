@@ -88,6 +88,12 @@ export default function Projects({ projects }: { projects: Project[] }) {
                     </div>
                   </div>
                 </button>
+                {(p.github || p.demo) && (
+                  <div className="absolute right-3 top-3 z-10 flex gap-1.5">
+                    {p.github && <a href={p.github} target="_blank" rel="noopener noreferrer" aria-label={`${p.title}: code on GitHub`} title="Code" className="grid size-9 place-items-center rounded-full bg-black/60 text-snow backdrop-blur transition hover:bg-accent hover:text-on-accent"><Github className="size-4" /></a>}
+                    {p.demo && <a href={p.demo} target="_blank" rel="noopener noreferrer" aria-label={`${p.title}: live demo or write-up`} title="Demo / write-up" className="grid size-9 place-items-center rounded-full bg-black/60 text-snow backdrop-blur transition hover:bg-accent hover:text-on-accent"><ArrowUpRight className="size-4" /></a>}
+                  </div>
+                )}
               </TiltCard>
             </motion.div>
           ))}

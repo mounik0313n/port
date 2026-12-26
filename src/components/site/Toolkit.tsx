@@ -42,6 +42,8 @@ export default function Toolkit({ groups, stack = [] }: { groups: Group[]; stack
   const inView = useInView(ref, { amount: 0.3 });
   const running = auto && !hover && inView && stages.length > 1;
   const find = useLogoFinder(stack);
+  // The layered stack shows tools I've shipped with; ones I'm learning sit in the row at the bottom.
+  const proven = stack.filter((t) => !t.learning);
 
   useEffect(() => {
     if (!running || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -62,12 +64,12 @@ export default function Toolkit({ groups, stack = [] }: { groups: Group[]; stack
 
   return (
     <div ref={ref} onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)}>
-      {stack.length > 0 && (
+      {proven.length > 0 && (
         <div className="glass relative mb-10 overflow-hidden p-2 sm:p-3" aria-label="Tech stack, by layer">
-          {LAYERS.filter((L) => stack.some((t) => t.category === L.id)).concat(
-            Array.from(new Set(stack.map((t) => t.category))).filter((k) => !LAYERS.some((L) => L.id === k)).map((k) => ({ id: k, label: k, note: "" })),
+          {LAYERS.filter((L) => proven.some((t) => t.category === L.id)).concat(
+            Array.from(new Set(proven.map((t) => t.category))).filter((k) => !LAYERS.some((L) => L.id === k)).map((k) => ({ id: k, label: k, note: "" })),
           ).map((L, r, arr) => {
-            const tools = stack.filter((t) => t.category === L.id);
+            const tools = proven.filter((t) => t.category === L.id);
             const active = tools.some((t) => lit.has(t.name));
             return (
               <div key={L.id} className={`relative grid items-center gap-3 rounded-2xl px-3 py-3 transition duration-500 sm:grid-cols-[180px_1fr] sm:px-4 ${active ? "bg-white/80 shadow-[0_8px_30px_-16px_rgba(0,0,0,.35)]" : ""}`}>

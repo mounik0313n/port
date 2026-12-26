@@ -265,9 +265,9 @@
       "period": "Jul 2026 – Nov 2026",
       "location": "India",
       "points": [
-        "Built Python full-stack features for a cloud & AI optimisation platform.",
-        "Worked across backend APIs, data models and the web front end.",
-        "Contributed to AI-driven cost and performance optimisation workflows."
+        "Built Python features end to end (backend API, data model and web UI) for a cloud and AI optimisation platform.",
+        "Worked on AI-driven workflows that optimise cloud cost and performance for the platform's users.",
+        "Shipped across the stack in short cycles: API design, data modelling and front-end delivery."
       ],
       "tags": [
         "Python",
@@ -283,10 +283,10 @@
       "period": "Nov 2025 – Jul 2026",
       "location": "Hybrid",
       "points": [
-        "Contributed to VTOL aerial system development: system integration, validation and performance monitoring.",
-        "Built analytical dashboards tracking operational parameters and turning flight data into structured insights.",
-        "Developed Power BI dashboards for KPI tracking and IoT telemetry monitoring.",
-        "Focused on endurance, payload capability, reliability and cost-efficient deployment."
+        "Built Power BI dashboards that turn VTOL flight telemetry into live KPIs for integration and test teams.",
+        "Wired IoT sensor telemetry into real-time monitoring for endurance, payload and reliability checks.",
+        "Automated recurring KPI reporting with self-refreshing dashboards, replacing manual report building.",
+        "Supported defence monitoring work with the Indian Army's 11 Corps (Vajra Corps)."
       ],
       "tags": [
         "VTOL",
@@ -302,10 +302,9 @@
       "period": "Apr 2025 – Jul 2025",
       "location": "Jalandhar, Punjab · On-site",
       "points": [
-        "Delivered innovative design and technical solutions supporting operational readiness, as part of Team Reddix Tech Enterprises.",
-        "Awarded a Certificate of Appreciation by the 11 Corps Zone for outstanding contributions.",
-        "Attended the Arms Tech Expo and identified research gaps in practical defence technologies.",
-        "Learned to engineer for environments where failure is not acceptable: precision, testing and accountability."
+        "Earned a Certificate of Appreciation from the Indian Army's 11 Corps Zone for design and technical work on operational readiness.",
+        "Worked on-site with Army teams as part of Team Reddix Tech, where requirements come from the field, not a ticket.",
+        "Mapped research gaps in fielded defence technology at the Arms Tech Expo."
       ],
       "tags": [
         "Defence",
@@ -321,10 +320,10 @@
       "period": "Jun 2024 – Aug 2024",
       "location": "Bengaluru · Remote",
       "points": [
-        "Led a team on two real-time projects: US Pathway (ML & data analytics) and MED24 (web development).",
-        "Analysed 6+ datasets with 20,000+ records using EDA, preprocessing and statistics.",
-        "Shipped a real-time Power BI dashboard with 7+ KPIs for business-intelligence reporting.",
-        "Built MED24 in Flask with doctor booking, OTP email verification and bulk mailing."
+        "Led the team on 2 live projects: US Pathway (ML and analytics) and MED24 (web platform).",
+        "Analysed 6+ datasets (20,000+ records) with EDA, preprocessing and statistical techniques.",
+        "Shipped a real-time Power BI dashboard tracking 7+ business KPIs.",
+        "Built MED24 in Flask with doctor booking, OTP email verification and bulk mailing; it's live."
       ],
       "tags": [
         "Python",
@@ -376,7 +375,7 @@
       "hook": "Upload a chapter. Get a ready exam paper.",
       "problem": "Writing good MCQs by hand is slow, and maths papers are the slowest.",
       "built": "Bedrock + Llama 3 pipeline: OCR, topic extraction, difficulty tagging, distractors, LaTeX maths and PDF export.",
-      "result": "Built at the AWS Prompt Builder Hackathon; runs on EC2 behind IAM with Flask + Gunicorn."
+      "result": "Built at the AWS Prompt Builder Hackathon: 5 input formats, 3 difficulty levels, Llama 3 8B on Bedrock, served from EC2 behind IAM."
     },
     {
       "title": "Defence & VTOL Telemetry Analytics",
@@ -434,7 +433,7 @@
       "hook": "Who actually drives revenue, out of 4,000+ orders.",
       "problem": "Raw e-commerce orders don't say which customers are worth keeping.",
       "built": "Quantile segmentation and cohort analysis in Python, advanced SQL (CTEs, window functions) and a Power BI dashboard.",
-      "result": "Customer segments and retention cohorts the business can act on."
+      "result": "Quantile segments and retention cohorts across 4,000+ orders, in a Power BI dashboard the business can act on."
     },
     {
       "title": "Underwater UAV Telemetry & Analytics",
@@ -577,7 +576,7 @@
       ],
       "image": "/media/proj-med24.jpeg",
       "github": "https://github.com/mounik0313n/Project-1",
-      "demo": "",
+      "demo": "https://project-1-ten-delta.vercel.app",
       "featured": false,
       "hook": "",
       "problem": "",

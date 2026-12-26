@@ -298,3 +298,7 @@ main > section:not(#top) .glass img { transition: transform .8s cubic-bezier(.22
 :root:not([data-mode="light"]) :is(img[src*="flask.svg"], img[src*="github.svg"], img[src*="langchain.svg"], img[src*="langgraph.svg"], img[src*="modelcontextprotocol.svg"], img[src*="ollama.svg"], img[src*="threejs.svg"]) {
   filter: invert(1) brightness(1.1);
 }
+
+/* keyboard users can jump past the hero */
+.skip-link { position: fixed; left: 12px; top: -60px; z-index: 80; padding: .6rem 1rem; border-radius: 999px; background: var(--accent); color: var(--on-accent); font-weight: 600; transition: top .2s ease; }
+.skip-link:focus { top: 12px; }

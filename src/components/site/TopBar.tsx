@@ -9,12 +9,22 @@ import ThemeToggle from "./ThemeToggle";
 /** Floating glass nav that appears once the hero has scrolled away. */
 export default function TopBar({ c }: { c: SiteContent }) {
   const [show, setShow] = useState(false);
+  const [current, setCurrent] = useState("");
   useEffect(() => {
     const on = () => setShow(window.scrollY > window.innerHeight * 0.8);
     on();
     window.addEventListener("scroll", on, { passive: true });
     return () => window.removeEventListener("scroll", on);
   }, []);
+  // Highlight the section being read.
+  useEffect(() => {
+    const els = c.sections.map((s) => document.getElementById(s.id)).filter((e): e is HTMLElement => !!e);
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) if (e.isIntersecting) setCurrent(e.target.id);
+    }, { rootMargin: "-45% 0px -50% 0px" });
+    els.forEach((e) => io.observe(e));
+    return () => io.disconnect();
+  }, [c.sections]);
   const links = c.sections.filter((s) => s.visible && !["posts", "faq", "github", "blog", "collaborations"].includes(s.id));
   return (
     <AnimatePresence>
@@ -24,7 +34,11 @@ export default function TopBar({ c }: { c: SiteContent }) {
           <nav aria-label="Main" className="glass flex max-w-full items-center gap-1 overflow-x-auto !rounded-full p-1.5">
             <a href="#top" className="flex shrink-0 items-center gap-2 rounded-full bg-ink py-1 pl-1 pr-3 font-dot text-sm font-black tracking-wider text-white"><Logo className="size-7 text-ink" />{c.profile.brand}</a>
             {links.map((l) => (
-              <a key={l.id} href={`#${l.id}`} className="hidden shrink-0 rounded-full px-3 py-1.5 text-sm text-ink/75 transition hover:bg-[var(--glass-strong)] hover:text-ink md:block">{l.label}</a>
+              <a key={l.id} href={`#${l.id}`} aria-current={current === l.id ? "true" : undefined}
+                className={`relative hidden shrink-0 rounded-full px-3 py-1.5 text-sm transition md:block ${current === l.id ? "bg-[var(--bg)] text-ink" : "text-ink/70 hover:bg-[var(--bg)] hover:text-ink"}`}>
+                {l.label}
+                {current === l.id && <motion.span layoutId="nav-dot" className="absolute inset-x-3 -bottom-px h-0.5 rounded-full bg-accent" />}
+              </a>
             ))}
             <ThemeToggle className="ml-1 !size-8" />
             <a href={c.profile.cv} download className="ml-1 flex shrink-0 items-center gap-1.5 rounded-full bg-accent px-3 py-1.5 text-sm font-medium text-on-accent"><Download className="size-3.5" /> CV</a>
