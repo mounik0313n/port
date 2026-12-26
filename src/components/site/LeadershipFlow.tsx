@@ -30,8 +30,8 @@ export default function LeadershipFlow({ items }: { items: L[] }) {
     <div onMouseEnter={() => setHold(true)} onMouseLeave={() => setHold(false)}
       onKeyDown={(e) => { if (e.key === "ArrowRight") go(i + 1); if (e.key === "ArrowLeft") go(i - 1); }}
       role="region" aria-roledescription="carousel" aria-label="Positions and leadership" tabIndex={0}
-      className="relative outline-none">
-      <div className="relative mx-auto h-[500px] select-none sm:h-[470px]" style={{ perspective: "1600px" }}>
+      className="relative overflow-x-clip py-2 outline-none">
+      <div className="relative mx-auto h-[430px] select-none sm:h-[470px]" style={{ perspective: "1600px" }}>
         {items.map((l, k) => {
           let off = k - i;
           if (off > n / 2) off -= n;

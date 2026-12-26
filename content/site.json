@@ -41,13 +41,12 @@
     "brand": "MOUNIK.AI",
     "role": "AI & Data Engineer",
     "taglines": [
-      "Forward-deployed AI engineering",
-      "Generative AI & agents",
-      "Data pipelines & analytics",
-      "Defence & VTOL telemetry",
-      "Published researcher"
+      "forward-deployed AI",
+      "LLM tools on AWS Bedrock",
+      "telemetry for defence",
+      "data you can trust"
     ],
-    "intro": "I build AI and data systems that hold up in the real world: LLM pipelines on AWS Bedrock, SQL and Power BI analytics, and telemetry dashboards for VTOL and defence programmes, recognised by the Indian Army (11 Corps Zone).",
+    "intro": "AI and data engineer. I've built VTOL telemetry dashboards for the Indian Army, LLM tools on AWS Bedrock, and robots that won medals at a world championship. Looking for forward-deployed engineering roles.",
     "location": "Andhra Pradesh, India",
     "email": "mounik0313n@gmail.com",
     "phone": "+91 8500845500",
@@ -566,7 +565,9 @@
         "Technical documentation"
       ],
       "proof": "On-site requirements with the Indian Army (11 Corps) · US Pathway scoping at Futurense",
-      "learning": false
+      "learning": false,
+      "image": "/media/li/army-2.jpg",
+      "imageCaption": "On site with the Indian Army, 11 Corps Zone"
     },
     {
       "group": "Prototype",
@@ -584,7 +585,9 @@
         "AssemblyAI"
       ],
       "proof": "LLM Assessment Generator (AWS Prompt Builder Hackathon) · Nova local-LLM chatbot",
-      "learning": false
+      "learning": false,
+      "image": "/media/covers/llm-assessment.svg",
+      "imageCaption": "LLM assessment generator, AWS Prompt Builder Hackathon"
     },
     {
       "group": "Engineer data",
@@ -599,7 +602,9 @@
         "EDA & statistics"
       ],
       "proof": "Customer analytics on 4,000+ records · Contextual market basket analysis (AAIIC 2025)",
-      "learning": false
+      "learning": false,
+      "image": "/media/covers/market-basket.svg",
+      "imageCaption": "Contextual market basket analysis, AAIIC 2025"
     },
     {
       "group": "Deploy",
@@ -615,7 +620,9 @@
         "Git & GitHub"
       ],
       "proof": "VTOL integration at Reddix Tech · Python full-stack platform at ZIVANEX",
-      "learning": false
+      "learning": false,
+      "image": "/media/covers/defence-monitoring.svg",
+      "imageCaption": "VTOL telemetry, built for field deployment"
     },
     {
       "group": "Measure",
@@ -630,7 +637,9 @@
         "Team leadership"
       ],
       "proof": "VTOL flight-data dashboards · Team lead for US Pathway & MED24",
-      "learning": false
+      "learning": false,
+      "image": "/media/covers/customer-analytics.svg",
+      "imageCaption": "KPI and revenue dashboards in Power BI"
     },
     {
       "group": "Learning now",
@@ -644,7 +653,9 @@
         "Vector databases"
       ],
       "proof": "",
-      "learning": true
+      "learning": true,
+      "image": "",
+      "imageCaption": ""
     }
   ],
   "spotlights": [
@@ -677,7 +688,7 @@
     }
   ],
   "gallery": {
-    "enabled": true,
+    "enabled": false,
     "speed": 60,
     "items": [
       {
@@ -1309,13 +1320,6 @@
   },
   "sections": [
     {
-      "id": "about",
-      "label": "About",
-      "visible": true,
-      "title": "Data in, decisions out.",
-      "intro": ""
-    },
-    {
       "id": "experience",
       "label": "Experience",
       "visible": true,
@@ -1330,17 +1334,10 @@
       "intro": ""
     },
     {
-      "id": "caseStudies",
-      "label": "Case studies",
+      "id": "highlights",
+      "label": "Highlights",
       "visible": true,
-      "title": "Deployed, end to end.",
-      "intro": "Problem, what I built on the ground, and what changed."
-    },
-    {
-      "id": "research",
-      "label": "Research",
-      "visible": true,
-      "title": "Published and certified.",
+      "title": "Wins & leadership.",
       "intro": ""
     },
     {
@@ -1351,39 +1348,18 @@
       "intro": "The forward-deployed loop, and the tools I use at each stage."
     },
     {
-      "id": "highlights",
-      "label": "Highlights",
+      "id": "research",
+      "label": "Research",
       "visible": true,
-      "title": "Wins & leadership.",
+      "title": "Published and certified.",
       "intro": ""
     },
     {
-      "id": "collaborations",
-      "label": "Collaborations",
-      "visible": false,
-      "title": "Teams I build with.",
-      "intro": ""
-    },
-    {
-      "id": "github",
-      "label": "GitHub",
+      "id": "caseStudies",
+      "label": "Case studies",
       "visible": true,
-      "title": "Fresh from GitHub.",
-      "intro": "Pulled live from my public repositories and refreshed every hour."
-    },
-    {
-      "id": "posts",
-      "label": "Posts",
-      "visible": true,
-      "title": "From LinkedIn.",
-      "intro": "Milestones as they happened. Swipe or scroll sideways."
-    },
-    {
-      "id": "blog",
-      "label": "Blog",
-      "visible": true,
-      "title": "Field notes.",
-      "intro": "Short write-ups on building, deploying and what broke along the way."
+      "title": "Deployed, end to end.",
+      "intro": "Problem, what I built on the ground, and what changed."
     },
     {
       "id": "faq",
@@ -1397,6 +1373,41 @@
       "label": "Contact",
       "visible": true,
       "title": "Say hello.",
+      "intro": ""
+    },
+    {
+      "id": "about",
+      "label": "About",
+      "visible": false,
+      "title": "Data in, decisions out.",
+      "intro": ""
+    },
+    {
+      "id": "posts",
+      "label": "Posts",
+      "visible": false,
+      "title": "From LinkedIn.",
+      "intro": "Milestones as they happened. Swipe or scroll sideways."
+    },
+    {
+      "id": "github",
+      "label": "GitHub",
+      "visible": false,
+      "title": "Fresh from GitHub.",
+      "intro": "Pulled live from my public repositories and refreshed every hour."
+    },
+    {
+      "id": "blog",
+      "label": "Blog",
+      "visible": false,
+      "title": "Field notes.",
+      "intro": "Short write-ups on building, deploying and what broke along the way."
+    },
+    {
+      "id": "collaborations",
+      "label": "Collaborations",
+      "visible": false,
+      "title": "Teams I build with.",
       "intro": ""
     }
   ],
@@ -1533,6 +1544,7 @@
     "enabled": true,
     "showPhone": false,
     "experienceLimit": 0,
+    "pointsPerRole": 2,
     "summary": "AI and Data Engineering graduate with four internships across data analytics, generative AI and defence R&D. I work in Python, SQL, AWS Bedrock and Power BI, and have built LLM-based assessment tools, customer analytics and real-time monitoring dashboards. Published in Springer Nature and CRC Press.",
     "skills": [
       {
@@ -1562,29 +1574,26 @@
     ],
     "projects": [
       {
-        "title": "LLM-Based Educational Assessment and Question Generation System",
-        "tech": "Python, AWS Bedrock, Llama 3, OCR, Flask, LaTeX",
+        "title": "LLM-Based Assessment and Question Generator",
+        "tech": "Python, AWS Bedrock, Llama 3, OCR, Flask",
         "points": [
-          "Built an assessment platform on AWS Bedrock and Llama 3 that generates multiple-choice questions from PDF, DOCX, PPTX and image files.",
-          "Added topic extraction, difficulty classification, distractor generation and OCR-based maths processing with LaTeX rendering.",
-          "First version built at the AWS Prompt Builder Hackathon."
+          "Built a platform on AWS Bedrock and Llama 3 that generates multiple-choice questions from PDF, DOCX, PPTX and image files, first shown at the AWS Prompt Builder Hackathon.",
+          "Added topic extraction, difficulty levels, distractor generation and OCR for maths with LaTeX rendering."
         ]
       },
       {
-        "title": "Customer Analytics and Revenue Intelligence Platform",
-        "tech": "Python, PostgreSQL, SQL, Pandas, Power BI",
+        "title": "Customer Analytics and Revenue Intelligence",
+        "tech": "Python, PostgreSQL, Pandas, Power BI",
         "points": [
-          "Cleaned and segmented 4,000+ e-commerce records using median imputation and quantile-based segmentation.",
-          "Wrote SQL workflows with CTEs, window functions and CASE logic to find retention and revenue patterns.",
+          "Segmented 4,000+ e-commerce records and wrote SQL with CTEs and window functions to find retention and revenue patterns.",
           "Built Power BI dashboards for customer behaviour and revenue tracking."
         ]
       },
       {
-        "title": "Real-Time Underwater UAV Telemetry and Analytics System",
+        "title": "Real-Time Underwater UAV Telemetry System",
         "tech": "Python, Power BI, IoT sensors",
         "points": [
-          "Built a real-time analytics system for underwater UAV sensor telemetry with KPI tracking and anomaly detection.",
-          "Designed dashboards for situational awareness and mission decision support."
+          "Built real-time analytics for underwater UAV sensor telemetry with KPI tracking, anomaly detection and decision-support dashboards."
         ]
       }
     ],
@@ -1598,5 +1607,122 @@
         ]
       }
     ]
-  }
+  },
+  "techStack": [
+    {
+      "name": "Python",
+      "logo": "/media/tech/python.svg",
+      "category": "Language"
+    },
+    {
+      "name": "SQL · PostgreSQL",
+      "logo": "/media/tech/postgresql.svg",
+      "category": "Data"
+    },
+    {
+      "name": "MySQL",
+      "logo": "/media/tech/mysql.svg",
+      "category": "Data"
+    },
+    {
+      "name": "Pandas",
+      "logo": "/media/tech/pandas.svg",
+      "category": "Data"
+    },
+    {
+      "name": "NumPy",
+      "logo": "/media/tech/numpy.svg",
+      "category": "Data"
+    },
+    {
+      "name": "Matplotlib",
+      "logo": "/media/tech/matplotlib.svg",
+      "category": "Data"
+    },
+    {
+      "name": "Jupyter",
+      "logo": "/media/tech/jupyter.svg",
+      "category": "Data"
+    },
+    {
+      "name": "Power BI",
+      "logo": "/media/tech/powerbi.svg",
+      "category": "Analytics"
+    },
+    {
+      "name": "AWS Bedrock",
+      "logo": "/media/tech/amazonaws.svg",
+      "category": "Cloud"
+    },
+    {
+      "name": "Azure",
+      "logo": "/media/tech/azure.svg",
+      "category": "Cloud"
+    },
+    {
+      "name": "Llama 3",
+      "logo": "/media/tech/meta.svg",
+      "category": "GenAI"
+    },
+    {
+      "name": "Gemini",
+      "logo": "/media/tech/googlegemini.svg",
+      "category": "GenAI"
+    },
+    {
+      "name": "LangChain",
+      "logo": "/media/tech/langchain.svg",
+      "category": "GenAI"
+    },
+    {
+      "name": "Ollama",
+      "logo": "/media/tech/ollama.svg",
+      "category": "GenAI"
+    },
+    {
+      "name": "MCP",
+      "logo": "/media/tech/modelcontextprotocol.svg",
+      "category": "GenAI"
+    },
+    {
+      "name": "Flask",
+      "logo": "/media/tech/flask.svg",
+      "category": "Backend"
+    },
+    {
+      "name": "Gunicorn",
+      "logo": "/media/tech/gunicorn.svg",
+      "category": "Backend"
+    },
+    {
+      "name": "Java",
+      "logo": "/media/tech/java.svg",
+      "category": "Language"
+    },
+    {
+      "name": "Git",
+      "logo": "/media/tech/git.svg",
+      "category": "Tools"
+    },
+    {
+      "name": "GitHub",
+      "logo": "/media/tech/github.svg",
+      "category": "Tools"
+    },
+    {
+      "name": "Docker",
+      "logo": "/media/tech/docker.svg",
+      "category": "Tools"
+    },
+    {
+      "name": "Three.js",
+      "logo": "/media/tech/threejs.svg",
+      "category": "Frontend"
+    },
+    {
+      "name": "Electron",
+      "logo": "/media/tech/electron.svg",
+      "category": "Frontend"
+    }
+  ]
 }

@@ -186,3 +186,6 @@ main > section:not(#top) .glass,
 @keyframes logo-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 .logo-draw { animation: logo-draw 1.4s cubic-bezier(.22,1,.36,1) .2s both; }
 @media (prefers-reduced-motion: reduce) { .logo-draw { animation: none; } }
+
+/* nothing may push the page wider than the screen (3D cards fan out sideways) */
+html, body { overflow-x: clip; }

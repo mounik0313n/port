@@ -13,7 +13,7 @@ type Project = SiteContent["projects"][number];
 
 function Thumb({ p, big = false }: { p: Project; big?: boolean }) {
   if (p.image) {
-    return <Image src={p.image} alt={`${p.title} screenshot`} fill sizes={big ? "(min-width:1024px) 60vw, 100vw" : "(min-width:1024px) 33vw, 100vw"} className="object-cover transition duration-700 group-hover:scale-105" />;
+    return <Image src={p.image} alt={`${p.title} screenshot`} fill sizes={big ? "(min-width:1024px) 60vw, 100vw" : "(min-width:640px) 50vw, 100vw"} className="object-cover transition duration-700 group-hover:scale-105" />;
   }
   // No screenshot: a generated glass "poster" with the project's initials.
   const initials = p.title.split(/\s+/).filter((w) => /^[A-Za-z]/.test(w)).slice(0, 2).map((w) => w[0]).join("");
@@ -49,9 +49,9 @@ export default function Projects({ projects }: { projects: Project[] }) {
           </button>
         ))}
       </div>
-      <motion.div layout className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <motion.div layout className="grid gap-5 sm:grid-cols-2">
         <AnimatePresence mode="popLayout">
-          {(all || cat !== "All" ? list : list.slice(0, 6)).map((p) => (
+          {(all || cat !== "All" ? list : list.slice(0, 4)).map((p) => (
             <motion.div key={p.title} layout initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.96 }} transition={{ duration: 0.35 }}>
               <TiltCard className="h-full cursor-pointer">
                 <button onClick={() => setOpen(p)} className="block w-full text-left" aria-label={`Open ${p.title}`}>
@@ -71,7 +71,7 @@ export default function Projects({ projects }: { projects: Project[] }) {
           ))}
         </AnimatePresence>
       </motion.div>
-      {cat === "All" && list.length > 6 && (
+      {cat === "All" && list.length > 4 && (
         <div className="mt-6 text-center">
           <button onClick={() => setAll((v) => !v)} className="btn btn-ghost">
             {all ? "Show fewer" : `Show all ${list.length} projects`}

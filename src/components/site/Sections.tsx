@@ -126,7 +126,7 @@ export function Research({ c, index }: P) {
 export function Skills({ c, index }: P) {
   return (
     <Section id="skills" index={index} label="Skills" title="How I work." intro="The forward-deployed loop, and the tools I use at each stage.">
-      <Reveal><Toolkit groups={c.skills} /></Reveal>
+      <Reveal><Toolkit groups={c.skills} stack={c.techStack} /></Reveal>
     </Section>
   );
 }

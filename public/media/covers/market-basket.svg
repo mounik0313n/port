@@ -35,13 +35,13 @@
   <path d="M684 346 C760 340 790 330 852 330" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="2" stroke-dasharray="5 7"/>
   <g font-family="ui-monospace, Menlo, monospace" fill="#fff">
     <rect x="48" y="48" width="280" height="140" rx="18" fill="#fff" fill-opacity=".07" stroke="#fff" stroke-opacity=".18"/>
-    <text x="72" y="86" font-size="18" opacity=".6">BASKETS</text><text x="72" y="142" font-size="48" font-weight="700">48,210</text><text x="72" y="172" font-size="14" opacity=".55">min_sup 0.02 · min_conf 0.6</text>
+    <text x="72" y="86" font-size="18" opacity=".6">BASKETS</text><text x="72" y="142" font-size="48" font-weight="700">n baskets</text><text x="72" y="172" font-size="14" opacity=".55">min_support · min_confidence</text>
     <rect x="852" y="250" width="300" height="180" rx="18" fill="#fff" fill-opacity=".09" stroke="#fff" stroke-opacity=".28"/>
-    <text x="876" y="284" font-size="15" opacity=".6">RULE #07 · WINTER · 06-10h</text>
+    <text x="876" y="284" font-size="15" opacity=".6">RULE · SEASON · TIME OF DAY</text>
     <text x="876" y="322" font-size="21" font-weight="700">{bread, milk} → eggs</text>
-    <text x="876" y="362" font-size="18">conf 0.72</text><text x="1012" y="362" font-size="18">lift 1.9</text>
+    <text x="876" y="362" font-size="18">confidence</text><text x="1012" y="362" font-size="18">lift</text>
     <rect x="876" y="382" width="252" height="6" rx="3" opacity=".15"/><rect x="876" y="382" width="181" height="6" rx="3"/>
-    <text x="876" y="414" font-size="13" opacity=".5">support 0.034</text>
+    <text x="876" y="414" font-size="13" opacity=".5">support</text>
     <g transform="translate(1032 128)">
       <circle r="70" fill="none" stroke="#fff" stroke-opacity=".2" stroke-width="2"/>
       <circle r="50" fill="none" stroke="#fff" stroke-opacity=".12"/>

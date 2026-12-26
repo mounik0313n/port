@@ -77,11 +77,15 @@ export default function MedalBoard({ items }: { items: A[] }) {
   const top = ["gold", "silver", "bronze"].map((m) => items.find((a) => a.medal === m)).filter(Boolean) as A[];
   const rest = items.filter((a) => !top.includes(a));
   const [open, setOpen] = useState<number | null>(null);
+  const [all, setAll] = useState(false);
   if (!items.length) return null;
   return (
     <div>
       {top.length === 3 && <Podium top={top} />}
-      {rest.length > 0 && (
+      {rest.length > 0 && !all && (
+        <div className="mt-8 text-center"><button type="button" onClick={() => setAll(true)} className="btn btn-ghost">See all {items.length} results</button></div>
+      )}
+      {rest.length > 0 && all && (
         <ol className="mx-auto mt-10 grid max-w-4xl gap-2">
           {rest.map((a, n) => {
             const on = open === n;

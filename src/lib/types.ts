@@ -77,9 +77,11 @@ export type SiteContent = {
   publications: { title: string; publisher: string; series: string; link: string; cover: string }[];
   certifications: { name: string; issuer: string; link: string; logo: string }[];
   /** The FDE loop: each group is a stage. `symbol` picks the icon (discover, prototype, data, deploy, measure, learn); `learning: true` shows the group as "Learning now". */
-  skills: { group: string; items: string[]; symbol?: string; headline?: string; blurb?: string; proof?: string; learning?: boolean }[];
+  skills: { group: string; items: string[]; symbol?: string; image?: string; imageCaption?: string; headline?: string; blurb?: string; proof?: string; learning?: boolean }[];
   spotlights: { tag: string; title: string; subtitle: string; description: string; images: string[]; link: string; linkLabel: string }[];
   gallery: { enabled: boolean; speed: number; items: { image: string; caption: string }[] };
+  /** Logo wall in How I work. Logo: an SVG or PNG (Devicon / Simple Icons work well). */
+  techStack?: { name: string; logo: string; category: string }[];
   /** medal: gold | silver | bronze | podium | honour */
   achievements: { title: string; event: string; date: string; image: string; medal?: string; link?: string }[];
   leadership: { title: string; role: string; date: string; description: string; image: string; link?: string }[];
@@ -103,6 +105,8 @@ export type SiteContent = {
   sections: { id: string; label: string; visible: boolean; title?: string; intro?: string }[];
   /** The plain, ATS-friendly résumé at /resume. experienceLimit 0 shows every role. */
   resume?: {
+    /** Max bullets shown per experience role on the resume (0 = all). */
+    pointsPerRole: number;
     enabled: boolean;
     showPhone: boolean;
     summary: string;

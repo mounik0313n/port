@@ -11,7 +11,7 @@ type Status = { kind: "idle" | "saving" | "ok" | "error" | "info"; msg?: string;
 const GROUPS: { title: string; keys: [string, string][] }[] = [
   { title: "Hero & banners", keys: [["profile", "Profile & hero"], ["hero", "Hero switches"], ["announcement", "Announcement banner"], ["marquee", "Moving banner"], ["stats", "Hero stats"], ["themes", "Colour themes"]] },
   { title: "Story", keys: [["about", "About"], ["experience", "Experience"], ["education", "Education"], ["projects", "Projects"]] },
-  { title: "Proof", keys: [["publications", "Publications"], ["certifications", "Certifications"], ["skills", "Skills"], ["spotlights", "Spotlight stories"], ["gallery", "Photo banner"], ["achievements", "Achievements"], ["leadership", "Leadership & events"], ["collaborations", "Collaborations"]] },
+  { title: "Proof", keys: [["publications", "Publications"], ["certifications", "Certifications"], ["skills", "How I work"], ["techStack", "Tech logos"], ["spotlights", "Spotlight stories"], ["gallery", "Photo banner"], ["achievements", "Achievements"], ["leadership", "Leadership & events"], ["collaborations", "Collaborations"]] },
   { title: "Writing", keys: [["caseStudies", "Case studies"], ["blog", "Blog posts"]] },
   { title: "Feeds", keys: [["posts", "LinkedIn posts"], ["github", "GitHub feed"]] },
   { title: "Engage", keys: [["contact", "Contact form"], ["chatbot", "Chatbot rules"], ["faq", "FAQ"]] },
@@ -22,6 +22,7 @@ const HELP: Record<string, string> = {
   profile: "Your name, role, rotating taglines, intro, portrait and CV file. Upload a new CV here to update every Download CV button.",
   announcement: "The pill shown above the banner. Turn it off with Enabled.",
   marquee: "The scrolling ticker under the banner. Add a logo to any item, or leave it empty for a dot.",
+  techStack: "The logo wall in How I work. Each tool has a name, a logo (upload an SVG or pick one; free logos: devicon.dev and simpleicons.org) and a category. Logos light up when a stage uses that tool.",
   hero: "Switch extras on the first screen on or off. All are off by default for a calm first visit: side rail, name chip, the big portrait behind the 3D, the floating cards with dashed lines, and the small bar charts under the stats.",
   themes: "One theme is picked per visit, rotating through this list.",
   projects: "Featured projects show first. Leave Image empty to get a generated cover.",
