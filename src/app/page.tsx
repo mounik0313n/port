@@ -26,7 +26,7 @@ export default async function Home() {
       case "experience": return <Experience key={id} c={c} index={index} />;
       case "projects":
         return (
-          <Section key={id} id="projects" index={index} label="Projects" title="Selected work." intro="From LLM pipelines to Power BI command centres. Tap a card for details, code and demos.">
+          <Section key={id} id="projects" index={index} label="Projects" title="Selected work.">
             <Projects projects={c.projects} />
           </Section>
         );

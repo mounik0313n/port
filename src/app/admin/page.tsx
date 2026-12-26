@@ -9,24 +9,26 @@ type Status = { kind: "idle" | "saving" | "ok" | "error" | "info"; msg?: string;
 
 // Friendly names and order for the sidebar. Any other top-level key still appears under "Other".
 const GROUPS: { title: string; keys: [string, string][] }[] = [
-  { title: "Hero & banners", keys: [["profile", "Profile & hero"], ["announcement", "Announcement banner"], ["marquee", "Moving banner"], ["stats", "Hero stats"], ["themes", "Colour themes"]] },
+  { title: "Hero & banners", keys: [["profile", "Profile & hero"], ["hero", "Hero switches"], ["announcement", "Announcement banner"], ["marquee", "Moving banner"], ["stats", "Hero stats"], ["themes", "Colour themes"]] },
   { title: "Story", keys: [["about", "About"], ["experience", "Experience"], ["education", "Education"], ["projects", "Projects"]] },
   { title: "Proof", keys: [["publications", "Publications"], ["certifications", "Certifications"], ["skills", "Skills"], ["spotlights", "Spotlight stories"], ["gallery", "Photo banner"], ["achievements", "Achievements"], ["leadership", "Leadership & events"], ["collaborations", "Collaborations"]] },
   { title: "Writing", keys: [["caseStudies", "Case studies"], ["blog", "Blog posts"]] },
   { title: "Feeds", keys: [["posts", "LinkedIn posts"], ["github", "GitHub feed"]] },
   { title: "Engage", keys: [["contact", "Contact form"], ["chatbot", "Chatbot rules"], ["faq", "FAQ"]] },
-  { title: "Site", keys: [["sections", "Section order & visibility"], ["meta", "SEO"]] },
+  { title: "Site", keys: [["sections", "Section order & visibility"], ["meta", "SEO"], ["resume", "Resume (ATS)"]] },
 ];
 
 const HELP: Record<string, string> = {
   profile: "Your name, role, rotating taglines, intro, portrait and CV file. Upload a new CV here to update every Download CV button.",
   announcement: "The pill shown above the banner. Turn it off with Enabled.",
   marquee: "The scrolling ticker under the banner. Add a logo to any item, or leave it empty for a dot.",
+  hero: "Switch extras on the first screen on or off. All are off by default for a calm first visit: side rail, name chip, the big portrait behind the 3D, the floating cards with dashed lines, and the small bar charts under the stats.",
   themes: "One theme is picked per visit, rotating through this list.",
   projects: "Featured projects show first. Leave Image empty to get a generated cover.",
   posts: "Paste LinkedIn post links with a title and excerpt. The section hides when empty.",
   chatbot: "The assistant answers with the rule whose keywords best match the question.",
   sections: "Reorder with the arrows; turn sections on or off with Visible.",
+  resume: "The plain one-page résumé at /resume for job portals and ATS parsers. Name, contact, education, experience, publications and certifications come from the other sections; here you set the summary, skill lines, résumé projects, extra sections, how many roles to show (0 = all) and whether the phone number appears. Untick Enabled to hide the page.",
   meta: "Title, description, keywords, share image and search-engine verification codes. Drives SEO, social cards, llms.txt and structured data.",
   github: "Live repositories are pulled from GitHub hourly. Hide repos by name.",
   contact: "Messages are emailed to you through Web3Forms using this access key.",
@@ -34,8 +36,9 @@ const HELP: Record<string, string> = {
   gallery: "The moving photo banner. Each item is an image with a short caption; Speed sets how fast it scrolls and Enabled hides it.",
   education: "Degrees and schools, newest first. Add a logo to show it beside each entry.",
   experience: "Roles and internships, newest first. Points become the bullet list; add the company logo for the timeline.",
-  achievements: "Wins, podiums and awards. Add a photo or certificate image to each; order here is the order on the site.",
-  leadership: "Events you led, organised or volunteered at.",
+  achievements: "Wins, podiums and awards. Medal picks the disc (gold 1, silver 2, bronze 3, podium trophy, honour star). The photo shows when a visitor points at the row; Link is optional. Order here is the order on the site.",
+  leadership: "Positions you held: Role is the big line, Title the event or organisation. Shown as a timeline with the photo beside each; Link is optional.",
+  skills: "The How I work loop. Each group is one stage: Symbol picks its icon, Headline and Blurb explain the stage, Items are the tools (the first one is highlighted), Proof names where you used them. Tick Learning on a group to show it as Learning now.",
   collaborations: "Organisations and teams you have worked with. Logos show in the collaborations strip.",
   faq: "Each Q&A also feeds Google's FAQ rich results and AI answer engines",
   caseStudies: "Each one gets its own page at /case-studies/<slug> with SEO metadata. Body supports ## headings, - bullets and blank-line paragraphs. Untick Published to hide a draft.",

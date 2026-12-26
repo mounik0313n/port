@@ -60,6 +60,14 @@
     "linkedin": "https://www.linkedin.com/in/javvaji-mounik-prasad/",
     "portraitMono": "/media/portrait-mono.jpg"
   },
+  "hero": {
+    "showRail": false,
+    "showProfileChip": false,
+    "showBackdropPortrait": false,
+    "showFloatingCards": false,
+    "showStatBars": false,
+    "showSocialRow": true
+  },
   "themes": [
     {
       "name": "Ember",
@@ -365,7 +373,7 @@
         "Three.js",
         "Electron"
       ],
-      "image": "",
+      "image": "/media/covers/nova.svg",
       "github": "https://github.com/mounik0313n/Nova",
       "demo": "",
       "featured": true
@@ -394,7 +402,7 @@
         "WebXR",
         "JavaScript"
       ],
-      "image": "",
+      "image": "/media/covers/ar-stem.svg",
       "github": "https://github.com/mounik0313n/arvr",
       "demo": "",
       "featured": false
@@ -409,7 +417,7 @@
         "Python",
         "Retail analytics"
       ],
-      "image": "/media/covers/customer-analytics.svg",
+      "image": "/media/covers/market-basket.svg",
       "github": "",
       "demo": "https://www.linkedin.com/feed/update/urn:li:activity:7355265627034472448/",
       "featured": false
@@ -438,7 +446,7 @@
         "JavaScript",
         "Auth"
       ],
-      "image": "",
+      "image": "/media/covers/crav.svg",
       "github": "https://github.com/mounik0313n/crav",
       "demo": "",
       "featured": false
@@ -546,68 +554,97 @@
   ],
   "skills": [
     {
-      "group": "Forward-deployed delivery",
+      "group": "Discover",
+      "symbol": "discover",
+      "headline": "Sit with the people who will use it.",
+      "blurb": "Shadow the users, map the real workflow, and turn a vague ask into a scoped problem with a success metric everyone agrees on.",
       "items": [
-        "Customer discovery & scoping",
-        "Rapid prototyping",
-        "On-site deployment",
-        "Stakeholder demos",
-        "Technical documentation",
-        "Team leadership"
-      ]
+        "Customer discovery",
+        "Requirements to specs",
+        "Stakeholder interviews",
+        "Success metrics",
+        "Technical documentation"
+      ],
+      "proof": "On-site requirements with the Indian Army (11 Corps) · US Pathway scoping at Futurense",
+      "learning": false
     },
     {
-      "group": "GenAI & agents",
+      "group": "Prototype",
+      "symbol": "prototype",
+      "headline": "Prove it in days, not quarters.",
+      "blurb": "Put a working GenAI prototype in front of users fast, then harden what earns its keep.",
       "items": [
-        "LLM apps (AWS Bedrock, Llama 3)",
         "Prompt engineering",
         "RAG",
         "AI agents",
+        "LLM apps (AWS Bedrock, Llama 3)",
+        "Gemini API",
         "LangChain",
         "OCR pipelines",
-        "Gemini API",
         "AssemblyAI"
-      ]
+      ],
+      "proof": "LLM Assessment Generator (AWS Prompt Builder Hackathon) · Nova local-LLM chatbot",
+      "learning": false
     },
     {
-      "group": "Data engineering & analytics",
+      "group": "Engineer data",
+      "symbol": "data",
+      "headline": "Make the data trustworthy.",
+      "blurb": "Clean, model and query the data the product depends on, so answers hold up when someone checks them.",
       "items": [
         "Python",
         "SQL (PostgreSQL, MySQL)",
         "Pandas & NumPy",
         "Data modelling & ETL",
-        "EDA & statistics",
-        "Power BI & KPI dashboards"
-      ]
+        "EDA & statistics"
+      ],
+      "proof": "Customer analytics on 4,000+ records · Contextual market basket analysis (AAIIC 2025)",
+      "learning": false
     },
     {
-      "group": "Cloud, APIs & deployment",
+      "group": "Deploy",
+      "symbol": "deploy",
+      "headline": "Ship it where the work happens.",
+      "blurb": "Deploy on the customer's ground: cloud, APIs and devices, with the boring reliability work done.",
       "items": [
         "AWS (Bedrock, EC2, IAM)",
         "Microsoft Azure (certified)",
         "Flask & Gunicorn APIs",
         "Full-stack Python",
+        "IoT telemetry",
         "Git & GitHub"
-      ]
+      ],
+      "proof": "VTOL integration at Reddix Tech · Python full-stack platform at ZIVANEX",
+      "learning": false
     },
     {
-      "group": "Systems & telemetry",
+      "group": "Measure",
+      "symbol": "measure",
+      "headline": "Prove it worked, then iterate.",
+      "blurb": "Instrument the outcome, show it to stakeholders, and feed what you learn into the next loop.",
       "items": [
-        "IoT telemetry",
-        "VTOL flight-data analytics",
+        "Power BI & KPI dashboards",
         "Real-time monitoring",
-        "Robotics",
-        "Reliability testing"
-      ]
+        "Reliability testing",
+        "Stakeholder demos",
+        "Team leadership"
+      ],
+      "proof": "VTOL flight-data dashboards · Team lead for US Pathway & MED24",
+      "learning": false
     },
     {
       "group": "Learning now",
+      "symbol": "learn",
+      "headline": "",
+      "blurb": "",
       "items": [
         "Docker",
         "Agent evals",
         "MCP & tool-calling",
         "Vector databases"
-      ]
+      ],
+      "proof": "",
+      "learning": true
     }
   ],
   "spotlights": [
@@ -690,49 +727,65 @@
       "title": "Gold, Robo Race",
       "event": "TECHNOXIAN'25 World Robotics Championship",
       "date": "Feb 2026",
-      "image": "/media/li/technoxian-4.jpg"
+      "image": "/media/li/technoxian-4.jpg",
+      "medal": "gold",
+      "link": ""
     },
     {
       "title": "Silver, Robo Hockey · Bronze, Drone Soccer",
       "event": "TECHNOXIAN'25 World Robotics Championship",
       "date": "Feb 2026",
-      "image": "/media/li/technoxian-1.jpg"
+      "image": "/media/li/technoxian-1.jpg",
+      "medal": "silver",
+      "link": ""
     },
     {
       "title": "2nd place, RoboSoccer",
       "event": "ESYA'25, IIIT Delhi",
       "date": "Feb 2026",
-      "image": "/media/li/esya-1.jpg"
+      "image": "/media/li/esya-1.jpg",
+      "medal": "silver",
+      "link": ""
     },
     {
       "title": "Certificate of Appreciation",
       "event": "Indian Army, 11 Corps Zone",
       "date": "2025",
-      "image": "/media/li/army-certificate.jpg"
+      "image": "/media/li/army-certificate.jpg",
+      "medal": "honour",
+      "link": ""
     },
     {
       "title": "Recognised two years running",
       "event": "LPU Achievers' Meet",
       "date": "May 2025",
-      "image": "/media/li/achievers-1.jpg"
+      "image": "/media/li/achievers-1.jpg",
+      "medal": "honour",
+      "link": ""
     },
     {
       "title": "Runner-up, Gear.Blitz Robo-Championship",
       "event": "UTKANSH'25, NIT Jalandhar",
       "date": "Mar 2025",
-      "image": "/media/ach-gearblitz.jpg"
+      "image": "/media/ach-gearblitz.jpg",
+      "medal": "silver",
+      "link": ""
     },
     {
       "title": "Runner-up, Robo War (7.5 kg)",
       "event": "CELESTA 2024",
       "date": "Oct 2024",
-      "image": "/media/ach-robowar.png"
+      "image": "/media/ach-robowar.png",
+      "medal": "silver",
+      "link": ""
     },
     {
       "title": "3rd place, Cosmoclench",
       "event": "Pushpa Gujral Science City",
       "date": "Sep 2023",
-      "image": "/media/ach-cosmoclench-pushpa.jpg"
+      "image": "/media/ach-cosmoclench-pushpa.jpg",
+      "medal": "bronze",
+      "link": ""
     }
   ],
   "leadership": [
@@ -741,21 +794,24 @@
       "role": "Technical Lead & Event Coordinator",
       "date": "2024",
       "description": "Ran technical infrastructure and coordination for India's premier hackathon at LPU, overseeing team operations and implementation.",
-      "image": "/media/event-sih.jpg"
+      "image": "/media/event-sih.jpg",
+      "link": ""
     },
     {
       "title": "Tech Sprint 2.0",
       "role": "Event Director & Technical Head",
       "date": "Feb 2024",
       "description": "Organised Tech Sprint 2.0, leading e-sports competitions and technical operations end to end.",
-      "image": "/media/event-techsprint.jpg"
+      "image": "/media/event-techsprint.jpg",
+      "link": ""
     },
     {
       "title": "Parliament of India delegation",
       "role": "LPU student delegate",
       "date": "Aug 2025",
       "description": "Part of LPU's civic-engagement delegation to the Lok Sabha, Rajya Sabha and Rashtrapati Bhavan; met Dr. Ashok Kumar Mittal, MP (Rajya Sabha) and Chancellor of LPU.",
-      "image": "/media/li/parliament-1.jpg"
+      "image": "/media/li/parliament-1.jpg",
+      "link": ""
     }
   ],
   "collaborations": [
@@ -1255,67 +1311,93 @@
     {
       "id": "about",
       "label": "About",
-      "visible": true
+      "visible": true,
+      "title": "Data in, decisions out.",
+      "intro": ""
     },
     {
       "id": "experience",
       "label": "Experience",
-      "visible": true
+      "visible": true,
+      "title": "Where I've shipped.",
+      "intro": "Internships where I turned telemetry, campaigns and applications into dashboards people use."
     },
     {
       "id": "projects",
       "label": "Projects",
-      "visible": true
+      "visible": true,
+      "title": "Selected work.",
+      "intro": ""
     },
     {
       "id": "caseStudies",
       "label": "Case studies",
-      "visible": true
+      "visible": true,
+      "title": "Deployed, end to end.",
+      "intro": "Problem, what I built on the ground, and what changed."
     },
     {
       "id": "research",
       "label": "Research",
-      "visible": true
+      "visible": true,
+      "title": "Published and certified.",
+      "intro": ""
     },
     {
       "id": "skills",
       "label": "Skills",
-      "visible": true
+      "visible": true,
+      "title": "How I work.",
+      "intro": "The forward-deployed loop, and the tools I use at each stage."
     },
     {
       "id": "highlights",
       "label": "Highlights",
-      "visible": true
+      "visible": true,
+      "title": "Wins & leadership.",
+      "intro": ""
     },
     {
       "id": "collaborations",
       "label": "Collaborations",
-      "visible": false
+      "visible": false,
+      "title": "Teams I build with.",
+      "intro": ""
     },
     {
       "id": "github",
       "label": "GitHub",
-      "visible": true
+      "visible": true,
+      "title": "Fresh from GitHub.",
+      "intro": "Pulled live from my public repositories and refreshed every hour."
     },
     {
       "id": "posts",
       "label": "Posts",
-      "visible": true
+      "visible": true,
+      "title": "From LinkedIn.",
+      "intro": "Milestones as they happened. Swipe or scroll sideways."
     },
     {
       "id": "blog",
       "label": "Blog",
-      "visible": true
+      "visible": true,
+      "title": "Field notes.",
+      "intro": "Short write-ups on building, deploying and what broke along the way."
     },
     {
       "id": "faq",
       "label": "FAQ",
-      "visible": true
+      "visible": true,
+      "title": "Quick answers.",
+      "intro": ""
     },
     {
       "id": "contact",
       "label": "Contact",
-      "visible": true
+      "visible": true,
+      "title": "Say hello.",
+      "intro": ""
     }
   ],
   "caseStudies": [
@@ -1446,5 +1528,75 @@
       "seoTitle": "",
       "seoDescription": ""
     }
-  ]
+  ],
+  "resume": {
+    "enabled": true,
+    "showPhone": false,
+    "experienceLimit": 0,
+    "summary": "AI and Data Engineering graduate with four internships across data analytics, generative AI and defence R&D. I work in Python, SQL, AWS Bedrock and Power BI, and have built LLM-based assessment tools, customer analytics and real-time monitoring dashboards. Published in Springer Nature and CRC Press.",
+    "skills": [
+      {
+        "label": "Languages",
+        "value": "Python, SQL, Java"
+      },
+      {
+        "label": "Data & Analytics",
+        "value": "PostgreSQL, MySQL, EDA, Statistical Analysis, Feature Engineering, Customer Segmentation, Advanced SQL (CTEs, Window Functions, Joins, Aggregations)"
+      },
+      {
+        "label": "AI & Machine Learning",
+        "value": "AWS Bedrock, Large Language Models (LLMs), Prompt Engineering, Retrieval-Augmented Generation (RAG), AI Agents, LangChain, OCR"
+      },
+      {
+        "label": "Cloud & Deployment",
+        "value": "AWS (Bedrock, EC2, IAM), Microsoft Azure, Flask, Gunicorn, Git, GitHub"
+      },
+      {
+        "label": "Visualization & Tools",
+        "value": "Power BI, Pandas, NumPy, Matplotlib"
+      },
+      {
+        "label": "Core Concepts",
+        "value": "Probability & Statistics, Data Modeling, KPI Reporting, Real-Time Analytics"
+      }
+    ],
+    "projects": [
+      {
+        "title": "LLM-Based Educational Assessment and Question Generation System",
+        "tech": "Python, AWS Bedrock, Llama 3, OCR, Flask, LaTeX",
+        "points": [
+          "Built an assessment platform on AWS Bedrock and Llama 3 that generates multiple-choice questions from PDF, DOCX, PPTX and image files.",
+          "Added topic extraction, difficulty classification, distractor generation and OCR-based maths processing with LaTeX rendering.",
+          "First version built at the AWS Prompt Builder Hackathon."
+        ]
+      },
+      {
+        "title": "Customer Analytics and Revenue Intelligence Platform",
+        "tech": "Python, PostgreSQL, SQL, Pandas, Power BI",
+        "points": [
+          "Cleaned and segmented 4,000+ e-commerce records using median imputation and quantile-based segmentation.",
+          "Wrote SQL workflows with CTEs, window functions and CASE logic to find retention and revenue patterns.",
+          "Built Power BI dashboards for customer behaviour and revenue tracking."
+        ]
+      },
+      {
+        "title": "Real-Time Underwater UAV Telemetry and Analytics System",
+        "tech": "Python, Power BI, IoT sensors",
+        "points": [
+          "Built a real-time analytics system for underwater UAV sensor telemetry with KPI tracking and anomaly detection.",
+          "Designed dashboards for situational awareness and mission decision support."
+        ]
+      }
+    ],
+    "extra": [
+      {
+        "heading": "Achievements",
+        "lines": [
+          "Gold, Robo Race; Silver, Robo Hockey; Bronze, Drone Soccer: TECHNOXIAN'25 World Robotics Championship (2026)",
+          "2nd place, RoboSoccer: ESYA'25, IIIT Delhi (2026)",
+          "Certificate of Appreciation, Indian Army, 11 Corps Zone (2025)"
+        ]
+      }
+    ]
+  }
 }

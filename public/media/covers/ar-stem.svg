@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3f3f1"/><stop offset="1" stop-color="#cfcfcc"/></linearGradient>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#111" opacity=".14"/></pattern>
+    <filter id="sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="14" stdDeviation="16" flood-opacity=".18"/></filter>
+    <linearGradient id="beam" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#111" stop-opacity=".14"/><stop offset="1" stop-color="#111" stop-opacity="0"/></linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/><rect width="1200" height="675" fill="url(#dots)"/>
+  <g filter="url(#sh)">
+    <polygon points="568,372 845,532 672,632 395,472" fill="#9a9a97"/>
+    <polygon points="568,360 845,520 672,620 395,460" fill="#fff"/>
+  </g>
+  <polygon points="568,375 819,520 672,605 421,460" fill="#111"/>
+  <g fill="none" stroke="#fff">
+    <g stroke-opacity=".1"><path d="M519 403 L770 548"/><path d="M470 432 L721 577"/><path d="M652 423 L505 508"/><path d="M735 472 L588 557"/></g>
+    <ellipse cx="620" cy="490" rx="100" ry="58" stroke-opacity=".7" stroke-width="2" stroke-dasharray="6 6"/>
+    <ellipse cx="620" cy="490" rx="40" ry="23" stroke-opacity=".4"/>
+  </g>
+  <circle cx="620" cy="490" r="4" fill="#fff"/>
+  <polygon points="540,490 700,490 690,300 550,300" fill="url(#beam)"/>
+  <g stroke="#111" stroke-width="1.5" stroke-dasharray="4 7" opacity=".45"><path d="M540 490 L552 312"/><path d="M700 490 L688 312"/></g>
+  <g fill="none" stroke="#111" stroke-width="3" stroke-linecap="round"><path d="M470 182 V152 H500"/><path d="M740 152 H770 V182"/><path d="M770 316 V346 H740"/><path d="M500 346 H470 V316"/></g>
+  <g stroke="#111" stroke-width="7" stroke-linecap="round"><path d="M620 230 L533 297"/><path d="M620 230 L707 297"/></g>
+  <path d="M572.5 266.7 A60 60 0 0 0 667.5 266.7" fill="none" stroke="#111" stroke-width="1.5" stroke-dasharray="4 5"/>
+  <g transform="translate(620 230)">
+    <circle r="46" fill="#111"/>
+    <g fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.5"><ellipse rx="46" ry="15"/><ellipse rx="15" ry="46"/><ellipse rx="32" ry="46"/></g>
+    <circle cx="-14" cy="-16" r="8" fill="#fff" opacity=".5"/>
+  </g>
+  <g fill="#fff" stroke="#111" stroke-width="2"><circle cx="533" cy="297" r="28"/><circle cx="707" cy="297" r="28"/></g>
+  <g fill="none" stroke="#111" stroke-opacity=".3" stroke-width="1.2"><ellipse cx="533" cy="297" rx="28" ry="9"/><ellipse cx="533" cy="297" rx="9" ry="28"/><ellipse cx="707" cy="297" rx="28" ry="9"/><ellipse cx="707" cy="297" rx="9" ry="28"/></g>
+  <g font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="700" text-anchor="middle"><text x="620" y="236" fill="#fff">O</text><text x="533" y="302" fill="#111">H</text><text x="707" y="302" fill="#111">H</text></g>
+  <path d="M668 266 C740 266 770 222 840 222" fill="none" stroke="#111" stroke-width="2" stroke-dasharray="6 8" opacity=".5"/>
+  <g font-family="ui-monospace, Menlo, monospace" filter="url(#sh)">
+    <rect x="840" y="180" width="252" height="84" rx="18" fill="#111"/>
+    <rect x="110" y="150" width="270" height="176" rx="20" fill="#fff"/>
+    <rect x="880" y="420" width="252" height="56" rx="16" fill="#fff"/>
+  </g>
+  <g font-family="ui-monospace, Menlo, monospace">
+    <text x="864" y="216" font-size="22" font-weight="700" fill="#fff">H2O · 104.5°</text>
+    <text x="864" y="244" font-size="14" fill="#fff" opacity=".55">BOND ANGLE · 0.96 Å</text>
+    <rect x="134" y="174" width="110" height="26" rx="6" fill="#111"/>
+    <text x="146" y="192" font-size="14" font-weight="700" fill="#fff">LESSON 04</text>
+    <circle cx="904" cy="448" r="6" fill="#111"/>
+    <text x="920" y="453" font-size="15" fill="#111">PLANE FOUND · 60 fps</text>
+  </g>
+  <text x="134" y="236" font-family="system-ui, sans-serif" font-size="22" font-weight="700" fill="#111">Water molecule</text>
+  <g fill="#111"><rect x="134" y="254" width="206" height="9" rx="4.5" opacity=".2"/><rect x="134" y="274" width="164" height="9" rx="4.5" opacity=".2"/><rect x="134" y="300" width="222" height="6" rx="3" opacity=".12"/><rect x="134" y="300" width="140" height="6" rx="3"/></g>
+  <g transform="translate(1010 350)" stroke="#111" stroke-width="2" stroke-linecap="round" opacity=".6">
+    <path d="M0 0 V-46"/><path d="M0 0 L40 23"/><path d="M0 0 L-40 23"/>
+    <g font-family="ui-monospace, Menlo, monospace" font-size="13" fill="#111" stroke="none"><text x="6" y="-48">y</text><text x="44" y="34">x</text><text x="-54" y="34">z</text></g>
+  </g>
+  <text x="90" y="625" font-family="ui-monospace, Menlo, monospace" font-size="18" fill="#111" opacity=".55">WEBXR · 3D MODELS · INTERACTIVE LESSONS</text>
+</svg>

@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3f3f1"/><stop offset="1" stop-color="#cfcfcc"/></linearGradient>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#111" opacity=".14"/></pattern>
+    <filter id="sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="14" stdDeviation="16" flood-opacity=".18"/></filter>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/><rect width="1200" height="675" fill="url(#dots)"/>
+  <g filter="url(#sh)">
+    <rect x="150" y="48" width="270" height="540" rx="42" fill="#fff"/>
+    <rect x="500" y="170" width="620" height="300" rx="26" fill="#111"/>
+    <rect x="500" y="96" width="262" height="52" rx="14" fill="#fff"/>
+    <rect x="858" y="494" width="262" height="52" rx="14" fill="#fff"/>
+  </g>
+  <rect x="150" y="48" width="270" height="540" rx="42" fill="none" stroke="#111" stroke-opacity=".1" stroke-width="2"/>
+  <rect x="245" y="64" width="80" height="18" rx="9" fill="#111"/>
+  <text x="178" y="134" font-family="system-ui, sans-serif" font-size="30" font-weight="700" fill="#111">Crav</text>
+  <rect x="178" y="150" width="214" height="36" rx="18" fill="#111" opacity=".06"/>
+  <circle cx="198" cy="168" r="6" fill="none" stroke="#111" stroke-opacity=".4" stroke-width="2"/>
+  <rect x="214" y="164" width="90" height="8" rx="4" fill="#111" opacity=".15"/>
+  <g font-family="ui-monospace, Menlo, monospace" font-size="13">
+    <rect x="178" y="204" width="60" height="26" rx="13" fill="#111"/><text x="208" y="221" fill="#fff" text-anchor="middle">All</text>
+    <rect x="246" y="204" width="72" height="26" rx="13" fill="none" stroke="#111" stroke-opacity=".25"/><text x="282" y="221" fill="#111" opacity=".6" text-anchor="middle">Bowls</text>
+    <rect x="326" y="204" width="66" height="26" rx="13" fill="none" stroke="#111" stroke-opacity=".25"/><text x="359" y="221" fill="#111" opacity=".6" text-anchor="middle">Wraps</text>
+  </g>
+  <g id="menu">
+    <g fill="#111"><circle cx="206" cy="280" r="24" opacity=".1"/><circle cx="206" cy="354" r="24" opacity=".1"/><circle cx="206" cy="428" r="24" opacity=".1"/></g>
+    <g fill="none" stroke="#111" stroke-opacity=".35" stroke-width="1.5"><circle cx="206" cy="280" r="13"/><circle cx="206" cy="354" r="13"/><circle cx="206" cy="428" r="13"/></g>
+    <g fill="#111"><rect x="244" y="268" width="104" height="10" rx="5" opacity=".75"/><rect x="244" y="286" width="72" height="8" rx="4" opacity=".2"/><rect x="244" y="342" width="88" height="10" rx="5" opacity=".75"/><rect x="244" y="360" width="80" height="8" rx="4" opacity=".2"/><rect x="244" y="416" width="110" height="10" rx="5" opacity=".75"/><rect x="244" y="434" width="64" height="8" rx="4" opacity=".2"/></g>
+    <g fill="#111"><circle cx="376" cy="280" r="13"/><circle cx="376" cy="354" r="13" opacity=".15"/><circle cx="376" cy="428" r="13"/></g>
+    <path d="M370 280 H382 M376 274 V286 M370 354 H382 M376 348 V360 M370 428 H382 M376 422 V434" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+    <g stroke="#111" stroke-opacity=".08"><path d="M178 317 H392"/><path d="M178 391 H392"/></g>
+  </g>
+  <rect x="170" y="516" width="230" height="44" rx="22" fill="#111"/>
+  <text x="194" y="543" font-family="ui-monospace, Menlo, monospace" font-size="13" fill="#fff">CART · 2</text>
+  <text x="378" y="543" font-family="ui-monospace, Menlo, monospace" font-size="13" fill="#fff" text-anchor="end" font-weight="700">CHECKOUT ▸</text>
+  <path d="M420 330 C460 330 466 320 500 320" fill="none" stroke="#111" stroke-width="2" stroke-dasharray="6 8" opacity=".5"/>
+  <g font-family="ui-monospace, Menlo, monospace">
+    <circle cx="526" cy="122" r="6" fill="#111"/>
+    <text x="544" y="127" font-size="14" fill="#111">PAYMENT CONFIRMED</text>
+    <text x="882" y="525" font-size="14" fill="#111">2 ITEMS · TOTAL 24.50</text>
+    <text x="540" y="216" font-size="16" fill="#fff" opacity=".55">ORDER #2417</text>
+    <text x="1080" y="216" font-size="16" fill="#fff" opacity=".55" text-anchor="end">ETA 18 MIN</text>
+  </g>
+  <text x="540" y="268" font-family="system-ui, sans-serif" font-size="34" font-weight="700" fill="#fff">On the way</text>
+  <path d="M570 346 H1050" stroke="#fff" stroke-opacity=".22" stroke-width="4" stroke-linecap="round"/>
+  <path d="M570 346 H890" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+  <g fill="#fff"><circle cx="570" cy="346" r="10"/><circle cx="730" cy="346" r="10"/><circle cx="890" cy="346" r="10"/></g>
+  <circle cx="890" cy="346" r="19" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="2"><animate attributeName="r" values="14;24;14" dur="2.4s" repeatCount="indefinite"/><animate attributeName="stroke-opacity" values=".5;0;.5" dur="2.4s" repeatCount="indefinite"/></circle>
+  <circle cx="1050" cy="346" r="9" fill="#111" stroke="#fff" stroke-opacity=".5" stroke-width="2"/>
+  <g font-family="ui-monospace, Menlo, monospace" text-anchor="middle" fill="#fff">
+    <g font-size="14"><text x="570" y="392" opacity=".85">PLACED</text><text x="730" y="392" opacity=".85">COOKING</text><text x="890" y="392" font-weight="700">ON THE WAY</text><text x="1050" y="392" opacity=".45">DELIVERED</text></g>
+    <g font-size="12" opacity=".45"><text x="570" y="414">12:04</text><text x="730" y="414">12:09</text><text x="890" y="414">12:21</text><text x="1050" y="414">--:--</text></g>
+  </g>
+  <text x="90" y="630" font-family="ui-monospace, Menlo, monospace" font-size="18" fill="#111" opacity=".55">MENU · CART · CHECKOUT · ORDER TRACKING</text>
+</svg>

@@ -1,9 +1,15 @@
 import Reveal from "./Reveal";
+import { content } from "@/lib/content";
 
 /** Shared section shell: numbered mono label, heading and optional intro. */
 export default function Section({
   id, index, label, title, intro, children,
 }: { id: string; index: number; label: string; title: string; intro?: string; children: React.ReactNode }) {
+  // Headings are editable in admin (Section order & visibility); the props are fallbacks.
+  const o = content.sections.find((s) => s.id === id);
+  if (o?.label) label = o.label;
+  if (o?.title) title = o.title;
+  if (o && typeof o.intro === "string") intro = o.intro;
   return (
     <section id={id} aria-labelledby={`${id}-title`} className="relative mx-auto max-w-[1400px] scroll-mt-6 px-3 py-14 sm:px-6 sm:py-20">
       <Reveal>

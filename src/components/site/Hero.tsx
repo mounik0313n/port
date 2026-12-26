@@ -4,10 +4,11 @@ import Image from "next/image";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import {
-  ArrowRight, ArrowUpRight, BookOpen, Briefcase, Download, FolderKanban, Layers, Mail, MessageCircle, Sparkles, User,
+  ArrowRight, ArrowUpRight, BookOpen, Briefcase, Download, FolderKanban, Layers, Mail, MessageCircle, User,
 } from "lucide-react";
 import { Github, Linkedin } from "./BrandIcons";
 import type { SiteContent } from "@/lib/types";
+import Logo from "./Logo";
 
 const HeroScene = dynamic(() => import("@/components/three/HeroScene"), {
   ssr: false,
@@ -64,13 +65,15 @@ export default function Hero({ c, openChat }: { c: SiteContent; openChat: () => 
     { icon: BookOpen, href: "#research", label: "Research" },
     { icon: Mail, href: "#contact", label: "Contact" },
   ];
+  // First-screen switches from admin (Hero & banners → Hero switches); everything extra is off by default.
+  const h = c.hero ?? {};
 
   return (
     <section id="top" className="relative isolate min-h-dvh overflow-hidden px-3 pb-10 pt-4 sm:px-6 lg:pt-8">
-      {/* backdrop: dot grid, accent glow and a huge mono portrait behind the glass */}
+      {/* backdrop: dot grid, accent glow and (optionally) a huge mono portrait behind the glass */}
       <div className="dot-grid pointer-events-none absolute inset-0 -z-20 opacity-60" />
       <div className="accent-glow pointer-events-none absolute inset-0 -z-20" />
-      <motion.div
+      {h.showBackdropPortrait && <motion.div
         className="pointer-events-none absolute inset-y-0 right-[-8%] -z-10 hidden w-[62%] lg:block"
         initial={{ opacity: 0, scale: 1.06 }}
         animate={{ opacity: 0.9, scale: 1 }}
@@ -78,7 +81,7 @@ export default function Hero({ c, openChat }: { c: SiteContent; openChat: () => 
         style={{ maskImage: "radial-gradient(70% 75% at 55% 40%, black 45%, transparent 80%)" }}
       >
         <Image src={p.portraitMono || p.portrait} alt="" fill priority sizes="(min-width:1024px) 60vw, 1px" quality={70} className={`object-cover object-top ${p.portraitMono ? "" : "portrait-mono"}`} />
-      </motion.div>
+      </motion.div>}
 
       <h1 className="sr-only">{p.name}, {p.role}</h1>
 
@@ -91,10 +94,10 @@ export default function Hero({ c, openChat }: { c: SiteContent; openChat: () => 
         </motion.a>
       )}
 
-      <motion.div {...fade(0.05)} className="glass mx-auto grid max-w-[1400px] grid-cols-1 overflow-hidden lg:min-h-[calc(100dvh-4rem)] lg:grid-cols-[64px_1fr_320px]">
+      <motion.div {...fade(0.05)} className={`glass mx-auto grid max-w-[1400px] grid-cols-1 overflow-hidden lg:min-h-[calc(100dvh-4rem)] ${h.showRail ? "lg:grid-cols-[64px_1fr_320px]" : "lg:grid-cols-[1fr_320px]"}`}>
         {/* rail */}
-        <nav aria-label="Sections" className="hidden flex-col items-center gap-3 border-r border-white/60 bg-white/25 py-5 lg:flex">
-          <a href="#top" className="grid size-10 place-items-center rounded-full bg-ink text-white" aria-label="Home"><Sparkles className="size-4" /></a>
+        {h.showRail && <nav aria-label="Sections" className="hidden flex-col items-center gap-3 border-r border-white/60 bg-white/25 py-5 lg:flex">
+          <a href="#top" aria-label="Home"><Logo className="size-11 text-ink" animate /></a>
           <Image src={p.portrait} alt="" width={36} height={36} className="portrait-mono mt-2 size-9 rounded-full object-cover" />
           <div className="mt-auto flex flex-col gap-2">
             {dock.map(({ icon: I, href, label }) => (
@@ -103,7 +106,7 @@ export default function Hero({ c, openChat }: { c: SiteContent; openChat: () => 
               </a>
             ))}
           </div>
-        </nav>
+        </nav>}
 
         {/* workspace */}
         <div className="relative flex min-h-[640px] flex-col p-4 sm:p-6">
@@ -112,13 +115,20 @@ export default function Hero({ c, openChat }: { c: SiteContent; openChat: () => 
 
           {/* top bar */}
           <div className="relative z-10 flex items-center justify-between gap-3">
-            <div className="chip !bg-white/70 !py-1.5 !pl-1.5 !pr-3">
-              <Image src={p.portrait} alt="" width={28} height={28} className="portrait-mono size-7 rounded-full object-cover" />
-              <span className="leading-tight">
-                <span className="block text-[0.72rem] font-semibold text-ink">{p.name}</span>
-                <span className="block text-[0.62rem] text-muted">{p.role}</span>
-              </span>
-            </div>
+            {h.showProfileChip ? (
+              <div className="chip !bg-white/70 !py-1.5 !pl-1.5 !pr-3">
+                <Image src={p.portrait} alt="" width={28} height={28} className="portrait-mono size-7 rounded-full object-cover" />
+                <span className="leading-tight">
+                  <span className="block text-[0.72rem] font-semibold text-ink">{p.name}</span>
+                  <span className="block text-[0.62rem] text-muted">{p.role}</span>
+                </span>
+              </div>
+            ) : (
+              <a href="#top" aria-label="Home" className="flex items-center gap-2.5">
+                <Logo className="size-10 text-ink" animate />
+                <span className="font-dot text-lg font-black tracking-wider">{p.brand}</span>
+              </a>
+            )}
             <div className="glass-dark flex items-center gap-2 rounded-full py-1.5 pl-3 pr-1.5 text-xs">
               {p.available && <span className="relative flex size-2"><span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-400 opacity-75" /><span className="relative inline-flex size-2 rounded-full bg-emerald-400" /></span>}
               <span className="hidden sm:inline">{p.availabilityText}</span>
@@ -148,13 +158,13 @@ export default function Hero({ c, openChat }: { c: SiteContent; openChat: () => 
           {/* 3D + connected nodes */}
           <div className="relative z-0 -mt-6 h-[340px] sm:h-[400px] lg:absolute lg:inset-0 lg:mt-0 lg:h-auto">
             <div className="absolute inset-0 lg:left-[30%]"><HeroScene /></div>
-            <svg className="pointer-events-none absolute inset-0 hidden size-full lg:block" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden>
+            {h.showFloatingCards && <svg className="pointer-events-none absolute inset-0 hidden size-full lg:block" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden>
               {nodes.map((n, i) => (
                 <path key={i} className="dashed-link" fill="none" vectorEffect="non-scaling-stroke" strokeWidth={1.2}
                   d={`M ${n.x + 11} ${n.y + 8} C ${(n.x + center.x) / 2 + 6} ${n.y + 8}, ${(n.x + center.x) / 2} ${center.y}, ${center.x} ${center.y}`} />
               ))}
-            </svg>
-            {nodes.map((n, i) => (
+            </svg>}
+            {h.showFloatingCards && nodes.map((n, i) => (
               <motion.div
                 key={n.title}
                 {...fade(0.7 + i * 0.12)}
@@ -190,11 +200,11 @@ export default function Hero({ c, openChat }: { c: SiteContent; openChat: () => 
                   <ArrowUpRight className="size-3.5 text-muted transition group-hover:text-accent" />
                 </div>
                 <p className="mt-3 font-dot text-4xl font-black leading-none text-ink">{s.value}</p>
-                <div className="mt-3 flex h-4 items-end gap-[3px]" aria-hidden>
+                {h.showStatBars && <div className="mt-3 flex h-4 items-end gap-[3px]" aria-hidden>
                   {Array.from({ length: 10 }, (_, k) => (
                     <span key={k} className="w-[3px] rounded-full bg-ink/70" style={{ height: `${25 + ((k * 37 + i * 13) % 75)}%`, opacity: k > 6 ? 0.3 : 1 }} />
                   ))}
-                </div>
+                </div>}
               </motion.a>
             ))}
           </div>
@@ -202,7 +212,7 @@ export default function Hero({ c, openChat }: { c: SiteContent; openChat: () => 
           <motion.div {...fade(0.75)} className="glass relative col-span-2 flex min-h-[360px] flex-1 flex-col overflow-hidden !rounded-2xl p-4">
             <p className="font-dot text-[2.1rem] font-black leading-none tracking-wider text-ink/85">{p.brand}</p>
             <span className="chip mt-2 w-fit !text-[0.6rem]">AI · Data · IoT</span>
-            <div className="relative mx-auto mt-3 aspect-square w-[78%]">
+            <div className="relative mx-auto mt-4 aspect-square w-[88%]">
               <div className="absolute inset-0 rounded-full bg-gradient-to-b from-white/80 to-black/10" />
               <Image src={p.portrait} alt={`Portrait of ${p.name}`} fill sizes="260px" className="portrait-mono rounded-full object-cover object-top" style={{ maskImage: "linear-gradient(to bottom, black 70%, transparent)" }} />
             </div>
@@ -215,7 +225,7 @@ export default function Hero({ c, openChat }: { c: SiteContent; openChat: () => 
             </div>
           </motion.div>
 
-          <div className="col-span-2 flex items-center justify-center gap-2 py-1">
+          {h.showSocialRow !== false && <div className="col-span-2 flex items-center justify-center gap-2 py-1">
             {[
               { href: p.github, icon: Github, label: "GitHub" },
               { href: p.linkedin, icon: Linkedin, label: "LinkedIn" },
@@ -231,7 +241,7 @@ export default function Hero({ c, openChat }: { c: SiteContent; openChat: () => 
             <a href="#skills" aria-label="Skills" className="grid size-9 place-items-center rounded-xl border border-white/70 bg-white/50 text-ink/70 transition hover:text-accent">
               <Layers className="size-4" />
             </a>
-          </div>
+          </div>}
         </aside>
       </motion.div>
     </section>

@@ -13,6 +13,12 @@ type Obj = { [k: string]: Json };
 const MEDIA_WORDS = /(image|logo|portrait|cover|photo|avatar|icon|banner|ogimage)/i;
 // …except descriptive siblings like imageAlt or coverCaption.
 const NOT_MEDIA = /(alt|caption|credit|label|title|text|color|colour|size|width|height|position|fit)$/i;
+/** Fields that take one of a fixed set of values get a dropdown. */
+const CHOICES: Record<string, string[]> = {
+  medal: ["gold", "silver", "bronze", "podium", "honour"],
+  symbol: ["discover", "prototype", "data", "deploy", "measure", "learn"],
+};
+
 export const isMediaKey = (key: string) => /^cv$/i.test(key) || (MEDIA_WORDS.test(key) && !NOT_MEDIA.test(key));
 
 const LONG_KEYS = /^(summary|description|intro|answer|text|a|excerpt|greeting|fallback|paragraph|seoDescription|subtitle)$/i;
@@ -193,6 +199,17 @@ export default function Field({ name, value, onChange, depth = 0, sibling }: { n
   }
 
   if (typeof value === "string") {
+    const choices = CHOICES[name];
+    if (choices) {
+      return (
+        <label className="block">{label}
+          <select className={input} value={value} onChange={(e) => onChange(e.target.value)}>
+            {!choices.includes(value) && <option value={value}>{value || "(none)"}</option>}
+            {choices.map((o) => <option key={o} value={o}>{o}</option>)}
+          </select>
+        </label>
+      );
+    }
     if (isMediaKey(name)) return <div>{label}<MediaInput value={value} onChange={onChange} /></div>;
     if (COLOR_KEYS.test(name)) {
       return (

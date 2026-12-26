@@ -76,11 +76,13 @@ export type SiteContent = {
   }[];
   publications: { title: string; publisher: string; series: string; link: string; cover: string }[];
   certifications: { name: string; issuer: string; link: string; logo: string }[];
-  skills: { group: string; items: string[] }[];
+  /** The FDE loop: each group is a stage. `symbol` picks the icon (discover, prototype, data, deploy, measure, learn); `learning: true` shows the group as "Learning now". */
+  skills: { group: string; items: string[]; symbol?: string; headline?: string; blurb?: string; proof?: string; learning?: boolean }[];
   spotlights: { tag: string; title: string; subtitle: string; description: string; images: string[]; link: string; linkLabel: string }[];
   gallery: { enabled: boolean; speed: number; items: { image: string; caption: string }[] };
-  achievements: { title: string; event: string; date: string; image: string }[];
-  leadership: { title: string; role: string; date: string; description: string; image: string }[];
+  /** medal: gold | silver | bronze | podium | honour */
+  achievements: { title: string; event: string; date: string; image: string; medal?: string; link?: string }[];
+  leadership: { title: string; role: string; date: string; description: string; image: string; link?: string }[];
   collaborations: { name: string; role: string; logo: string; website: string; description: string }[];
   caseStudies?: CaseStudy[];
   blog?: BlogPost[];
@@ -95,7 +97,20 @@ export type SiteContent = {
     suggestions: string[];
     rules: { keywords: string[]; answer: string; link?: Link }[];
   };
-  sections: { id: string; label: string; visible: boolean }[];
+  /** label, title and intro override each section's heading; an empty intro hides it. */
+  /** First-screen switches: turn hero extras on or off. */
+  hero?: { showRail?: boolean; showProfileChip?: boolean; showBackdropPortrait?: boolean; showFloatingCards?: boolean; showStatBars?: boolean; showSocialRow?: boolean };
+  sections: { id: string; label: string; visible: boolean; title?: string; intro?: string }[];
+  /** The plain, ATS-friendly résumé at /resume. experienceLimit 0 shows every role. */
+  resume?: {
+    enabled: boolean;
+    showPhone: boolean;
+    summary: string;
+    skills: { label: string; value: string }[];
+    projects: { title: string; tech: string; points: string[] }[];
+    experienceLimit: number;
+    extra: { heading: string; lines: string[] }[];
+  };
 };
 
 export type Repo = {

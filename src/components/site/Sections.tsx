@@ -5,6 +5,9 @@ import Section from "./Section";
 import Reveal from "./Reveal";
 import TiltCard from "./TiltCard";
 import Spotlight from "./Spotlight";
+import Toolkit from "./Toolkit";
+import MedalBoard from "./MedalBoard";
+import LeadershipFlow from "./LeadershipFlow";
 import Gallery from "./Gallery";
 
 type P = { c: SiteContent; index: number };
@@ -122,21 +125,8 @@ export function Research({ c, index }: P) {
 
 export function Skills({ c, index }: P) {
   return (
-    <Section id="skills" index={index} label="Skills" title="The toolkit.">
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {c.skills.map((g, i) => (
-          <Reveal key={g.group} delay={i * 0.05} className={i === 0 ? "lg:row-span-2" : ""}>
-            <TiltCard max={4} className="h-full p-6">
-              <p className="label">{g.group}</p>
-              <div className="mt-4 flex flex-wrap gap-2">
-                {g.items.map((s) => (
-                  <span key={s} className={`rounded-xl border border-white/80 bg-white/55 px-3 py-1.5 text-sm transition hover:border-accent hover:text-accent ${i === 0 ? "text-base font-medium sm:text-lg" : ""}`}>{s}</span>
-                ))}
-              </div>
-            </TiltCard>
-          </Reveal>
-        ))}
-      </div>
+    <Section id="skills" index={index} label="Skills" title="How I work." intro="The forward-deployed loop, and the tools I use at each stage.">
+      <Reveal><Toolkit groups={c.skills} /></Reveal>
     </Section>
   );
 }
@@ -154,46 +144,18 @@ export function Highlights({ c, index }: P) {
         </div>
       )}
       <Gallery g={c.gallery} />
-      <div className={`grid gap-4 ${c.leadership.length % 3 === 0 ? "md:grid-cols-2 lg:grid-cols-3" : "lg:grid-cols-2"}`}>
-        {c.leadership.map((l, i) => (
-          <Reveal key={l.title} delay={i * 0.08}>
-            <TiltCard max={4} className="h-full">
-              {l.image && (
-                <div className="relative aspect-[16/9] overflow-hidden rounded-t-[var(--radius)]">
-                  <Image src={l.image} alt={l.title} fill sizes="(min-width:1024px) 50vw, 100vw" className="object-cover transition duration-700 group-hover:scale-105" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
-                  <span className="chip chip-accent absolute left-4 top-4"><Users className="size-3" /> {l.role}</span>
-                </div>
-              )}
-              <div className="p-5 sm:p-6">
-                <p className="font-mono text-xs text-muted">{l.date}</p>
-                <h3 className="mt-1 text-lg font-semibold">{l.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-ink/75">{l.description}</p>
-              </div>
-            </TiltCard>
-          </Reveal>
-        ))}
-      </div>
-      <Reveal className="glass mt-4 p-5 sm:p-6">
-        <p className="label flex items-center gap-2"><Trophy className="size-4 text-accent" /> Podiums & recognition</p>
-        <ul className="mt-4 grid gap-x-6 gap-y-3 sm:grid-cols-2">
-          {c.achievements.map((a) => (
-            <li key={a.title + a.event} className="group flex min-w-0 items-center gap-3">
-              {a.image ? (
-                <span className="relative size-12 shrink-0 overflow-hidden rounded-xl border border-white">
-                  <Image src={a.image} alt="" fill sizes="48px" className="object-cover transition duration-500 group-hover:scale-110" />
-                </span>
-              ) : (
-                <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-ink text-accent"><Trophy className="size-5" /></span>
-              )}
-              <span className="min-w-0">
-                <span className="block truncate text-sm font-semibold">{a.title}</span>
-                <span className="block truncate text-xs text-muted">{a.event} · {a.date}</span>
-              </span>
-            </li>
-          ))}
-        </ul>
-      </Reveal>
+      {c.achievements.length > 0 && (
+        <Reveal className="mt-16">
+          <p className="label mb-8 flex items-center justify-center gap-2"><Trophy className="size-4 text-accent" /> Podiums & recognition</p>
+          <MedalBoard items={c.achievements} />
+        </Reveal>
+      )}
+      {c.leadership.length > 0 && (
+        <div className="mt-20">
+          <p className="label mb-6 flex items-center justify-center gap-2"><Users className="size-4 text-accent" /> Positions & leadership</p>
+          <LeadershipFlow items={c.leadership} />
+        </div>
+      )}
     </Section>
   );
 }

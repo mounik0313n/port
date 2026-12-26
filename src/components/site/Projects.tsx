@@ -52,8 +52,7 @@ export default function Projects({ projects }: { projects: Project[] }) {
       <motion.div layout className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         <AnimatePresence mode="popLayout">
           {(all || cat !== "All" ? list : list.slice(0, 6)).map((p) => (
-            <motion.div key={p.title} layout initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.96 }} transition={{ duration: 0.35 }}
-              className={p.featured && cat === "All" && list.indexOf(p) === 0 ? "sm:col-span-2" : ""}>
+            <motion.div key={p.title} layout initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.96 }} transition={{ duration: 0.35 }}>
               <TiltCard className="h-full cursor-pointer">
                 <button onClick={() => setOpen(p)} className="block w-full text-left" aria-label={`Open ${p.title}`}>
                   <div className="relative aspect-[16/9] overflow-hidden rounded-t-[var(--radius)]"><Thumb p={p} /></div>
