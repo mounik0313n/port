@@ -26,8 +26,12 @@ export default function Chatbot({ bot }: { bot: SiteContent["chatbot"] }) {
     list.current?.scrollTo({ top: list.current.scrollHeight, behavior: "smooth" });
   }, [msgs, typing]);
   useEffect(() => {
-    if (open) setTimeout(() => inputRef.current?.focus(), 250);
-  }, [open]);
+    if (!open) return;
+    setTimeout(() => inputRef.current?.focus(), 250);
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open, setOpen]);
 
   function send(text: string) {
     const t = text.trim();

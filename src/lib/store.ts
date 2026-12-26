@@ -63,6 +63,47 @@ export async function saveContent(data: unknown) {
   return { mode: "local" as const };
 }
 
+// ── Admin password file (salted, peppered hash only; see lib/auth.ts) ────────
+const AUTH_PATH = "content/admin-auth.json";
+export type AuthFile = { v: 1; kid: string; salt: string; hash: string; changedAt: string };
+let authCache: { at: number; file: AuthFile | null } | null = null;
+
+const validAuth = (x: unknown): x is AuthFile =>
+  !!x && typeof x === "object" && /^[0-9a-f]{32}$/.test((x as AuthFile).salt) && /^[0-9a-f]{64}$/.test((x as AuthFile).hash);
+
+/** The stored admin password, or null when none was set. In GitHub mode it is read from the repo,
+ *  so a change applies at once instead of after the redeploy. Throws if GitHub can't be read. */
+export async function readAuthFile(): Promise<AuthFile | null> {
+  if (authCache && Date.now() - authCache.at < 10_000) return authCache.file;
+  let file: AuthFile | null = null;
+  if (githubMode()) {
+    const res = await gh(`${AUTH_PATH}?ref=${encodeURIComponent(branch())}`, { headers: { Accept: "application/vnd.github.raw+json" } });
+    if (res.ok) {
+      const data = JSON.parse(await res.text());
+      file = validAuth(data) ? data : null;
+    } else if (res.status !== 404) {
+      throw new Error(`Could not check the admin password (GitHub ${res.status}). Try again.`);
+    }
+  } else {
+    const text = await fs.readFile(path.join(process.cwd(), AUTH_PATH), "utf8").catch(() => "");
+    const data = text ? JSON.parse(text) : null;
+    file = validAuth(data) ? data : null;
+  }
+  authCache = { at: Date.now(), file };
+  return file;
+}
+
+export async function writeAuthFile(file: AuthFile) {
+  const json = JSON.stringify(file, null, 2) + "\n";
+  authCache = { at: Date.now(), file };
+  if (githubMode()) {
+    const url = await commitFile(AUTH_PATH, Buffer.from(json).toString("base64"), "security: change admin password");
+    return { mode: "github" as const, url };
+  }
+  await fs.writeFile(path.join(process.cwd(), AUTH_PATH), json, "utf8");
+  return { mode: "local" as const };
+}
+
 export type MediaFile = { url: string; preview: string; size?: number };
 
 const MEDIA_DIRS = ["public/media", "public/uploads"];

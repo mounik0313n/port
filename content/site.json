@@ -1385,7 +1385,34 @@
           "opportunities",
           "looking"
         ],
-        "answer": "Yes, Mounik is open to AI/ML engineering, data engineering and backend roles in India (on-site, hybrid or remote), plus research collaborations."
+        "answer": "Yes. Mounik is looking for forward-deployed engineering roles, plus AI/ML and data engineering roles, in India (on-site, hybrid or remote). Research collaborations are welcome too.",
+        "link": {
+          "label": "Get in touch",
+          "url": "#contact"
+        }
+      },
+      {
+        "keywords": [
+          "salary",
+          "ctc",
+          "compensation",
+          "pay",
+          "package",
+          "notice",
+          "notice period",
+          "joining",
+          "join",
+          "start date",
+          "relocate",
+          "relocation",
+          "relocating",
+          "visa"
+        ],
+        "answer": "For compensation, notice period, start date or relocation, email Mounik directly and he'll reply within a day or two. He's open to on-site, hybrid or remote roles in India.",
+        "link": {
+          "label": "Open contact form",
+          "url": "#contact"
+        }
       },
       {
         "keywords": [

@@ -1,6 +1,6 @@
 "use client";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
-import { Braces, Check, Download, ExternalLink, Eye, EyeOff, Loader2, LogOut, RefreshCw, RotateCcw, Save, Search, Upload, X } from "lucide-react";
+import { Braces, Check, Download, ExternalLink, Eye, EyeOff, Loader2, LogOut, RefreshCw, RotateCcw, Save, Search, Upload, X, KeyRound } from "lucide-react";
 import Field, { pretty } from "@/components/admin/Field";
 
 type Json = string | number | boolean | null | Json[] | { [k: string]: Json };
@@ -49,7 +49,7 @@ const HELP: Record<string, string> = {
 
 const REQUIRED_RESTORE = ["profile", "sections", "projects"];
 
-type Session = { admin: boolean; configured: boolean; needsUser?: boolean; weak?: boolean; publishing: string };
+type Session = { admin: boolean; configured: boolean; needsUser?: boolean; weak?: boolean; canChangePassword?: boolean; publishing: string };
 type Loaded = { session: Session; doc?: Doc; error?: string };
 
 async function fetchAll(): Promise<Loaded> {
@@ -75,6 +75,7 @@ export default function AdminPage() {
   const [status, setStatus] = useState<Status>({ kind: "idle" });
   const [filter, setFilter] = useState("");
   const [preview, setPreview] = useState(false);
+  const [pwOpen, setPwOpen] = useState(false);
   const [frameKey, setFrameKey] = useState(0);
   const [hdr, setHdr] = useState(61);
   const headerRef = useRef<HTMLElement>(null);
@@ -209,6 +210,7 @@ export default function AdminPage() {
   if (!doc) return <Shell>{status.kind === "error" ? <p className="mt-40 text-center text-sm text-red-600">{status.msg}</p> : <Loader2 className="mx-auto mt-40 size-6 animate-spin" />}</Shell>;
 
   const github = session.publishing === "github";
+  const canChange = !!session.canChangePassword;
   const btn = "inline-flex items-center gap-1.5 rounded-xl border border-black/10 bg-white px-3 py-2 text-sm transition hover:bg-black/[0.03] disabled:opacity-40";
   const activeLabel = nav.flatMap((g) => g.keys).find(([k]) => k === active)?.[1] || pretty(active);
 
@@ -234,6 +236,7 @@ export default function AdminPage() {
               {status.kind === "saving" ? <Loader2 className="size-4 animate-spin" /> : <Save className="size-4" />}
               {github ? "Save & publish" : "Save"}{dirty && " •"}
             </button>
+            <button onClick={() => setPwOpen(true)} className={btn} aria-label="Change admin password" title="Change admin password"><KeyRound className="size-4" /><span className="hidden xl:inline">Password</span></button>
             <button onClick={async () => { if (dirty && !confirm("You have unsaved changes. Log out anyway?")) return; await fetch("/api/admin/logout", { method: "POST" }); setDoc(null); load(); }} title="Log out" aria-label="Log out" className="grid size-9 place-items-center rounded-xl border border-black/10 bg-white"><LogOut className="size-4" /></button>
           </div>
         </div>
@@ -289,6 +292,8 @@ export default function AdminPage() {
         )}
       </div>
 
+      {pwOpen && <PasswordDialog canChange={canChange} github={github} onClose={() => setPwOpen(false)} />}
+
       {preview && (
         <section aria-label="Live preview"
           className="fixed inset-x-0 bottom-0 top-[var(--hdr)] z-30 flex flex-col border-l border-black/10 bg-white shadow-2xl lg:left-auto lg:w-[min(46vw,760px)]"
@@ -305,6 +310,86 @@ export default function AdminPage() {
         </section>
       )}
     </Shell>
+  );
+}
+
+function PasswordDialog({ canChange, github, onClose }: { canChange: boolean; github: boolean; onClose: () => void }) {
+  const [current, setCurrent] = useState("");
+  const [next, setNext] = useState("");
+  const [confirmPw, setConfirmPw] = useState("");
+  const [show, setShow] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [msg, setMsg] = useState<{ ok: boolean; text: string; url?: string } | null>(null);
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [onClose]);
+
+  const kinds = [/[a-z]/, /[A-Z]/, /[0-9]/, /[^A-Za-z0-9]/].filter((r) => r.test(next)).length;
+  const strength = next.length === 0 ? 0 : next.length < 12 ? 1 : next.length >= 16 && kinds >= 3 ? 3 : 2;
+  const mismatch = confirmPw.length > 0 && confirmPw !== next;
+  const ready = canChange && current && next.length >= 12 && next === confirmPw && !busy;
+
+  async function submit(e: React.FormEvent) {
+    e.preventDefault();
+    if (!ready) return;
+    setBusy(true);
+    setMsg(null);
+    const res = await fetch("/api/admin/password", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ current, next }) }).catch(() => null);
+    const data = res ? await res.json().catch(() => ({})) : { error: "Network error. Try again." };
+    setBusy(false);
+    if (res?.ok) {
+      setCurrent(""); setNext(""); setConfirmPw("");
+      setMsg({ ok: true, text: "Password changed. Use the new one next time you sign in; other signed-in devices are signed out.", url: data.url });
+    } else setMsg({ ok: false, text: data.error || "Could not change the password." });
+  }
+
+  const input = "w-full rounded-xl border border-black/15 bg-white px-3 py-2.5 text-sm outline-none focus:border-black";
+  return (
+    <div className="fixed inset-0 z-[70] grid place-items-center bg-black/30 p-3 backdrop-blur-sm" onClick={onClose}>
+      <form role="dialog" aria-modal="true" aria-label="Change admin password" onSubmit={submit} onClick={(e) => e.stopPropagation()}
+        className="w-full max-w-md rounded-2xl border border-black/10 bg-white p-6 shadow-2xl">
+        <div className="flex items-start justify-between gap-3">
+          <div>
+            <h2 className="text-lg font-semibold">Change admin password</h2>
+            <p className="mt-1 text-sm text-black/55">At least 12 characters. A short phrase of 4 random words works well.</p>
+          </div>
+          <button type="button" onClick={onClose} aria-label="Close" className="grid size-8 shrink-0 place-items-center rounded-lg border border-black/10"><X className="size-4" /></button>
+        </div>
+        {!canChange ? (
+          <p className="mt-5 rounded-xl bg-amber-100 p-3 text-sm text-amber-900">To change the password here, add a random <code>ADMIN_SECRET</code> of 32+ characters in Vercel and redeploy. Until then, change <code>ADMIN_PASSWORD</code> in Vercel.</p>
+        ) : (
+          <>
+            <label className="mt-5 block text-xs font-medium text-black/60">Current password
+              <input type={show ? "text" : "password"} value={current} onChange={(e) => setCurrent(e.target.value)} autoComplete="current-password" autoFocus className={`mt-1 ${input}`} />
+            </label>
+            <label className="mt-3 block text-xs font-medium text-black/60">New password
+              <input type={show ? "text" : "password"} value={next} onChange={(e) => setNext(e.target.value)} autoComplete="new-password" className={`mt-1 ${input}`} />
+            </label>
+            <div className="mt-2 flex items-center gap-2" aria-live="polite">
+              <div className="flex flex-1 gap-1">{[1, 2, 3].map((n) => <span key={n} className={`h-1 flex-1 rounded-full ${strength >= n ? (strength === 1 ? "bg-red-500" : strength === 2 ? "bg-amber-500" : "bg-emerald-500") : "bg-black/10"}`} />)}</div>
+              <span className="w-20 text-right text-[11px] text-black/50">{["", "Too short", "OK", "Strong"][strength]}</span>
+            </div>
+            <label className="mt-3 block text-xs font-medium text-black/60">Confirm new password
+              <input type={show ? "text" : "password"} value={confirmPw} onChange={(e) => setConfirmPw(e.target.value)} autoComplete="new-password" className={`mt-1 ${input} ${mismatch ? "!border-red-400" : ""}`} />
+            </label>
+            {mismatch && <p className="mt-1 text-xs text-red-600">Passwords don&apos;t match.</p>}
+            <label className="mt-3 flex items-center gap-2 text-xs text-black/60"><input type="checkbox" checked={show} onChange={(e) => setShow(e.target.checked)} /> Show passwords</label>
+          </>
+        )}
+        {msg && <p role="status" className={`mt-4 rounded-xl p-3 text-sm ${msg.ok ? "bg-emerald-50 text-emerald-800" : "bg-red-50 text-red-700"}`}>{msg.text} {msg.url && <a href={msg.url} target="_blank" rel="noopener noreferrer" className="underline">View commit</a>}</p>}
+        {canChange && (
+          <>
+            <button disabled={!ready} className="mt-5 w-full rounded-xl bg-black py-3 text-sm font-medium text-white disabled:opacity-40">{busy ? "Saving…" : "Change password"}</button>
+            <p className="mt-3 text-[11px] leading-relaxed text-black/45">
+              {github ? "Saved to the repo as a salted hash locked with ADMIN_SECRET, never the password itself. " : "Saved to content/admin-auth.json as a salted hash. "}
+              Forgot it? Delete <code>content/admin-auth.json</code> in GitHub and the Vercel <code>ADMIN_PASSWORD</code> works again.
+            </p>
+          </>
+        )}
+      </form>
+    </div>
   );
 }
 
@@ -338,8 +423,8 @@ function Login({ configured, needsUser, weak, onDone }: { configured: boolean; n
         <form onSubmit={submit} className="glass w-full max-w-sm p-7">
           <p className="font-dot text-3xl font-black tracking-wider">ADMIN</p>
           <p className="mt-1 text-sm text-black/55">Sign in to edit your portfolio.</p>
-          {!configured && <p className="mt-4 rounded-xl bg-amber-100 p-3 text-sm text-amber-900">Set the <code>ADMIN_PASSWORD</code> environment variable first.</p>}
-          {weak && <p className="mt-4 rounded-xl bg-amber-100 p-3 text-sm text-amber-900">Your <code>ADMIN_PASSWORD</code> is under 12 characters, so sign-in is blocked. Set a longer one in Vercel and redeploy.</p>}
+          {!configured && <p className="mt-4 rounded-xl bg-amber-100 p-3 text-sm text-amber-900">Admin isn&apos;t set up yet. In Vercel, add <code>ADMIN_PASSWORD</code> (12+ characters) and <code>ADMIN_SECRET</code>, then redeploy.</p>}
+          {configured && weak && <p className="mt-4 rounded-xl bg-amber-100 p-3 text-sm text-amber-900">Your <code>ADMIN_PASSWORD</code> is under 12 characters, so sign-in is blocked. Set a longer one in Vercel and redeploy.</p>}
           {needsUser && (
             <input value={user} onChange={(e) => setUser(e.target.value)} placeholder="Username" aria-label="Username" autoFocus autoComplete="username" autoCapitalize="none" spellCheck={false}
               className="mt-5 w-full rounded-xl border border-black/10 bg-white px-4 py-3 text-sm outline-none focus:border-[var(--accent)]" />

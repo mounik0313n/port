@@ -1,5 +1,7 @@
 import "server-only";
-import { createHmac, timingSafeEqual } from "node:crypto";
+import { createHmac, randomBytes, scrypt as scryptCb, timingSafeEqual } from "node:crypto";
+import { promisify } from "node:util";
+import { readAuthFile, writeAuthFile, type AuthFile } from "./store";
 import { cookies } from "next/headers";
 
 const COOKIE = "admin_session";
@@ -7,7 +9,7 @@ const WEEK = 60 * 60 * 24 * 7;
 
 function secret() {
   const s = process.env.ADMIN_SECRET || process.env.ADMIN_PASSWORD;
-  if (!s) throw new Error("ADMIN_PASSWORD is not set");
+  if (!s) throw new Error("Set ADMIN_SECRET or ADMIN_PASSWORD");
   return s;
 }
 
@@ -24,30 +26,85 @@ function safeEqual(a: string, b: string) {
 /** Production refuses passwords shorter than this, so a weak one can't be used by accident. */
 export const MIN_PASSWORD = 12;
 
-export function passwordTooWeak() {
+// ── Password changed from the admin ──────────────────────────────────────────
+// Stored in content/admin-auth.json. The repo is public, so the file holds only a salt and
+// HMAC(ADMIN_SECRET, scrypt(password, salt)): without the server-only ADMIN_SECRET it can't be
+// cracked offline. Once that file exists it replaces ADMIN_PASSWORD. To recover, delete the file
+// in GitHub and the Vercel ADMIN_PASSWORD works again.
+const scrypt = promisify(scryptCb) as (pw: string, salt: Buffer, len: number, opts: object) => Promise<Buffer>;
+const SCRYPT = { N: 1 << 15, r: 8, p: 1, maxmem: 64 * 1024 * 1024 };
+
+/** Changing the password in admin needs a long random ADMIN_SECRET to pepper the stored hash. */
+export const canChangePassword = () => (process.env.ADMIN_SECRET ?? "").length >= 32;
+
+/** Which ADMIN_SECRET made a stored hash. A file made with another secret (say, a local test)
+ *  is ignored instead of locking the admin out. */
+const keyId = () => createHmac("sha256", process.env.ADMIN_SECRET as string).update("admin-auth-kid").digest("hex").slice(0, 12);
+
+async function stored(): Promise<AuthFile | null> {
+  if (!canChangePassword()) return null;
+  const file = await readAuthFile();
+  return file && file.kid === keyId() ? file : null;
+}
+
+async function hashPassword(password: string, saltHex: string) {
+  const raw = await scrypt(password, Buffer.from(saltHex, "hex"), 64, SCRYPT);
+  return createHmac("sha256", process.env.ADMIN_SECRET as string).update(raw).digest("hex");
+}
+
+/** True when either a stored password or ADMIN_PASSWORD is set. */
+export async function isConfigured() {
+  return Boolean((await stored().catch(() => null)) || process.env.ADMIN_PASSWORD);
+}
+
+export async function passwordTooWeak() {
+  if (await stored().catch(() => null)) return false; // a stored password was checked when it was set
   const pw = process.env.ADMIN_PASSWORD ?? "";
-  return process.env.NODE_ENV === "production" && pw.length < MIN_PASSWORD;
+  return process.env.NODE_ENV === "production" && pw.length > 0 && pw.length < MIN_PASSWORD;
 }
 
 /** Optional username (ADMIN_USER). When set, both must match. */
 export const usernameRequired = () => Boolean(process.env.ADMIN_USER);
 
-export function credentialsMatch(user: string, password: string) {
+async function passwordMatches(password: string) {
+  const file = await stored(); // throws if GitHub can't be read: never fall back to the old password
+  if (file) return safeEqual(await hashPassword(password, file.salt), file.hash);
   const expected = process.env.ADMIN_PASSWORD;
   if (!expected) return false;
-  // Compare HMACs so the comparison is constant-time whatever the lengths; always check both.
-  const pwOk = safeEqual(sign(`pw:${password}`), sign(`pw:${expected}`));
+  // Compare HMACs so the comparison is constant-time whatever the lengths.
+  return safeEqual(sign(`pw:${password}`), sign(`pw:${expected}`));
+}
+
+export async function credentialsMatch(user: string, password: string) {
+  const pwOk = await passwordMatches(password);
   const wantUser = process.env.ADMIN_USER;
   const userOk = !wantUser || safeEqual(sign(`user:${user.trim().toLowerCase()}`), sign(`user:${wantUser.trim().toLowerCase()}`));
   return pwOk && userOk;
 }
 
-/** Ties sessions to the current password: changing ADMIN_PASSWORD signs everyone out. */
-const pwPrint = () => sign(`pw:${process.env.ADMIN_PASSWORD ?? ""}`).slice(0, 16);
+/** Checks the current password, then stores the new one. Returns where it was saved. */
+export async function changePassword(current: string, next: string) {
+  if (!canChangePassword()) throw new Error("Set a random ADMIN_SECRET of 32+ characters in Vercel to change the password here.");
+  if (!(await passwordMatches(current))) return { ok: false as const, error: "Current password is wrong." };
+  if (next.length < MIN_PASSWORD) return { ok: false as const, error: `Use at least ${MIN_PASSWORD} characters.` };
+  if (next.length > 200) return { ok: false as const, error: "That password is too long." };
+  if (next === current) return { ok: false as const, error: "The new password must be different." };
+  if (new Set(next).size < 6) return { ok: false as const, error: "Too repetitive. Mix more different characters." };
+  const salt = randomBytes(16).toString("hex");
+  const file: AuthFile = { v: 1, kid: keyId(), salt, hash: await hashPassword(next, salt), changedAt: new Date().toISOString() };
+  const where = await writeAuthFile(file);
+  return { ok: true as const, ...where };
+}
+
+/** Ties sessions to the current password: changing it signs every other session out. */
+async function pwPrint() {
+  const file = await stored();
+  return sign(file ? `stored:${file.hash}` : `pw:${process.env.ADMIN_PASSWORD ?? ""}`).slice(0, 16);
+}
 
 export async function startSession() {
   const expires = Math.floor(Date.now() / 1000) + WEEK;
-  const token = `${expires}.${sign(`session:${expires}:${pwPrint()}`)}`;
+  const token = `${expires}.${sign(`session:${expires}:${await pwPrint()}`)}`;
   (await cookies()).set(COOKIE, token, {
     httpOnly: true,
     secure: process.env.NODE_ENV === "production",
@@ -62,10 +119,14 @@ export async function endSession() {
 }
 
 export async function isAdmin() {
-  if (!process.env.ADMIN_PASSWORD) return false;
+  if (!(await isConfigured())) return false;
   const token = (await cookies()).get(COOKIE)?.value;
   if (!token) return false;
   const [expires, mac] = token.split(".");
   if (!expires || !mac || Number(expires) < Date.now() / 1000) return false;
-  return safeEqual(mac, sign(`session:${expires}:${pwPrint()}`));
+  try {
+    return safeEqual(mac, sign(`session:${expires}:${await pwPrint()}`));
+  } catch {
+    return false;
+  }
 }

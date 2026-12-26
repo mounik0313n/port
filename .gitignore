@@ -40,3 +40,6 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 .claude/
+
+# admin password set from a local admin (production keeps its own in the repo)
+content/admin-auth.json
