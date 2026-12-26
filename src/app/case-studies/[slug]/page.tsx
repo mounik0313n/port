@@ -71,7 +71,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
           {x.metrics.map((m) => (
             <div key={m.label} className="glass-dark rounded-[var(--radius)] p-5">
               <p className="font-dot text-3xl font-black text-accent">{m.value}</p>
-              <p className="mt-1 text-sm text-white/70">{m.label}</p>
+              <p className="mt-1 text-sm text-snow/70">{m.label}</p>
             </div>
           ))}
         </div>

@@ -86,7 +86,7 @@ export function Research({ c, index }: P) {
           <Reveal key={p.title} delay={i * 0.08}>
             <TiltCard max={5} className="flex h-full flex-col p-5 sm:p-6">
               {p.cover ? (
-                <div className="relative mx-auto mb-5 grid h-56 w-full place-items-center rounded-2xl bg-gradient-to-br from-white/70 to-accent/15">
+                <div className="relative mx-auto mb-5 grid h-56 w-full place-items-center rounded-2xl bg-[var(--bg)]">
                   <div className="relative h-48 w-full max-w-[220px] transition duration-500 group-hover:-translate-y-1 group-hover:rotate-[-2deg]">
                     <Image src={p.cover} alt={`${p.title}: cover`} fill sizes="240px" className="object-contain drop-shadow-[0_18px_22px_rgba(0,0,0,0.28)]" />
                   </div>

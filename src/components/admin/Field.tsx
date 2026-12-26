@@ -15,6 +15,11 @@ const MEDIA_WORDS = /(image|logo|portrait|cover|photo|avatar|icon|banner|ogimage
 const NOT_MEDIA = /(alt|caption|credit|label|title|text|color|colour|size|width|height|position|fit)$/i;
 /** Fields that take one of a fixed set of values get a dropdown. */
 const CHOICES: Record<string, string[]> = {
+  visual: ["crystal", "globe", "avatar"],
+  photo: ["card", "chip", "none"],
+  font: ["Inter", "Urbanist", "Space Grotesk", "Poppins", "Geist"],
+  defaultMode: ["system", "dark", "light"],
+  activeKit: ["Ember Studio", "Sandstone", "Renewal", "Golden Hour", "Midnight", "rotate"],
   medal: ["gold", "silver", "bronze", "podium", "honour"],
   symbol: ["discover", "prototype", "data", "deploy", "measure", "learn"],
 };
@@ -22,7 +27,7 @@ const CHOICES: Record<string, string[]> = {
 export const isMediaKey = (key: string) => /^cv$/i.test(key) || (MEDIA_WORDS.test(key) && !NOT_MEDIA.test(key));
 
 const LONG_KEYS = /^(summary|description|intro|answer|text|a|excerpt|greeting|fallback|paragraph|seoDescription|subtitle)$/i;
-const COLOR_KEYS = /^(accent|accent2|color)$/i;
+const COLOR_KEYS = /^(accent|accent2|color|onAccent|accentLight|onAccentLight|darkBg|darkSurface|darkInk|lightBg|lightSurface|lightInk)$/i;
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 
 export const pretty = (key: string) =>

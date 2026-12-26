@@ -52,8 +52,8 @@ export default function LeadershipFlow({ items }: { items: L[] }) {
                 {l.image && <Image src={l.image} alt={front ? `${l.role}, ${l.title}` : ""} fill sizes="520px" draggable={false} className="pointer-events-none object-cover" />}
                 <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" />
                 <span className="absolute left-4 top-4 rounded-full bg-white/90 px-3 py-1 font-mono text-[11px] tracking-wider text-ink">{l.date}</span>
-                <div className="absolute inset-x-5 bottom-4 text-white">
-                  <p className="text-sm font-medium text-white/80">{l.title}</p>
+                <div className="absolute inset-x-5 bottom-4 text-snow">
+                  <p className="text-sm font-medium text-snow/80">{l.title}</p>
                   <h3 className="text-2xl font-semibold leading-tight tracking-tight">{l.role}</h3>
                 </div>
               </div>

@@ -18,7 +18,7 @@ function Thumb({ p, big = false }: { p: Project; big?: boolean }) {
   // No screenshot: a generated glass "poster" with the project's initials.
   const initials = p.title.split(/\s+/).filter((w) => /^[A-Za-z]/.test(w)).slice(0, 2).map((w) => w[0]).join("");
   return (
-    <div className="dot-grid absolute inset-0 bg-gradient-to-br from-white/70 via-white/30 to-accent/40">
+    <div className="dot-grid absolute inset-0 bg-surface">
       <span className="absolute bottom-3 right-4 font-dot text-6xl font-black text-ink/15">{initials}</span>
       <span className="absolute left-4 top-4 chip">{p.category}</span>
     </div>
@@ -32,7 +32,7 @@ function Story({ p, compact = false }: { p: Project; compact?: boolean }) {
   const steps = STEPS.filter(([, k]) => p[k]);
   return (
     <ol className={compact ? "relative mt-4 space-y-3" : "mt-6 grid gap-3 sm:grid-cols-3"}>
-      {compact && <span aria-hidden className="absolute bottom-2 left-[5px] top-2 w-px bg-gradient-to-b from-ink/20 via-ink/10 to-accent" />}
+      {compact && <span aria-hidden className="absolute bottom-2 left-[5px] top-2 w-px bg-ink/15" />}
       {steps.map(([label, k], i) => (
         <li key={k} className={compact ? "relative pl-6" : "rounded-2xl border border-ink/[0.07] bg-white/70 p-4"}>
           {compact && <span aria-hidden className={`absolute left-0 top-1.5 size-[11px] rounded-full border-2 ${i === steps.length - 1 ? "border-accent bg-accent" : "border-ink/25 bg-white"}`} />}
@@ -76,7 +76,7 @@ export default function Projects({ projects }: { projects: Project[] }) {
                 <button onClick={() => setOpen(p)} className="group flex h-full w-full flex-col text-left" aria-label={`Open ${p.title}`}>
                   <div className="relative aspect-[16/9] overflow-hidden rounded-t-[var(--radius)]">
                     <Thumb p={p} />
-                    <span className="absolute left-3 top-3 rounded-full bg-black/60 px-2.5 py-1 font-mono text-[10px] uppercase tracking-widest text-white backdrop-blur">{p.category}</span>
+                    <span className="absolute left-3 top-3 rounded-full bg-black/60 px-2.5 py-1 font-mono text-[10px] uppercase tracking-widest text-snow backdrop-blur">{p.category}</span>
                   </div>
                   <div className="flex flex-1 flex-col p-5 sm:p-6">
                     <p className="font-mono text-[11px] uppercase tracking-wider text-muted">{p.title}</p>

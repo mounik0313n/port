@@ -78,7 +78,7 @@ export default function Toolkit({ groups, stack = [] }: { groups: Group[]; stack
                   </span>
                 )}
                 <div className="flex items-center gap-3">
-                  <span className={`grid size-8 shrink-0 place-items-center rounded-full border font-mono text-[10px] transition ${active ? "border-accent bg-accent text-white" : "border-ink/15 text-muted"}`}>{String(r + 1).padStart(2, "0")}</span>
+                  <span className={`grid size-8 shrink-0 place-items-center rounded-full border font-mono text-[10px] transition ${active ? "border-accent bg-accent text-on-accent" : "border-ink/15 text-muted"}`}>{String(r + 1).padStart(2, "0")}</span>
                   <div>
                     <p className="text-sm font-semibold leading-tight">{L.label}</p>
                     {L.note && <p className="text-[11px] leading-tight text-muted">{L.note}</p>}
@@ -159,8 +159,8 @@ export default function Toolkit({ groups, stack = [] }: { groups: Group[]; stack
             <div className="relative min-h-[260px] overflow-hidden bg-ink lg:min-h-full">
               {s.image && <Image src={s.image} alt={s.imageCaption || s.group} fill sizes="(min-width:1024px) 45vw, 100vw" className="object-cover opacity-90 transition duration-[1.6s] hover:scale-105" />}
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent" />
-              <div className="absolute inset-x-5 bottom-5 text-white">
-                {s.imageCaption && <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/70">{s.imageCaption}</p>}
+              <div className="absolute inset-x-5 bottom-5 text-snow">
+                {s.imageCaption && <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-snow/70">{s.imageCaption}</p>}
                 {s.proof && <p className="mt-2 text-sm leading-snug"><span className="text-accent">Shipped in · </span>{s.proof}</p>}
               </div>
             </div>

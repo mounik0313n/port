@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { Download } from "lucide-react";
 import type { SiteContent } from "@/lib/types";
 import Logo from "./Logo";
+import ThemeToggle from "./ThemeToggle";
 
 /** Floating glass nav that appears once the hero has scrolled away. */
 export default function TopBar({ c }: { c: SiteContent }) {
@@ -23,9 +24,10 @@ export default function TopBar({ c }: { c: SiteContent }) {
           <nav aria-label="Main" className="glass flex max-w-full items-center gap-1 overflow-x-auto !rounded-full p-1.5">
             <a href="#top" className="flex shrink-0 items-center gap-2 rounded-full bg-ink py-1 pl-1 pr-3 font-dot text-sm font-black tracking-wider text-white"><Logo className="size-7 text-ink" />{c.profile.brand}</a>
             {links.map((l) => (
-              <a key={l.id} href={`#${l.id}`} className="hidden shrink-0 rounded-full px-3 py-1.5 text-sm text-ink/75 transition hover:bg-white hover:text-ink md:block">{l.label}</a>
+              <a key={l.id} href={`#${l.id}`} className="hidden shrink-0 rounded-full px-3 py-1.5 text-sm text-ink/75 transition hover:bg-[var(--glass-strong)] hover:text-ink md:block">{l.label}</a>
             ))}
-            <a href={c.profile.cv} download className="ml-1 flex shrink-0 items-center gap-1.5 rounded-full bg-accent px-3 py-1.5 text-sm font-medium text-white"><Download className="size-3.5" /> CV</a>
+            <ThemeToggle className="ml-1 !size-8" />
+            <a href={c.profile.cv} download className="ml-1 flex shrink-0 items-center gap-1.5 rounded-full bg-accent px-3 py-1.5 text-sm font-medium text-on-accent"><Download className="size-3.5" /> CV</a>
           </nav>
         </motion.header>
       )}

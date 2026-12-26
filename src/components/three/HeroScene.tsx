@@ -1,96 +1,117 @@
 "use client";
 import { useMemo, useRef, useState } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
-import { Environment, Float, Lightformer, MeshTransmissionMaterial, PerformanceMonitor, RoundedBox } from "@react-three/drei";
+import { Environment, Float, Lightformer, MeshTransmissionMaterial, PerformanceMonitor, RoundedBox, Sparkles } from "@react-three/drei";
 import * as THREE from "three";
-import { useAccent, useInView } from "./useAccent";
+import { useAccent, useInView, useMode } from "./useAccent";
 
-function Crystal({ accent, accent2, mobile, lite }: { accent: string; accent2: string; mobile: boolean; lite: boolean }) {
+/*
+ * The hero crystal: a refractive glass icosahedron with lit edges, a glowing core inside a
+ * spinning wireframe cage, two orbit rings carrying data tiles, and a few sparks.
+ * Every colour comes from the live brand kit, so it reads well on teal, gold, cream or black.
+ */
+
+type Palette = { accent: string; glassBg: THREE.Color; neutral: string; edge: string; glow: number; light: boolean };
+
+const col = (v: string, fb: string) => { const c = new THREE.Color(); try { c.setStyle(v); } catch { c.set(fb); } return c; };
+const lum = (c: THREE.Color) => 0.2126 * c.r + 0.7152 * c.g + 0.0722 * c.b;
+
+function usePalette(accent: string, bg: string, ink: string, light: boolean): Palette {
+  return useMemo(() => {
+    const a = col(accent, "#df5830"), b = col(bg, "#111111"), k = col(ink, "#f2f0ec");
+    // The glass refracts a soft, neutral tint of the page (never a foreign blue on a teal kit).
+    const glassBg = light ? b.clone().lerp(new THREE.Color("#ffffff"), 0.4) : b.clone().lerp(k, 0.14);
+    // Bright accents (lime, gold) glow less so the core keeps its shape instead of blowing out.
+    const glow = THREE.MathUtils.clamp(1.5 - lum(a) * 1.4, 0.35, 1.3);
+    return { accent: `#${a.getHexString()}`, glassBg, neutral: light ? "#ffffff" : `#${b.clone().lerp(k, 0.55).getHexString()}`, edge: light ? `#${k.getHexString()}` : "#ffffff", glow, light };
+  }, [accent, bg, ink, light]);
+}
+
+function Crystal({ pal, mobile, lite }: { pal: Palette; mobile: boolean; lite: boolean }) {
   const group = useRef<THREE.Group>(null);
   const core = useRef<THREE.Mesh>(null);
+  const cage = useRef<THREE.LineSegments>(null);
+  const shellGeo = useMemo(() => new THREE.IcosahedronGeometry(1.25, 0), []);
+  const edges = useMemo(() => new THREE.EdgesGeometry(shellGeo), [shellGeo]);
+  const cageGeo = useMemo(() => new THREE.EdgesGeometry(new THREE.IcosahedronGeometry(0.62, 1)), []);
   useFrame((state, dt) => {
-    if (!group.current) return;
-    // ease toward the pointer for a subtle parallax tilt
-    const { x, y } = state.pointer;
-    group.current.rotation.y = THREE.MathUtils.damp(group.current.rotation.y, x * 0.6 + state.clock.elapsedTime * 0.15, 3, dt);
-    group.current.rotation.x = THREE.MathUtils.damp(group.current.rotation.x, -y * 0.35, 3, dt);
-    if (core.current) {
-      const s = 1 + Math.sin(state.clock.elapsedTime * 1.6) * 0.06;
-      core.current.scale.setScalar(s);
+    const t = state.clock.elapsedTime;
+    if (group.current) {
+      const { x, y } = state.pointer;
+      group.current.rotation.y = THREE.MathUtils.damp(group.current.rotation.y, x * 0.6 + t * 0.15, 3, dt);
+      group.current.rotation.x = THREE.MathUtils.damp(group.current.rotation.x, -y * 0.35, 3, dt);
     }
+    if (core.current) core.current.scale.setScalar(1 + Math.sin(t * 1.6) * 0.06);
+    if (cage.current) { cage.current.rotation.y -= dt * 0.5; cage.current.rotation.z += dt * 0.2; }
   });
   return (
     <group ref={group} scale={mobile ? 0.85 : 0.78}>
       <Float speed={1.4} rotationIntensity={0.4} floatIntensity={0.8}>
-        <mesh>
-          <icosahedronGeometry args={[1.25, 0]} />
+        <mesh geometry={shellGeo}>
           {lite ? (
-            <meshPhysicalMaterial color="#f4f3f0" roughness={0.12} metalness={0.05} clearcoat={1} clearcoatRoughness={0.1} transparent opacity={0.55} envMapIntensity={1.4} />
+            <meshPhysicalMaterial color={pal.light ? "#f4f3f0" : pal.neutral} roughness={0.1} metalness={0.05} clearcoat={1} clearcoatRoughness={0.08} transparent opacity={pal.light ? 0.5 : 0.28} envMapIntensity={1.5} />
           ) : (
-            <MeshTransmissionMaterial
-              samples={4}
-              resolution={384}
-              background={GLASS_BG}
-              thickness={0.6}
-              roughness={0.08}
-              transmission={1}
-              ior={1.25}
-              chromaticAberration={0.05}
-              anisotropy={0.1}
-              distortion={0.1}
-              distortionScale={0.3}
-              temporalDistortion={0.04}
-              color="#ffffff"
-            />
+            <MeshTransmissionMaterial samples={4} resolution={384} background={pal.glassBg} thickness={0.7} roughness={0.06} transmission={1} ior={1.3}
+              chromaticAberration={0.06} anisotropy={0.15} distortion={0.12} distortionScale={0.3} temporalDistortion={0.05} color="#ffffff" />
           )}
         </mesh>
+        {/* lit facet edges: the detail that makes it read as cut glass */}
+        <lineSegments geometry={edges} scale={1.002}>
+          <lineBasicMaterial color={pal.edge} transparent opacity={pal.light ? 0.28 : 0.38} />
+        </lineSegments>
+        {/* core: glowing sphere, its halo, and a spinning wireframe cage */}
         <mesh ref={core}>
-          <sphereGeometry args={[0.42, 48, 48]} />
-          <meshStandardMaterial color={accent} emissive={accent} emissiveIntensity={1.1} roughness={0.3} />
+          <sphereGeometry args={[0.4, 64, 64]} />
+          <meshStandardMaterial color={pal.accent} emissive={pal.accent} emissiveIntensity={pal.glow} roughness={0.25} metalness={0.1} />
         </mesh>
+        <mesh>
+          <sphereGeometry args={[0.52, 32, 32]} />
+          <meshBasicMaterial color={pal.accent} transparent opacity={0.12} depthWrite={false} />
+        </mesh>
+        <lineSegments ref={cage} geometry={cageGeo}>
+          <lineBasicMaterial color={pal.accent} transparent opacity={0.55} />
+        </lineSegments>
       </Float>
-      <Orbit accent={accent} accent2={accent2} />
+      <Orbit pal={pal} tilt={[0.35, 0, -0.12]} radius={2.15} count={12} speed={-0.18} />
+      <Orbit pal={pal} tilt={[-0.5, 0.4, 0.3]} radius={2.6} count={8} speed={0.11} small />
+      <Sparkles count={mobile ? 18 : 36} scale={[5.5, 4, 3]} size={2.2} speed={0.35} opacity={pal.light ? 0.6 : 0.8} color={pal.accent} />
     </group>
   );
 }
 
-/** A ring of small glass "data" tiles orbiting the crystal. */
-function Orbit({ accent, accent2 }: { accent: string; accent2: string }) {
+/** A thin orbit ring with small rounded "data" tiles riding on it. */
+function Orbit({ pal, tilt, radius, count, speed, small = false }: { pal: Palette; tilt: [number, number, number]; radius: number; count: number; speed: number; small?: boolean }) {
   const ref = useRef<THREE.Group>(null);
-  const tiles = useMemo(
-    () =>
-      Array.from({ length: 14 }, (_, i) => {
-        const a = (i / 14) * Math.PI * 2;
-        const r = 2.15 + (i % 3) * 0.18;
-        return { pos: [Math.cos(a) * r, Math.sin(a * 2) * 0.25, Math.sin(a) * r] as [number, number, number], i };
-      }),
-    []
-  );
-  useFrame((_, dt) => {
-    if (ref.current) ref.current.rotation.y -= dt * 0.18;
-  });
+  const tiles = useMemo(() => Array.from({ length: count }, (_, i) => {
+    const a = (i / count) * Math.PI * 2;
+    return { pos: [Math.cos(a) * radius, Math.sin(a * 3) * 0.06, Math.sin(a) * radius] as [number, number, number], i };
+  }), [count, radius]);
+  useFrame((_, dt) => { if (ref.current) ref.current.rotation.y += dt * speed; });
+  const s = small ? 0.11 : 0.16;
   return (
-    <group ref={ref} rotation={[0.35, 0, -0.12]}>
-      {tiles.map(({ pos, i }) => (
-        <RoundedBox key={i} args={[0.16, 0.16, 0.16]} radius={0.04} position={pos}>
-          <meshStandardMaterial
-            color={i % 4 === 0 ? accent : i % 4 === 2 ? accent2 : "#f5f5f3"}
-            emissive={i % 4 === 0 ? accent : "#000"}
-            emissiveIntensity={i % 4 === 0 ? 0.8 : 0}
-            roughness={0.35}
-            metalness={0.1}
-          />
-        </RoundedBox>
-      ))}
+    <group rotation={tilt}>
+      <mesh rotation={[Math.PI / 2, 0, 0]}>
+        <torusGeometry args={[radius, 0.004, 6, 200]} />
+        <meshBasicMaterial color={pal.edge} transparent opacity={pal.light ? 0.16 : 0.12} />
+      </mesh>
+      <group ref={ref}>
+        {tiles.map(({ pos, i }) => {
+          const hot = i % 3 === 0;
+          return (
+            <RoundedBox key={i} args={[s, s, s]} radius={s * 0.25} position={pos}>
+              <meshStandardMaterial color={hot ? pal.accent : pal.neutral} emissive={hot ? pal.accent : "#000000"} emissiveIntensity={hot ? pal.glow * 0.7 : 0} roughness={0.3} metalness={0.15} />
+            </RoundedBox>
+          );
+        })}
+      </group>
     </group>
   );
 }
-
-// Light backdrop the glass refracts (a transparent canvas would make it refract black).
-const GLASS_BG = new THREE.Color("#efede9");
 
 export default function HeroScene() {
-  const { accent, accent2 } = useAccent();
+  const { accent, bg, ink } = useAccent();
+  const mode = useMode();
+  const pal = usePalette(accent, bg, ink, mode === "light");
   const wrap = useRef<HTMLDivElement>(null);
   const inView = useInView(wrap);
   const mobile = typeof window !== "undefined" && window.innerWidth < 768;
@@ -103,22 +124,17 @@ export default function HeroScene() {
   const [dpr, setDpr] = useState(mobile ? 1.25 : 1.5);
   return (
     <div ref={wrap} className="absolute inset-0" aria-hidden>
-      <Canvas
-        dpr={dpr}
-        camera={{ position: [0, 0, 6], fov: 40 }}
-        frameloop={inView ? "always" : "never"}
-        gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
-      >
+      <Canvas dpr={dpr} camera={{ position: [0, 0, 6], fov: 40 }} frameloop={inView ? "always" : "never"} gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}>
         <PerformanceMonitor onDecline={() => { setDpr(1); setLite(true); }} flipflops={2} />
-        <ambientLight intensity={0.6} />
+        <ambientLight intensity={pal.light ? 0.6 : 0.85} />
         <directionalLight position={[3, 4, 5]} intensity={1.4} />
-        <pointLight position={[-3, -2, 2]} intensity={12} color={accent} />
-        <Crystal accent={accent} accent2={accent2} mobile={mobile} lite={lite} />
+        <pointLight position={[-3, -2, 2]} intensity={10} color={pal.accent} />
+        <Crystal pal={pal} mobile={mobile} lite={lite} />
         {/* procedural studio lighting: no HDR file to download */}
         <Environment resolution={128}>
           <Lightformer form="rect" intensity={3} position={[0, 4, -6]} scale={[10, 2, 1]} />
           <Lightformer form="rect" intensity={2} position={[-6, 1, 2]} rotation-y={Math.PI / 2} scale={[8, 2, 1]} />
-          <Lightformer form="ring" intensity={4} color={accent} position={[5, -1, 3]} scale={2.5} />
+          <Lightformer form="ring" intensity={3} color={pal.accent} position={[5, -1, 3]} scale={2.5} />
           <Lightformer form="circle" intensity={1.5} position={[0, -4, 3]} scale={4} />
         </Environment>
       </Canvas>

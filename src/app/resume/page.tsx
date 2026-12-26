@@ -81,7 +81,7 @@ export default function ResumePage() {
   const extra = (resume.extra ?? []).filter((x) => has(x.heading) && x.lines?.some(has));
 
   return (
-    <div className="rs-root">
+    <div className="rs-root light-scope">
       <style dangerouslySetInnerHTML={{ __html: resumeCss }} />
       <ResumeToolbar targetId="rs-body" />
       <div className="rs-scroll">

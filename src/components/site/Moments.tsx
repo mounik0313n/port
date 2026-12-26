@@ -70,19 +70,19 @@ export default function Moments({ slides }: { slides: Slide[] }) {
           ))}
         </div>
 
-        <div className="absolute inset-x-5 bottom-5 flex flex-col gap-4 text-white sm:inset-x-8 sm:bottom-7 sm:flex-row sm:items-end sm:justify-between">
+        <div className="absolute inset-x-5 bottom-5 flex flex-col gap-4 text-snow sm:inset-x-8 sm:bottom-7 sm:flex-row sm:items-end sm:justify-between">
           <AnimatePresence mode="wait">
             <motion.div key={i} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.45, delay: 0.15 }} className="max-w-2xl">
-              <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-white/70">{String(i + 1).padStart(2, "0")} / {String(slides.length).padStart(2, "0")}{s.date && <> · {s.date}</>}</p>
+              <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-snow/70">{String(i + 1).padStart(2, "0")} / {String(slides.length).padStart(2, "0")}{s.date && <> · {s.date}</>}</p>
               <h3 className="mt-2 text-balance text-2xl font-semibold leading-tight tracking-tight sm:text-4xl">{s.title}</h3>
-              {s.excerpt && <p className="mt-2 hidden max-w-xl text-sm leading-relaxed text-white/80 sm:line-clamp-2">{s.excerpt}</p>}
-              {s.url && <a href={s.url} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2 text-sm font-medium text-ink transition hover:bg-accent hover:text-white">Read the post <ArrowUpRight className="size-4" /></a>}
+              {s.excerpt && <p className="mt-2 hidden max-w-xl text-sm leading-relaxed text-snow/80 sm:line-clamp-2">{s.excerpt}</p>}
+              {s.url && <a href={s.url} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-snow px-4 py-2 text-sm font-medium text-[#111] transition hover:bg-accent hover:text-on-accent">Read the post <ArrowUpRight className="size-4" /></a>}
             </motion.div>
           </AnimatePresence>
           <div className="flex shrink-0 gap-2">
             <button type="button" onClick={() => setPaused((v) => !v)} aria-label={paused ? "Play slideshow" : "Pause slideshow"} className="grid size-11 place-items-center rounded-full border border-white/30 bg-white/10 backdrop-blur transition hover:bg-white hover:text-ink">{paused ? <Play className="size-4" /> : <Pause className="size-4" />}</button>
             <button type="button" onClick={() => go(i - 1)} aria-label="Previous photo" className="grid size-11 place-items-center rounded-full border border-white/30 bg-white/10 backdrop-blur transition hover:bg-white hover:text-ink"><ArrowLeft className="size-4" /></button>
-            <button type="button" onClick={() => go(i + 1)} aria-label="Next photo" className="grid size-11 place-items-center rounded-full bg-white text-ink transition hover:bg-accent hover:text-white"><ArrowRight className="size-4" /></button>
+            <button type="button" onClick={() => go(i + 1)} aria-label="Next photo" className="grid size-11 place-items-center rounded-full bg-snow text-[#111] transition hover:bg-accent hover:text-on-accent"><ArrowRight className="size-4" /></button>
           </div>
         </div>
       </div>
@@ -90,7 +90,7 @@ export default function Moments({ slides }: { slides: Slide[] }) {
       <div ref={rail} className="relative mt-3 flex gap-2 overflow-x-auto pb-2 [scrollbar-width:none]">
         {slides.map((t, n) => (
           <button key={t.image + n} type="button" onClick={() => go(n)} aria-label={`Show ${t.title}`} aria-current={n === i}
-            className={`relative h-14 w-24 shrink-0 overflow-hidden rounded-xl transition duration-300 sm:h-16 sm:w-28 ${n === i ? "ring-2 ring-accent ring-offset-2 ring-offset-[var(--bg,#e7e6e3)]" : "opacity-50 grayscale hover:opacity-100 hover:grayscale-0"}`}>
+            className={`relative h-14 w-24 shrink-0 overflow-hidden rounded-xl transition duration-300 sm:h-16 sm:w-28 ${n === i ? "ring-2 ring-accent ring-offset-2 ring-offset-[var(--bg)]" : "opacity-50 grayscale hover:opacity-100 hover:grayscale-0"}`}>
             <Image src={t.image} alt="" fill sizes="112px" className="object-cover" />
           </button>
         ))}

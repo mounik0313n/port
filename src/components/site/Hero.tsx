@@ -1,4 +1,5 @@
 "use client";
+import ThemeToggle from "./ThemeToggle";
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import { useEffect, useState } from "react";
@@ -10,6 +11,10 @@ import { Github, Linkedin } from "./BrandIcons";
 import type { SiteContent } from "@/lib/types";
 import Logo from "./Logo";
 
+const DeployGlobe = dynamic(() => import("@/components/three/DeployGlobe"), {
+  ssr: false,
+  loading: () => <div className="absolute inset-0 grid place-items-center"><div className="size-56 rounded-full border border-white/5 bg-accent/5 blur-xl" /></div>,
+});
 const HoloAvatar = dynamic(() => import("@/components/three/HoloAvatar"), {
   ssr: false,
   loading: () => <div className="absolute inset-0 grid place-items-center"><div className="size-40 rounded-full bg-accent/20 blur-2xl animate-pulse" /></div>,
@@ -71,6 +76,11 @@ export default function Hero({ c, openChat }: { c: SiteContent; openChat: () => 
   ];
   // First-screen switches from admin (Hero & banners → Hero switches); everything extra is off by default.
   const h = c.hero ?? {};
+  // Hero visual (admin → Hero switches → visual): crystal (default), globe or avatar.
+  const visual = h.visual || "crystal";
+  const bento = h.showBento === true;
+  // Your photo on the landing section (admin → Hero switches → photo): card, chip or none.
+  const photo = bento ? "none" : h.photo || "card";
   // Moving photo strip under the hero: the gallery photos (admin → Gallery), switch under Hero switches.
   const strip = h.showPhotoStrip !== false ? c.gallery.items.filter((g) => g.image) : [];
 
@@ -100,7 +110,7 @@ export default function Hero({ c, openChat }: { c: SiteContent; openChat: () => 
         </motion.a>
       )}
 
-      <motion.div {...fade(0.05)} className={`glass mx-auto grid max-w-[1400px] grid-cols-1 overflow-hidden ${strip.length ? "lg:min-h-[calc(100dvh-16.5rem)]" : "lg:min-h-[calc(100dvh-4rem)]"} ${h.showRail ? "lg:grid-cols-[64px_1fr_320px]" : "lg:grid-cols-[1fr_320px]"}`}>
+      <motion.div {...fade(0.05)} className={`${bento ? "glass" : "rounded-[var(--radius)] border border-white/[0.06]"} mx-auto grid max-w-[1400px] grid-cols-1 overflow-hidden ${strip.length ? "lg:min-h-[calc(100dvh-12rem)]" : "lg:min-h-[calc(100dvh-4rem)]"} ${bento ? (h.showRail ? "lg:grid-cols-[64px_1fr_320px]" : "lg:grid-cols-[1fr_320px]") : ""}`}>
         {/* rail */}
         {h.showRail && <nav aria-label="Sections" className="hidden flex-col items-center gap-3 border-r border-white/60 bg-white/25 py-5 lg:flex">
           <a href="#top" aria-label="Home"><Logo className="size-11 text-ink" animate /></a>
@@ -117,7 +127,6 @@ export default function Hero({ c, openChat }: { c: SiteContent; openChat: () => 
         {/* workspace */}
         <div className="relative flex min-h-[560px] flex-col p-4 sm:p-6">
           <div className="dot-grid pointer-events-none absolute inset-0 opacity-40" />
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-accent/45 via-accent/10 to-transparent" />
 
           {/* top bar */}
           <div className="relative z-10 flex items-center justify-between gap-3">
@@ -135,6 +144,8 @@ export default function Hero({ c, openChat }: { c: SiteContent; openChat: () => 
                 <span className="font-dot text-lg font-black tracking-wider">{p.brand}</span>
               </a>
             )}
+            <div className="flex items-center gap-2">
+            <ThemeToggle />
             <div className="glass-dark flex items-center gap-2 rounded-full py-1.5 pl-3 pr-1.5 text-xs">
               {p.available && <span className="relative flex size-2"><span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-400 opacity-75" /><span className="relative inline-flex size-2 rounded-full bg-emerald-400" /></span>}
               <span className="hidden sm:inline">{p.availabilityText}</span>
@@ -143,10 +154,19 @@ export default function Hero({ c, openChat }: { c: SiteContent; openChat: () => 
                 <Download className="size-3.5" />
               </a>
             </div>
+            </div>
           </div>
 
           {/* headline */}
           <div className="relative z-10 mt-8 max-w-xl sm:mt-12">
+            {photo === "chip" && (
+              <motion.div {...fade(0.15)} className="mb-5 flex items-center gap-3">
+                <span className="relative size-14 shrink-0 overflow-hidden rounded-full ring-2 ring-accent ring-offset-2 ring-offset-[var(--bg)]">
+                  <Image src={p.portrait} alt={`Portrait of ${p.name}`} fill sizes="56px" priority className="object-cover object-top" />
+                </span>
+                <span className="text-sm leading-tight"><b className="block font-semibold text-ink">Hi, I&apos;m {p.shortName || p.name.split(" ")[0]}</b><span className="text-muted">{p.role}</span></span>
+              </motion.div>
+            )}
             <motion.p {...fade(0.2)} className="label">{p.location} · {p.role}</motion.p>
             <motion.p {...fade(0.3)} className="mt-3 text-[clamp(2.5rem,6.2vw,5rem)] font-semibold leading-[0.95] tracking-[-0.04em]" aria-hidden>
               {p.name.split(" ").slice(0, -1).join(" ")} <span className="text-gradient">{p.name.split(" ").slice(-1)[0]}</span>
@@ -159,14 +179,35 @@ export default function Hero({ c, openChat }: { c: SiteContent; openChat: () => 
               <a href="#projects" className="btn btn-dark">View work <ArrowRight className="size-4" /></a>
               <a href={p.cv} download className="btn btn-ghost"><Download className="size-4" /> Download CV</a>
             </motion.div>
+            {!bento && c.stats.length > 0 && (
+              <motion.dl {...fade(0.7)} className="mt-10 grid max-w-lg grid-cols-4 gap-4 border-t border-white/[0.07] pt-5">
+                {c.stats.map((st) => (
+                  <div key={st.label} className="flex flex-col-reverse gap-1.5">
+                    <dt className="text-[11px] uppercase tracking-wider text-muted">{st.label}</dt>
+                    <dd className="font-dot text-3xl font-black leading-none text-ink">{st.value}</dd>
+                  </div>
+                ))}
+              </motion.dl>
+            )}
           </div>
 
           {/* 3D + connected nodes */}
           <div className="relative z-0 -mt-6 h-[340px] sm:h-[400px] lg:absolute lg:inset-0 lg:mt-0 lg:h-auto">
-            <div className={`absolute inset-0 ${h.showAvatar !== false ? "lg:left-[44%]" : "lg:left-[30%]"}`}>
-              {h.showAvatar !== false
+            {photo === "card" && (
+              <motion.figure {...fade(0.45)} className="photo-card absolute bottom-4 right-4 z-10 w-[132px] overflow-hidden rounded-[20px] border border-[var(--line)] bg-surface p-1.5 sm:w-[160px] lg:bottom-8 lg:right-8 lg:w-[210px]">
+                <div className="relative aspect-[4/5] overflow-hidden rounded-[15px]">
+                  <Image src={p.portrait} alt={`Portrait of ${p.name}`} fill sizes="(min-width:1024px) 210px, 160px" priority className="object-cover object-top" />
+                </div>
+                <figcaption className="flex items-center justify-between gap-2 px-1.5 pb-1 pt-2">
+                  <span className="min-w-0 leading-tight"><b className="block truncate text-[13px] font-semibold text-ink">{p.name}</b><span className="block truncate text-[11px] text-muted">{p.role}</span></span>
+                  {p.available && <span className="relative flex size-2 shrink-0" title="Available"><span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-400 opacity-75" /><span className="relative inline-flex size-2 rounded-full bg-emerald-400" /></span>}
+                </figcaption>
+              </motion.figure>
+            )}
+            <div className="absolute inset-0 lg:left-[42%]">
+              {visual === "avatar"
                 ? <HoloAvatar src={h.avatarImage || "/media/avatar-cutout.png"} lines={h.avatarLines?.length ? h.avatarLines : ["Hi, I'm Mounik"]} onActivate={openChat} />
-                : <HeroScene />}
+                : visual === "crystal" ? <HeroScene /> : <DeployGlobe />}
             </div>
             {h.showFloatingCards && <svg className="pointer-events-none absolute inset-0 hidden size-full lg:block" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden>
               {nodes.map((n, i) => (
@@ -195,8 +236,8 @@ export default function Hero({ c, openChat }: { c: SiteContent; openChat: () => 
           </motion.a>}
         </div>
 
-        {/* bento column */}
-        <aside className="grid grid-cols-2 gap-3 border-t border-white/60 bg-white/20 p-3 lg:flex lg:flex-col lg:border-l lg:border-t-0">
+        {/* bento column (off in the minimal layout) */}
+        {bento && <aside className="grid grid-cols-2 gap-3 border-t border-white/60 bg-white/20 p-3 lg:flex lg:flex-col lg:border-l lg:border-t-0">
           <div className="grid grid-cols-2 gap-3 col-span-2">
             {c.stats.map((s, i) => (
               <motion.a
@@ -228,7 +269,7 @@ export default function Hero({ c, openChat }: { c: SiteContent; openChat: () => 
               <span className="chip chip-accent shrink-0 !px-2 !py-0.5 !text-[0.6rem]">FDE-ready</span>
             </div>
             <div className="relative mx-auto mt-4 aspect-square w-[72%]">
-              <div aria-hidden className="absolute -inset-2 rounded-full bg-[conic-gradient(from_0deg,var(--accent),transparent_40%,var(--accent)_70%,transparent)] opacity-60 blur-md motion-safe:animate-[spin_9s_linear_infinite]" />
+              <div aria-hidden className="absolute -inset-2 rounded-full border-2 border-dashed border-accent/70 motion-safe:animate-[spin_24s_linear_infinite]" />
               <div className="absolute inset-0 rounded-full bg-white ring-4 ring-white" />
               <Image src={p.portrait} alt={`Portrait of ${p.name}`} fill sizes="240px" priority className="rounded-full object-cover object-top" />
             </div>
@@ -258,7 +299,7 @@ export default function Hero({ c, openChat }: { c: SiteContent; openChat: () => 
               <Layers className="size-4" />
             </a>
           </div>}
-        </aside>
+        </aside>}
       </motion.div>
 
       {strip.length > 0 && (
@@ -269,7 +310,7 @@ export default function Hero({ c, openChat }: { c: SiteContent; openChat: () => 
               <figure key={i} aria-hidden={i >= strip.length}
                 className="relative h-24 w-40 shrink-0 overflow-hidden rounded-2xl border border-white/70 shadow-[0_10px_30px_-18px_rgba(0,0,0,.5)] sm:h-28 sm:w-48">
                 <Image src={g.image} alt={i < strip.length ? g.caption : ""} fill sizes="208px" className="object-cover transition duration-700 hover:scale-110" />
-                <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 to-transparent px-3 pb-2 pt-6 text-[11px] font-medium text-white">{g.caption}</figcaption>
+                <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 to-transparent px-3 pb-2 pt-6 text-[11px] font-medium text-snow">{g.caption}</figcaption>
               </figure>
             ))}
           </a>

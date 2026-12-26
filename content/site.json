@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "Mounik Prasad Javvaji · AI & Data Engineer",
-    "description": "AI and Data Engineer building generative-AI systems, analytics platforms and real-time telemetry dashboards. Indian Army research intern, World Robotics Championship medallist, published in Springer Nature and CRC Press.",
+    "title": "Mounik Prasad Javvaji · Forward-Deployed AI & Data Engineer",
+    "description": "AI and data engineer open to forward-deployed roles. LLM tools on AWS Bedrock, Indian Army telemetry dashboards, Springer and CRC Press author.",
     "url": "https://mounikprasadjavvaji.vercel.app",
     "keywords": [
       "Mounik Prasad Javvaji",
@@ -9,6 +9,8 @@
       "Javvaji Mounik Prasad",
       "AI Engineer India",
       "Data Engineer India",
+      "FDE portfolio India",
+      "Forward Deployed AI Engineer",
       "Forward Deployed Engineer",
       "Generative AI Engineer",
       "LLM Engineer AWS Bedrock",
@@ -28,7 +30,7 @@
       "Hindi",
       "Telugu"
     ],
-    "themeColor": "#e7e6e3",
+    "themeColor": "#111111",
     "twitterHandle": "",
     "googleVerification": "",
     "bingVerification": "",
@@ -67,45 +69,92 @@
     "showStatBars": false,
     "showSocialRow": true,
     "showPhotoStrip": true,
-    "showAvatar": true,
     "avatarImage": "/media/avatar-cutout.png",
     "avatarLines": [
       "Hi, I'm Mounik 👋",
       "I build forward-deployed AI.",
       "LLMs, data and defence telemetry.",
       "Tap me to chat."
-    ]
+    ],
+    "visual": "crystal",
+    "showBento": true,
+    "photo": "card"
   },
   "themes": [
     {
-      "name": "Ember",
-      "accent": "#e2552c",
-      "accent2": "#9a2f12"
+      "name": "Ember Studio",
+      "font": "Inter",
+      "accent": "#DF5830",
+      "accent2": "#B8431F",
+      "onAccent": "#FFFFFF",
+      "accentLight": "#DF5830",
+      "onAccentLight": "#FFFFFF",
+      "darkBg": "#111111",
+      "darkSurface": "#1B1B1B",
+      "darkInk": "#F2F0EC",
+      "lightBg": "#F1EFEA",
+      "lightSurface": "#FFFFFF",
+      "lightInk": "#1A1A1A"
     },
     {
-      "name": "Cobalt",
-      "accent": "#2f5bff",
-      "accent2": "#1730a8"
+      "name": "Sandstone",
+      "font": "Urbanist",
+      "accent": "#FF7A1A",
+      "accent2": "#C9561A",
+      "onAccent": "#1C1C1C",
+      "accentLight": "#E0610A",
+      "onAccentLight": "#FFFFFF",
+      "darkBg": "#1C1C1C",
+      "darkSurface": "#272524",
+      "darkInk": "#F3ECE6",
+      "lightBg": "#EDE3DA",
+      "lightSurface": "#F8F4F0",
+      "lightInk": "#1C1C1C"
     },
     {
-      "name": "Jade",
-      "accent": "#0f9f7a",
-      "accent2": "#065c46"
+      "name": "Renewal",
+      "font": "Space Grotesk",
+      "accent": "#BAD435",
+      "accent2": "#7FA31A",
+      "onAccent": "#002E32",
+      "accentLight": "#4F6B00",
+      "onAccentLight": "#FFFFFF",
+      "darkBg": "#002E32",
+      "darkSurface": "#073B40",
+      "darkInk": "#F2F5F4",
+      "lightBg": "#F2F5F4",
+      "lightSurface": "#FFFFFF",
+      "lightInk": "#002E32"
     },
     {
-      "name": "Violet",
-      "accent": "#7c4dff",
-      "accent2": "#4421b0"
+      "name": "Golden Hour",
+      "font": "Poppins",
+      "accent": "#F5B700",
+      "accent2": "#C99600",
+      "onAccent": "#1C1C1C",
+      "accentLight": "#9A6C00",
+      "onAccentLight": "#FFFFFF",
+      "darkBg": "#1C1C1C",
+      "darkSurface": "#262626",
+      "darkInk": "#FFF8E6",
+      "lightBg": "#FFF8E6",
+      "lightSurface": "#FFFFFF",
+      "lightInk": "#1C1C1C"
     },
     {
-      "name": "Crimson",
-      "accent": "#e11d48",
-      "accent2": "#8f0f2c"
-    },
-    {
-      "name": "Teal",
-      "accent": "#0891b2",
-      "accent2": "#0b5a6e"
+      "name": "Midnight",
+      "font": "Geist",
+      "accent": "#4C7DFF",
+      "accent2": "#2F55C7",
+      "onAccent": "#FFFFFF",
+      "accentLight": "#2F5BFF",
+      "onAccentLight": "#FFFFFF",
+      "darkBg": "#07080A",
+      "darkSurface": "#121317",
+      "darkInk": "#ECEBE8",
+      "lightBg": "#E7E6E3",
+      "lightSurface": "#FFFFFF",
+      "lightInk": "#111111"
     }
   ],
   "announcement": {
@@ -1807,5 +1856,9 @@
       "learning": false
     }
   ],
-  "showLeadership": false
+  "showLeadership": false,
+  "brand": {
+    "activeKit": "Ember Studio",
+    "defaultMode": "system"
+  }
 }

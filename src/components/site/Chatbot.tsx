@@ -83,7 +83,7 @@ export default function Chatbot({ bot }: { bot: SiteContent["chatbot"] }) {
                     {m.link && (
                       <a href={m.link.url} onClick={() => m.link!.url.startsWith("#") && setOpen(false)}
                         {...(m.link.url.endsWith(".pdf") ? { download: true } : m.link.url.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                        className="mt-2 flex w-fit items-center gap-1 rounded-full bg-accent px-3 py-1 text-xs font-medium text-white">
+                        className="mt-2 flex w-fit items-center gap-1 rounded-full bg-accent px-3 py-1 text-xs font-medium text-on-accent">
                         {m.link.label} <ArrowUpRight className="size-3" />
                       </a>
                     )}
@@ -105,7 +105,7 @@ export default function Chatbot({ bot }: { bot: SiteContent["chatbot"] }) {
             <form onSubmit={(e) => { e.preventDefault(); send(input); }} className="flex gap-2 border-t border-white/70 p-3">
               <input ref={inputRef} value={input} onChange={(e) => setInput(e.target.value)} placeholder="Ask about projects, skills, CV…" aria-label="Your message"
                 className="flex-1 rounded-full border border-white bg-white/80 px-4 py-2 text-sm outline-none focus:border-accent" />
-              <button type="submit" className="grid size-10 place-items-center rounded-full bg-accent text-white" aria-label="Send"><Send className="size-4" /></button>
+              <button type="submit" className="grid size-10 place-items-center rounded-full bg-accent text-on-accent" aria-label="Send"><Send className="size-4" /></button>
             </form>
           </motion.div>
         )}

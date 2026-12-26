@@ -13,7 +13,7 @@ export default function ArticleShell({ c, back, head, children, cover, coverAlt 
         <nav className="glass flex w-full max-w-3xl items-center gap-2 !rounded-full p-1.5" aria-label="Article">
           <Link href={back.href} className="flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm hover:bg-white"><ArrowLeft className="size-4" /> {back.label}</Link>
           <Link href="/" className="ml-auto flex items-center gap-2 rounded-full bg-ink py-1 pl-1 pr-3 font-dot text-sm font-black tracking-wider text-white"><Logo className="size-7 text-ink" />{c.profile.brand}</Link>
-          <a href={c.profile.cv} download className="flex items-center gap-1.5 rounded-full bg-accent px-3 py-1.5 text-sm font-medium text-white"><Download className="size-3.5" /> CV</a>
+          <a href={c.profile.cv} download className="flex items-center gap-1.5 rounded-full bg-accent px-3 py-1.5 text-sm font-medium text-on-accent"><Download className="size-3.5" /> CV</a>
         </nav>
       </header>
       <main className="mx-auto max-w-3xl px-4 pb-16 pt-10 sm:px-6">

@@ -9,7 +9,7 @@ type Status = { kind: "idle" | "saving" | "ok" | "error" | "info"; msg?: string;
 
 // Friendly names and order for the sidebar. Any other top-level key still appears under "Other".
 const GROUPS: { title: string; keys: [string, string][] }[] = [
-  { title: "Hero & banners", keys: [["profile", "Profile & hero"], ["hero", "Hero switches"], ["announcement", "Announcement banner"], ["marquee", "Moving banner"], ["stats", "Hero stats"], ["themes", "Colour themes"]] },
+  { title: "Hero & banners", keys: [["profile", "Profile & hero"], ["hero", "Hero switches"], ["announcement", "Announcement banner"], ["marquee", "Moving banner"], ["stats", "Hero stats"], ["brand", "Brand kit (live)"], ["themes", "Brand kits"]] },
   { title: "Story", keys: [["about", "About"], ["experience", "Experience"], ["education", "Education"], ["projects", "Projects"]] },
   { title: "Proof", keys: [["publications", "Publications"], ["certifications", "Certifications"], ["skills", "How I work"], ["techStack", "Tech stack (layers)"], ["spotlights", "Spotlight stories"], ["gallery", "Photo banner"], ["achievements", "Achievements"], ["leadership", "Leadership & events"], ["showLeadership", "Show leadership carousel"], ["collaborations", "Collaborations"]] },
   { title: "Writing", keys: [["caseStudies", "Case studies"], ["blog", "Blog posts"]] },
@@ -23,8 +23,9 @@ const HELP: Record<string, string> = {
   announcement: "The pill shown above the banner. Turn it off with Enabled.",
   marquee: "The scrolling ticker under the banner. Add a logo to any item, or leave it empty for a dot.",
   techStack: "The logo wall in How I work. Each tool has a name, a logo (upload an SVG or pick one; free logos: devicon.dev and simpleicons.org) and a category, which is its layer: Models, Orchestration, Data or Ship. Tick learning for tools you're still picking up; they show dashed with a small label. Logos light up when a stage uses that tool.",
-  hero: "Switch extras on the first screen on or off. All are off by default for a calm first visit: side rail, name chip, the big portrait behind the 3D, the floating cards with dashed lines, and the small bar charts under the stats. The moving photo strip under the hero is on by default (showPhotoStrip); its photos come from Gallery. showAvatar turns on the 3D hologram of you; avatarImage is a cut-out photo with a transparent background (PNG), avatarLines are the speech-bubble lines it cycles through.",
-  themes: "One theme is picked per visit, rotating through this list.",
+  hero: "Switch extras on the first screen on or off. All are off by default for a calm first visit: side rail, name chip, the big portrait behind the 3D, the floating cards with dashed lines, and the small bar charts under the stats. The moving photo strip under the hero is on by default (showPhotoStrip); its photos come from Gallery. visual picks the 3D piece: crystal (glass crystal with orbiting data tiles), globe (deployments travelling to customer sites) or avatar (point-cloud hologram of you). photo places your picture on the landing section: card (framed photo beside the 3D piece), chip (small round photo above your name) or none. showBento brings back the stats and portrait column; avatarImage is a cut-out photo with a transparent background (PNG), avatarLines are the speech-bubble lines it cycles through.",
+  brand: "activeKit is the brand kit visitors see (pick \"rotate\" for a different kit each visit). defaultMode: system follows the visitor's device; dark or light forces it until they use the toggle.",
+  themes: "Each brand kit is a font plus flat colours for dark and light mode: background, surface (cards), ink (text), accent and the text colour on accent buttons. accentLight / onAccentLight are used in light mode, for bright accents like lime or gold that need a darker shade on a light page. Rename a kit and pick it again under Brand kit.",
   projects: "Featured projects show first. Leave Image empty to get a generated cover. Each card reads as a story: hook (one punchy line), then problem → built → result. Leave them empty to show the summary instead.",
   posts: "Paste LinkedIn post links with a title, excerpt and photo. Every post photo (plus Spotlight and Gallery photos) plays in the Moments slideshow.",
   chatbot: "The assistant answers with the rule whose keywords best match the question.",
@@ -308,7 +309,7 @@ export default function AdminPage() {
 }
 
 function Shell({ children }: { children: React.ReactNode }) {
-  return <div className="min-h-dvh bg-[#f4f4f2] text-[#111]">{children}</div>;
+  return <div className="light-scope min-h-dvh bg-[#f4f4f2] text-[#111]">{children}</div>;
 }
 
 function Login({ configured, needsUser, weak, onDone }: { configured: boolean; needsUser: boolean; weak: boolean; onDone: () => void }) {

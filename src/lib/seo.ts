@@ -6,7 +6,7 @@ import type { BlogPost, CaseStudy, SiteContent } from "./types";
 /** Build time: the site is rebuilt whenever the admin saves content. */
 export const BUILD_TIME = new Date();
 
-export const DEFAULT_BG = "#e7e6e3";
+export const DEFAULT_BG = "#07080a";
 export const DEFAULT_LANGUAGES = ["English", "Hindi", "Telugu"];
 
 /** meta.url without a trailing slash. */

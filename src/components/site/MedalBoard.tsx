@@ -17,7 +17,7 @@ function Disc({ medal }: { medal?: string }) {
   const m = MEDALS[medal ?? ""];
   if (m) return <span className="grid size-9 shrink-0 place-items-center rounded-full font-mono text-sm font-bold shadow-[inset_0_1px_0_rgba(255,255,255,.7),0_4px_10px_-4px_rgba(0,0,0,.35)]" style={{ background: m.face, color: m.ink }}>{m.rank}</span>;
   const I = medal === "honour" ? Award : Trophy;
-  return <span className={`grid size-9 shrink-0 place-items-center rounded-full ${medal === "honour" ? "bg-accent text-white" : "border border-ink/15 bg-white text-ink"}`}><I className="size-4" strokeWidth={1.75} /></span>;
+  return <span className={`grid size-9 shrink-0 place-items-center rounded-full ${medal === "honour" ? "bg-accent text-on-accent" : "border border-ink/15 bg-white text-ink"}`}><I className="size-4" strokeWidth={1.75} /></span>;
 }
 
 /** A 3D podium for the best gold, silver and bronze; it tilts with the pointer and rises into view. */
@@ -46,9 +46,9 @@ function Podium({ top }: { top: A[] }) {
                 <div className="relative aspect-[4/5]">
                   {a.image && <Image src={a.image} alt={`${a.title}, ${a.event}`} fill sizes="(min-width:640px) 280px, 33vw" className="object-cover transition duration-700 group-hover:scale-105" />}
                   <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/5 to-transparent" />
-                  <div className="absolute inset-x-2.5 bottom-2.5 text-white sm:inset-x-4 sm:bottom-4">
+                  <div className="absolute inset-x-2.5 bottom-2.5 text-snow sm:inset-x-4 sm:bottom-4">
                     <p className="text-xs font-semibold leading-snug sm:text-base">{a.title}</p>
-                    <p className="mt-0.5 hidden text-xs text-white/75 sm:block">{a.event}</p>
+                    <p className="mt-0.5 hidden text-xs text-snow/75 sm:block">{a.event}</p>
                   </div>
                 </div>
               </motion.a>

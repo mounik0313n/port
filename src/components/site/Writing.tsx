@@ -22,7 +22,7 @@ export function CaseStudies({ index }: P) {
                 <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
                 <div className="absolute inset-x-4 bottom-4 flex flex-wrap gap-2">
                   {x.metrics.slice(0, 3).map((m) => (
-                    <span key={m.label} className="rounded-full bg-black/55 px-3 py-1 text-xs text-white"><b className="text-accent">{m.value}</b> {m.label}</span>
+                    <span key={m.label} className="rounded-full bg-black/55 px-3 py-1 text-xs text-snow"><b className="text-accent">{m.value}</b> {m.label}</span>
                   ))}
                 </div>
               </div>

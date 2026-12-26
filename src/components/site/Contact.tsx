@@ -45,10 +45,9 @@ export default function Contact({ c }: { c: SiteContent }) {
   return (
     <div className="grid gap-4 lg:grid-cols-[1fr_1.25fr]">
       <div className="glass-dark relative flex flex-col overflow-hidden rounded-[var(--radius)] p-6 sm:p-8">
-        <div className="pointer-events-none absolute -bottom-24 -right-24 size-72 rounded-full bg-accent/60 blur-3xl" />
-        <p className="label !text-white/60">Contact</p>
+        <p className="label !text-snow/60">Contact</p>
         <h3 className="mt-3 text-3xl font-semibold leading-tight tracking-tight">{c.contact.heading}</h3>
-        <p className="mt-3 text-sm leading-relaxed text-white/70">{c.contact.text}</p>
+        <p className="mt-3 text-sm leading-relaxed text-snow/70">{c.contact.text}</p>
         <ul className="mt-6 space-y-3 text-sm">
           <li><a href={`mailto:${p.email}`} className="flex items-center gap-3 hover:text-accent"><Mail className="size-4" />{p.email}</a></li>
           {p.showPhone && p.phone && <li><a href={`tel:${p.phone.replace(/\s/g, "")}`} className="flex items-center gap-3 hover:text-accent"><Phone className="size-4" />{p.phone}</a></li>}

@@ -26,9 +26,9 @@ export default function Spotlight({ s }: { s: SiteContent["spotlights"][number] 
       <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/45 to-black/5" />
       <div className="relative p-6 sm:p-8">
         <span className="chip chip-accent">{s.tag}</span>
-        <h3 className="mt-3 text-2xl font-semibold leading-tight text-white sm:text-3xl">{s.title}</h3>
-        <p className="mt-1 font-mono text-xs text-white/60">{s.subtitle}</p>
-        <p className="mt-3 max-w-xl text-sm leading-relaxed text-white/80">{s.description}</p>
+        <h3 className="mt-3 text-2xl font-semibold leading-tight text-snow sm:text-3xl">{s.title}</h3>
+        <p className="mt-1 font-mono text-xs text-snow/60">{s.subtitle}</p>
+        <p className="mt-3 max-w-xl text-sm leading-relaxed text-snow/80">{s.description}</p>
         <div className="mt-5 flex items-center justify-between gap-3">
           {s.link ? (
             <a href={s.link} target="_blank" rel="noopener noreferrer" className="btn btn-accent !py-2 text-sm">{s.linkLabel || "Read more"} <ArrowUpRight className="size-4" /></a>

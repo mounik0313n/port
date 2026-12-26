@@ -1,6 +1,19 @@
 // Shape of content/site.json. The admin panel edits this file; every section reads from it.
 
-export type Theme = { name: string; accent: string; accent2: string };
+export type Theme = {
+  name: string;
+  accent: string;
+  accent2: string;
+  /** Text colour on accent buttons in dark mode. */
+  onAccent?: string;
+  /** Accent and its text colour in light mode (for bright accents that need a darker shade there). */
+  accentLight?: string;
+  onAccentLight?: string;
+  darkBg?: string; darkSurface?: string; darkInk?: string;
+  lightBg?: string; lightSurface?: string; lightInk?: string;
+  /** Inter, Urbanist, Space Grotesk, Poppins or Geist. */
+  font?: string;
+};
 export type Link = { label: string; url: string };
 
 export type CaseStudy = {
@@ -50,6 +63,8 @@ export type SiteContent = {
     linkedin: string;
   };
   themes: Theme[];
+  /** Which brand kit is live (a name from themes, or "rotate" for a new one each visit) and the default mode. */
+  brand?: { activeKit?: string; defaultMode?: string };
   announcement: { enabled: boolean; text: string; link: string; linkLabel: string };
   stats: { value: string; label: string }[];
   marquee: { enabled: boolean; speed: number; items: { label: string; logo: string }[] };
@@ -108,7 +123,7 @@ export type SiteContent = {
   };
   /** label, title and intro override each section's heading; an empty intro hides it. */
   /** First-screen switches: turn hero extras on or off. */
-  hero?: { showRail?: boolean; showProfileChip?: boolean; showBackdropPortrait?: boolean; showFloatingCards?: boolean; showStatBars?: boolean; showSocialRow?: boolean; showPhotoStrip?: boolean; showAvatar?: boolean; avatarImage?: string; avatarLines?: string[] };
+  hero?: { showRail?: boolean; showProfileChip?: boolean; showBackdropPortrait?: boolean; showFloatingCards?: boolean; showStatBars?: boolean; showSocialRow?: boolean; showPhotoStrip?: boolean; showAvatar?: boolean; avatarImage?: string; avatarLines?: string[]; visual?: string; showBento?: boolean; photo?: string };
   sections: { id: string; label: string; visible: boolean; title?: string; intro?: string }[];
   /** The plain, ATS-friendly résumé at /resume. experienceLimit 0 shows every role. */
   resume?: {
