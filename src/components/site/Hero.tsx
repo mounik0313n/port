@@ -67,6 +67,8 @@ export default function Hero({ c, openChat }: { c: SiteContent; openChat: () => 
   ];
   // First-screen switches from admin (Hero & banners → Hero switches); everything extra is off by default.
   const h = c.hero ?? {};
+  // Moving photo strip under the hero: the gallery photos (admin → Gallery), switch under Hero switches.
+  const strip = h.showPhotoStrip !== false ? c.gallery.items.filter((g) => g.image) : [];
 
   return (
     <section id="top" className="relative isolate min-h-dvh overflow-hidden px-3 pb-10 pt-4 sm:px-6 lg:pt-8">
@@ -94,11 +96,11 @@ export default function Hero({ c, openChat }: { c: SiteContent; openChat: () => 
         </motion.a>
       )}
 
-      <motion.div {...fade(0.05)} className={`glass mx-auto grid max-w-[1400px] grid-cols-1 overflow-hidden lg:min-h-[calc(100dvh-4rem)] ${h.showRail ? "lg:grid-cols-[64px_1fr_320px]" : "lg:grid-cols-[1fr_320px]"}`}>
+      <motion.div {...fade(0.05)} className={`glass mx-auto grid max-w-[1400px] grid-cols-1 overflow-hidden ${strip.length ? "lg:min-h-[calc(100dvh-16.5rem)]" : "lg:min-h-[calc(100dvh-4rem)]"} ${h.showRail ? "lg:grid-cols-[64px_1fr_320px]" : "lg:grid-cols-[1fr_320px]"}`}>
         {/* rail */}
         {h.showRail && <nav aria-label="Sections" className="hidden flex-col items-center gap-3 border-r border-white/60 bg-white/25 py-5 lg:flex">
           <a href="#top" aria-label="Home"><Logo className="size-11 text-ink" animate /></a>
-          <Image src={p.portrait} alt="" width={36} height={36} className="portrait-mono mt-2 size-9 rounded-full object-cover" />
+          <Image src={p.portrait} alt="" width={36} height={36} className="mt-2 size-9 rounded-full object-cover" />
           <div className="mt-auto flex flex-col gap-2">
             {dock.map(({ icon: I, href, label }) => (
               <a key={href} href={href} aria-label={label} title={label} className="grid size-9 place-items-center rounded-xl text-muted transition hover:bg-white/70 hover:text-ink">
@@ -109,7 +111,7 @@ export default function Hero({ c, openChat }: { c: SiteContent; openChat: () => 
         </nav>}
 
         {/* workspace */}
-        <div className="relative flex min-h-[640px] flex-col p-4 sm:p-6">
+        <div className="relative flex min-h-[560px] flex-col p-4 sm:p-6">
           <div className="dot-grid pointer-events-none absolute inset-0 opacity-40" />
           <div className="pointer-events-none absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-accent/45 via-accent/10 to-transparent" />
 
@@ -117,7 +119,7 @@ export default function Hero({ c, openChat }: { c: SiteContent; openChat: () => 
           <div className="relative z-10 flex items-center justify-between gap-3">
             {h.showProfileChip ? (
               <div className="chip !bg-white/70 !py-1.5 !pl-1.5 !pr-3">
-                <Image src={p.portrait} alt="" width={28} height={28} className="portrait-mono size-7 rounded-full object-cover" />
+                <Image src={p.portrait} alt="" width={28} height={28} className="size-7 rounded-full object-cover" />
                 <span className="leading-tight">
                   <span className="block text-[0.72rem] font-semibold text-ink">{p.name}</span>
                   <span className="block text-[0.62rem] text-muted">{p.role}</span>
@@ -148,7 +150,7 @@ export default function Hero({ c, openChat }: { c: SiteContent; openChat: () => 
             <motion.p {...fade(0.4)} className="mt-4 text-base text-ink/80 sm:text-xl">
               Building <Typing lines={p.taglines} />
             </motion.p>
-            <motion.p {...fade(0.5)} className="mt-4 max-w-md text-sm leading-relaxed text-muted">{p.intro}</motion.p>
+            <motion.p {...fade(0.5)} className="mt-4 max-w-lg text-[15px] leading-relaxed text-ink/75 sm:text-base">{p.intro}</motion.p>
             <motion.div {...fade(0.6)} className="mt-6 flex flex-wrap gap-2">
               <a href="#projects" className="btn btn-dark">View work <ArrowRight className="size-4" /></a>
               <a href={p.cv} download className="btn btn-ghost"><Download className="size-4" /> Download CV</a>
@@ -179,10 +181,10 @@ export default function Hero({ c, openChat }: { c: SiteContent; openChat: () => 
           </div>
 
           {/* minimal HUD cue in place of a second nav */}
-          <motion.a {...fade(0.9)} href="#experience" className="relative z-10 mt-auto hidden w-fit items-center gap-3 font-mono text-[0.65rem] uppercase tracking-[0.3em] text-ink/55 transition hover:text-accent lg:flex">
+          {!strip.length && <motion.a {...fade(0.9)} href="#experience" className="relative z-10 mt-auto hidden w-fit items-center gap-3 font-mono text-[0.65rem] uppercase tracking-[0.3em] text-ink/55 transition hover:text-accent lg:flex">
             <span className="relative h-8 w-5 rounded-full border border-ink/30"><span className="absolute left-1/2 top-1.5 h-1.5 w-0.5 -translate-x-1/2 animate-bounce rounded-full bg-accent" /></span>
             Scroll to explore
-          </motion.a>
+          </motion.a>}
         </div>
 
         {/* bento column */}
@@ -209,19 +211,25 @@ export default function Hero({ c, openChat }: { c: SiteContent; openChat: () => 
             ))}
           </div>
 
-          <motion.div {...fade(0.75)} className="glass relative col-span-2 flex min-h-[360px] flex-1 flex-col overflow-hidden !rounded-2xl p-4">
-            <p className="font-dot text-[2.1rem] font-black leading-none tracking-wider text-ink/85">{p.brand}</p>
-            <span className="chip mt-2 w-fit !text-[0.6rem]">AI · Data · IoT</span>
-            <div className="relative mx-auto mt-4 aspect-square w-[88%]">
-              <div className="absolute inset-0 rounded-full bg-gradient-to-b from-white/80 to-black/10" />
-              <Image src={p.portrait} alt={`Portrait of ${p.name}`} fill sizes="260px" className="portrait-mono rounded-full object-cover object-top" style={{ maskImage: "linear-gradient(to bottom, black 70%, transparent)" }} />
-            </div>
-            <div className="mt-auto flex items-end justify-between gap-2 pt-3">
+          <motion.div {...fade(0.75)} className="glass relative col-span-2 flex min-h-[320px] flex-1 flex-col overflow-hidden !rounded-2xl p-4">
+            <div className="flex items-start justify-between gap-2">
               <div>
-                <p className="text-xs text-muted">{c.education[0]?.period}</p>
-                <p className="text-sm font-semibold">{c.education[0]?.score} <span className="text-accent">●</span></p>
+                <p className="text-base font-semibold leading-tight">{p.shortName} {p.name.split(" ").slice(-1)[0]}</p>
+                <p className="mt-0.5 text-xs text-muted">{p.role}</p>
               </div>
-              <a href="#contact" className="btn btn-dark !py-2 !pl-4 !pr-2 text-sm">Hire me <span className="grid size-6 place-items-center rounded-full bg-white/15"><ArrowRight className="size-3.5" /></span></a>
+              <span className="chip chip-accent shrink-0 !px-2 !py-0.5 !text-[0.6rem]">FDE-ready</span>
+            </div>
+            <div className="relative mx-auto mt-4 aspect-square w-[72%]">
+              <div aria-hidden className="absolute -inset-2 rounded-full bg-[conic-gradient(from_0deg,var(--accent),transparent_40%,var(--accent)_70%,transparent)] opacity-60 blur-md motion-safe:animate-[spin_9s_linear_infinite]" />
+              <div className="absolute inset-0 rounded-full bg-white ring-4 ring-white" />
+              <Image src={p.portrait} alt={`Portrait of ${p.name}`} fill sizes="240px" priority className="rounded-full object-cover object-top" />
+            </div>
+            <div className="mt-auto flex items-end justify-between gap-2 pt-4">
+              <div className="min-w-0">
+                <p className="text-xs text-muted">{c.education[0]?.period}</p>
+                <p className="truncate text-sm font-semibold">B.Tech CSE · LPU <span className="text-accent">●</span></p>
+              </div>
+              <a href="#contact" className="btn btn-dark shrink-0 whitespace-nowrap !py-2 !pl-4 !pr-2 text-sm">Hire me <span className="grid size-6 place-items-center rounded-full bg-white/15"><ArrowRight className="size-3.5" /></span></a>
             </div>
           </motion.div>
 
@@ -244,6 +252,21 @@ export default function Hero({ c, openChat }: { c: SiteContent; openChat: () => 
           </div>}
         </aside>
       </motion.div>
+
+      {strip.length > 0 && (
+        <motion.div {...fade(0.9)} aria-label="Photos from my LinkedIn posts"
+          className="group relative mx-auto mt-3 max-w-[1400px] overflow-hidden [mask-image:linear-gradient(90deg,transparent,black_6%,black_94%,transparent)]">
+          <a href="#moments" className="flex w-max gap-3 py-1 group-hover:[animation-play-state:paused]" style={{ animation: `marquee ${Math.max(30, strip.length * 5)}s linear infinite` }}>
+            {[...strip, ...strip].map((g, i) => (
+              <figure key={i} aria-hidden={i >= strip.length}
+                className="relative h-24 w-40 shrink-0 overflow-hidden rounded-2xl border border-white/70 shadow-[0_10px_30px_-18px_rgba(0,0,0,.5)] sm:h-28 sm:w-48">
+                <Image src={g.image} alt={i < strip.length ? g.caption : ""} fill sizes="208px" className="object-cover transition duration-700 hover:scale-110" />
+                <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 to-transparent px-3 pb-2 pt-6 text-[11px] font-medium text-white">{g.caption}</figcaption>
+              </figure>
+            ))}
+          </a>
+        </motion.div>
+      )}
     </section>
   );
 }

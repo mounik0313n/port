@@ -14,7 +14,7 @@ export default function TopBar({ c }: { c: SiteContent }) {
     window.addEventListener("scroll", on, { passive: true });
     return () => window.removeEventListener("scroll", on);
   }, []);
-  const links = c.sections.filter((s) => s.visible && !["posts", "faq", "github", "skills", "blog", "collaborations"].includes(s.id));
+  const links = c.sections.filter((s) => s.visible && !["posts", "faq", "github", "blog", "collaborations"].includes(s.id));
   return (
     <AnimatePresence>
       {show && (

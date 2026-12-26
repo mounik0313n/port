@@ -67,6 +67,11 @@ export type SiteContent = {
   projects: {
     title: string;
     summary: string;
+    /** Story fields shown on the card: a one-line hook, then problem → what I built → result. */
+    hook?: string;
+    problem?: string;
+    built?: string;
+    result?: string;
     category: string;
     tags: string[];
     image: string;
@@ -81,7 +86,9 @@ export type SiteContent = {
   spotlights: { tag: string; title: string; subtitle: string; description: string; images: string[]; link: string; linkLabel: string }[];
   gallery: { enabled: boolean; speed: number; items: { image: string; caption: string }[] };
   /** Logo wall in How I work. Logo: an SVG or PNG (Devicon / Simple Icons work well). */
-  techStack?: { name: string; logo: string; category: string }[];
+  /** Show the Positions & leadership carousel under Highlights. */
+  showLeadership?: boolean;
+  techStack?: { name: string; logo: string; category: string; learning?: boolean }[];
   /** medal: gold | silver | bronze | podium | honour */
   achievements: { title: string; event: string; date: string; image: string; medal?: string; link?: string }[];
   leadership: { title: string; role: string; date: string; description: string; image: string; link?: string }[];
@@ -101,7 +108,7 @@ export type SiteContent = {
   };
   /** label, title and intro override each section's heading; an empty intro hides it. */
   /** First-screen switches: turn hero extras on or off. */
-  hero?: { showRail?: boolean; showProfileChip?: boolean; showBackdropPortrait?: boolean; showFloatingCards?: boolean; showStatBars?: boolean; showSocialRow?: boolean };
+  hero?: { showRail?: boolean; showProfileChip?: boolean; showBackdropPortrait?: boolean; showFloatingCards?: boolean; showStatBars?: boolean; showSocialRow?: boolean; showPhotoStrip?: boolean };
   sections: { id: string; label: string; visible: boolean; title?: string; intro?: string }[];
   /** The plain, ATS-friendly résumé at /resume. experienceLimit 0 shows every role. */
   resume?: {

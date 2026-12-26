@@ -10,16 +10,24 @@ type Tech = NonNullable<SiteContent["techStack"]>[number];
 const ICONS: Record<string, LucideIcon> = { discover: Search, prototype: FlaskConical, data: Database, deploy: Rocket, measure: Gauge, learn: Sparkles };
 const STEP_MS = 6000;
 // Extra words that point a skill chip at a logo ("AWS (Bedrock, EC2)" → AWS Bedrock).
-const ALIAS: Record<string, string[]> = { "AWS Bedrock": ["aws", "bedrock"], "SQL · PostgreSQL": ["sql", "postgresql"], "Llama 3": ["llama"], "Power BI": ["power bi", "kpi dashboards"], "Azure": ["azure"], "MCP": ["mcp"] };
+const ALIAS: Record<string, string[]> = { "AWS Bedrock": ["bedrock"], "PostgreSQL": ["sql"], "Llama 3": ["llama"], "Power BI": ["kpi tracking"], "Python": ["etl"], "LangGraph": ["multi-agent"], "LangChain": ["rag pipelines", "agentic workflows"] };
+// Stack layers, top to bottom, the way an FDE build is wired. Tools pick a layer by their "category" in admin.
+const LAYERS = [
+  { id: "Models", label: "Models", note: "hosted and local LLMs, CV" },
+  { id: "Orchestration", label: "Orchestration & UI", note: "chains, tools, front ends" },
+  { id: "Data", label: "Data", note: "storage, analysis, BI" },
+  { id: "Ship", label: "Ship & run", note: "cloud, APIs, delivery" },
+];
 
 function useLogoFinder(stack: Tech[]) {
   return useMemo(() => {
     const keys = stack.flatMap((t) => [...t.name.toLowerCase().split(" · "), ...(ALIAS[t.name] ?? [])].map((k) => ({ k, t })))
       .sort((a, b) => b.k.length - a.k.length);
-    return (text: string) => {
-      const s = text.toLowerCase();
-      return keys.find(({ k }) => new RegExp(`(^|[^a-z])${k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}([^a-z]|$)`).test(s))?.t;
-    };
+    const hit = (s: string, k: string) => new RegExp(`(^|[^a-z])${k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}([^a-z]|$)`).test(s);
+    const find = (text: string) => keys.find(({ k }) => hit(text.toLowerCase(), k))?.t;
+    /** Every tool an item mentions ("AWS Bedrock · Llama 3" lights both). */
+    const all = (text: string) => keys.filter(({ k }) => hit(text.toLowerCase(), k)).map(({ t }) => t);
+    return Object.assign(find, { all });
   }, [stack]);
 }
 
@@ -44,7 +52,7 @@ export default function Toolkit({ groups, stack = [] }: { groups: Group[]; stack
   if (!stages.length) return null;
   const s = stages[Math.min(i, stages.length - 1)];
   const Icon = ICONS[s.symbol ?? ""] ?? Sparkles;
-  const lit = new Set(s.items.map(find).filter(Boolean).map((t) => t!.name));
+  const lit = new Set(s.items.flatMap(find.all).map((t) => t.name));
   const pick = (n: number) => { setAuto(false); setI((n + stages.length) % stages.length); };
   const onKey = (e: KeyboardEvent) => {
     if (e.key === "ArrowRight" || e.key === "ArrowDown") { e.preventDefault(); pick(i + 1); }
@@ -55,21 +63,45 @@ export default function Toolkit({ groups, stack = [] }: { groups: Group[]; stack
   return (
     <div ref={ref} onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)}>
       {stack.length > 0 && (
-        <div className="mb-10">
-          <ul className="grid grid-cols-4 gap-2 sm:grid-cols-6 lg:grid-cols-12" aria-label="Tech stack">
-            {stack.map((t, n) => {
-              const on = lit.has(t.name);
-              return (
-                <motion.li key={t.name} initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: (n % 12) * 0.03 }}
-                  title={t.name}
-                  className={`group relative flex aspect-square flex-col items-center justify-center gap-1.5 rounded-2xl border p-2 transition duration-500 ${on ? "border-accent/40 bg-white shadow-[0_10px_30px_-12px_rgba(0,0,0,.25)] -translate-y-1" : "border-ink/[0.06] bg-white/50 hover:bg-white"}`}>
-                  {t.logo && <Image src={t.logo} alt="" width={32} height={32} unoptimized className={`size-7 object-contain transition duration-500 sm:size-8 ${on ? "" : "opacity-55 grayscale group-hover:opacity-100 group-hover:grayscale-0"}`} />}
-                  <span className={`line-clamp-1 text-center text-[10px] leading-tight transition ${on ? "font-semibold text-ink" : "text-muted"}`}>{t.name}</span>
-                  {on && <motion.span layoutId="lit-dot" className="absolute right-1.5 top-1.5 size-1.5 rounded-full bg-accent" />}
-                </motion.li>
-              );
-            })}
-          </ul>
+        <div className="glass relative mb-10 overflow-hidden p-2 sm:p-3" aria-label="Tech stack, by layer">
+          {LAYERS.filter((L) => stack.some((t) => t.category === L.id)).concat(
+            Array.from(new Set(stack.map((t) => t.category))).filter((k) => !LAYERS.some((L) => L.id === k)).map((k) => ({ id: k, label: k, note: "" })),
+          ).map((L, r, arr) => {
+            const tools = stack.filter((t) => t.category === L.id);
+            const active = tools.some((t) => lit.has(t.name));
+            return (
+              <div key={L.id} className={`relative grid items-center gap-3 rounded-2xl px-3 py-3 transition duration-500 sm:grid-cols-[180px_1fr] sm:px-4 ${active ? "bg-white/80 shadow-[0_8px_30px_-16px_rgba(0,0,0,.35)]" : ""}`}>
+                {/* data beam travelling down through the layers */}
+                {r < arr.length - 1 && (
+                  <span aria-hidden className="absolute bottom-[-14px] left-[27px] hidden h-7 w-px overflow-hidden bg-ink/10 sm:block">
+                    <span className="stack-beam absolute inset-x-0 h-3 bg-accent" style={{ animationDelay: `${r * 0.35}s` }} />
+                  </span>
+                )}
+                <div className="flex items-center gap-3">
+                  <span className={`grid size-8 shrink-0 place-items-center rounded-full border font-mono text-[10px] transition ${active ? "border-accent bg-accent text-white" : "border-ink/15 text-muted"}`}>{String(r + 1).padStart(2, "0")}</span>
+                  <div>
+                    <p className="text-sm font-semibold leading-tight">{L.label}</p>
+                    {L.note && <p className="text-[11px] leading-tight text-muted">{L.note}</p>}
+                  </div>
+                </div>
+                <ul className="flex flex-wrap gap-2">
+                  {tools.map((t, n) => {
+                    const on = lit.has(t.name);
+                    return (
+                      <motion.li key={t.name} initial={{ opacity: 0, y: 8 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: r * 0.08 + n * 0.04 }}
+                        className={`group flex items-center gap-2 rounded-xl border py-1.5 pl-1.5 pr-3 text-[13px] transition duration-500 ${on ? "-translate-y-0.5 border-accent/50 bg-white font-semibold text-ink shadow-[0_6px_18px_-10px_rgba(0,0,0,.35)]" : t.learning ? "border-dashed border-ink/20 bg-white/40 text-ink/70 hover:bg-white" : "border-ink/[0.07] bg-white/60 text-ink/70 hover:bg-white hover:text-ink"}`}>
+                        <span className="grid size-7 place-items-center rounded-lg bg-white shadow-[inset_0_0_0_1px_rgba(0,0,0,.05)]">
+                          {t.logo ? <Image src={t.logo} alt="" width={20} height={20} unoptimized className={`size-5 object-contain transition duration-500 ${on ? "" : "opacity-80 grayscale-[40%] group-hover:grayscale-0"}`} /> : <span className="size-1.5 rounded-full bg-accent" />}
+                        </span>
+                        {t.name}
+                        {t.learning && <span className="rounded-full bg-accent/10 px-1.5 py-px font-mono text-[9px] uppercase tracking-wider text-accent">learning</span>}
+                      </motion.li>
+                    );
+                  })}
+                </ul>
+              </div>
+            );
+          })}
         </div>
       )}
 

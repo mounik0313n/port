@@ -189,3 +189,8 @@ main > section:not(#top) .glass,
 
 /* nothing may push the page wider than the screen (3D cards fan out sideways) */
 html, body { overflow-x: clip; }
+
+/* Toolkit stack: a packet of light falling between layers */
+@keyframes stack-beam { 0% { transform: translateY(-120%); } 100% { transform: translateY(260%); } }
+.stack-beam { animation: stack-beam 1.6s cubic-bezier(.5,0,.5,1) infinite; }
+@media (prefers-reduced-motion: reduce) { .stack-beam { animation: none; } }

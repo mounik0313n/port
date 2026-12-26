@@ -1,3 +1,4 @@
+import Moments, { type Slide } from "./Moments";
 import Image from "next/image";
 import { ArrowUpRight, Award, BookMarked, GitFork, GraduationCap, Star, Trophy, Users } from "lucide-react";
 import type { Repo, SiteContent } from "@/lib/types";
@@ -133,7 +134,7 @@ export function Skills({ c, index }: P) {
 
 export function Highlights({ c, index }: P) {
   return (
-    <Section id="highlights" index={index} label="Highlights" title="Wins & leadership.">
+    <Section id="highlights" index={index} label="Highlights" title="Wins.">
       {c.spotlights.length > 0 && (
         <div className="mb-4 grid gap-4 lg:grid-cols-2">
           {c.spotlights.map((sp, i) => (
@@ -150,7 +151,7 @@ export function Highlights({ c, index }: P) {
           <MedalBoard items={c.achievements} />
         </Reveal>
       )}
-      {c.leadership.length > 0 && (
+      {c.showLeadership !== false && c.leadership.length > 0 && (
         <div className="mt-20">
           <p className="label mb-6 flex items-center justify-center gap-2"><Users className="size-4 text-accent" /> Positions & leadership</p>
           <LeadershipFlow items={c.leadership} />
@@ -274,6 +275,22 @@ export function Faq({ c, index }: P) {
           </Reveal>
         ))}
       </div>
+    </Section>
+  );
+}
+
+export function MomentsSection({ c, index }: P) {
+  const seen = new Set<string>();
+  const add = (s: Slide) => (s.image && !seen.has(s.image) ? (seen.add(s.image), [s]) : []);
+  const slides: Slide[] = [
+    ...c.posts.filter((p) => p.kind !== "note").flatMap((p) => add({ image: p.image ?? "", title: p.title, date: p.date, excerpt: p.excerpt, url: p.url })),
+    ...(c.spotlights ?? []).flatMap((s) => (s.images ?? []).flatMap((img) => add({ image: img, title: s.title }))),
+    ...c.gallery.items.flatMap((g) => add({ image: g.image, title: g.caption })),
+  ];
+  if (!slides.length) return null;
+  return (
+    <Section id="moments" index={index} label="From LinkedIn" title="Moments.">
+      <Reveal><Moments slides={slides} /></Reveal>
     </Section>
   );
 }

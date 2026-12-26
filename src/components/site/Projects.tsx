@@ -25,6 +25,25 @@ function Thumb({ p, big = false }: { p: Project; big?: boolean }) {
   );
 }
 
+const STEPS = [["Problem", "problem"], ["Built", "built"], ["Result", "result"]] as const;
+
+/** Problem → what I built → result, as a small timeline. */
+function Story({ p, compact = false }: { p: Project; compact?: boolean }) {
+  const steps = STEPS.filter(([, k]) => p[k]);
+  return (
+    <ol className={compact ? "relative mt-4 space-y-3" : "mt-6 grid gap-3 sm:grid-cols-3"}>
+      {compact && <span aria-hidden className="absolute bottom-2 left-[5px] top-2 w-px bg-gradient-to-b from-ink/20 via-ink/10 to-accent" />}
+      {steps.map(([label, k], i) => (
+        <li key={k} className={compact ? "relative pl-6" : "rounded-2xl border border-ink/[0.07] bg-white/70 p-4"}>
+          {compact && <span aria-hidden className={`absolute left-0 top-1.5 size-[11px] rounded-full border-2 ${i === steps.length - 1 ? "border-accent bg-accent" : "border-ink/25 bg-white"}`} />}
+          <p className={`font-mono text-[10px] uppercase tracking-[0.18em] ${i === steps.length - 1 ? "text-accent" : "text-muted"}`}>{label}</p>
+          <p className={compact ? "mt-0.5 line-clamp-2 text-sm leading-snug text-ink/80" : "mt-1.5 text-sm leading-relaxed text-ink/85"}>{p[k]}</p>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
 export default function Projects({ projects }: { projects: Project[] }) {
   const cats = useMemo(() => ["All", ...Array.from(new Set(projects.map((p) => p.category)))], [projects]);
   const [cat, setCat] = useState("All");
@@ -54,16 +73,19 @@ export default function Projects({ projects }: { projects: Project[] }) {
           {(all || cat !== "All" ? list : list.slice(0, 4)).map((p) => (
             <motion.div key={p.title} layout initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.96 }} transition={{ duration: 0.35 }}>
               <TiltCard className="h-full cursor-pointer">
-                <button onClick={() => setOpen(p)} className="block w-full text-left" aria-label={`Open ${p.title}`}>
-                  <div className="relative aspect-[16/9] overflow-hidden rounded-t-[var(--radius)]"><Thumb p={p} /></div>
-                  <div className="p-5">
-                    <div className="flex items-center gap-2">
-                      {p.featured && <span className="chip chip-accent !py-0.5">Featured</span>}
-                      <span className="font-mono text-xs text-muted">{p.category}</span>
+                <button onClick={() => setOpen(p)} className="group flex h-full w-full flex-col text-left" aria-label={`Open ${p.title}`}>
+                  <div className="relative aspect-[16/9] overflow-hidden rounded-t-[var(--radius)]">
+                    <Thumb p={p} />
+                    <span className="absolute left-3 top-3 rounded-full bg-black/60 px-2.5 py-1 font-mono text-[10px] uppercase tracking-widest text-white backdrop-blur">{p.category}</span>
+                  </div>
+                  <div className="flex flex-1 flex-col p-5 sm:p-6">
+                    <p className="font-mono text-[11px] uppercase tracking-wider text-muted">{p.title}</p>
+                    <h3 className="mt-1.5 text-balance text-xl font-semibold leading-snug tracking-tight sm:text-2xl">{p.hook || p.title}</h3>
+                    {p.problem || p.result ? <Story p={p} compact /> : <p className="mt-3 line-clamp-3 text-sm text-ink/75">{p.summary}</p>}
+                    <div className="mt-auto flex items-center justify-between gap-3 pt-5">
+                      <div className="flex flex-wrap gap-1.5">{p.tags.slice(0, 3).map((t) => <span key={t} className="chip">{t}</span>)}</div>
+                      <span className="grid size-9 shrink-0 place-items-center rounded-full bg-ink text-white transition duration-300 group-hover:rotate-45 group-hover:bg-accent"><ArrowUpRight className="size-4" /></span>
                     </div>
-                    <h3 className="mt-2 text-lg font-semibold leading-snug">{p.title}</h3>
-                    <p className="mt-2 line-clamp-2 text-sm text-ink/75">{p.summary}</p>
-                    <div className="mt-4 flex flex-wrap gap-1.5">{p.tags.slice(0, 4).map((t) => <span key={t} className="chip">{t}</span>)}</div>
                   </div>
                 </button>
               </TiltCard>
@@ -88,9 +110,11 @@ export default function Projects({ projects }: { projects: Project[] }) {
               <div className="relative aspect-[16/8] overflow-hidden rounded-t-[var(--radius)]"><Thumb p={open} big /></div>
               <div className="p-6 sm:p-8">
                 <button onClick={() => setOpen(null)} className="float-right grid size-9 place-items-center rounded-full bg-ink text-white" aria-label="Close"><X className="size-4" /></button>
-                <p className="label">{open.category}</p>
-                <h3 className="mt-2 text-2xl font-semibold">{open.title}</h3>
-                <p className="mt-4 leading-relaxed text-ink/80">{open.summary}</p>
+                <p className="label">{open.category} · {open.title}</p>
+                <h3 className="mt-2 text-balance text-2xl font-semibold leading-tight tracking-tight sm:text-3xl">{open.hook || open.title}</h3>
+                {(open.problem || open.result) && <Story p={open} />}
+                <p className="mt-6 font-mono text-[10px] uppercase tracking-[0.18em] text-muted">Details</p>
+                <p className="mt-1.5 leading-relaxed text-ink/80">{open.summary}</p>
                 <div className="mt-5 flex flex-wrap gap-1.5">{open.tags.map((t) => <span key={t} className="chip">{t}</span>)}</div>
                 <div className="mt-6 flex flex-wrap gap-2">
                   {open.github && <a href={open.github} target="_blank" rel="noopener noreferrer" className="btn btn-dark"><Github className="size-4" /> Code</a>}

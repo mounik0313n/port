@@ -12,7 +12,7 @@ import Chatbot from "@/components/site/Chatbot";
 import Footer from "@/components/site/Footer";
 import Marquee from "@/components/site/Marquee";
 import { Blog, CaseStudies } from "@/components/site/Writing";
-import { About, Collaborations, Experience, Faq, GitHubRepos, Highlights, Posts, Research, Skills } from "@/components/site/Sections";
+import { About, Collaborations, Experience, Faq, MomentsSection, GitHubRepos, Highlights, Posts, Research, Skills } from "@/components/site/Sections";
 
 export const revalidate = 3600; // refresh live GitHub data hourly
 
@@ -39,6 +39,7 @@ export default async function Home() {
       case "github": return <GitHubRepos key={id} c={c} index={index} repos={repos} />;
       case "posts": return <Posts key={id} c={c} index={index} />;
       case "faq": return <Faq key={id} c={c} index={index} />;
+      case "moments": return <MomentsSection key={id} c={c} index={index} />;
       case "contact":
         return (
           <Section key={id} id="contact" index={index} label="Contact" title="Say hello.">
