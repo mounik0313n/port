@@ -23,7 +23,7 @@ const HELP: Record<string, string> = {
   announcement: "The pill shown above the banner. Turn it off with Enabled.",
   marquee: "The scrolling ticker under the banner. Add a logo to any item, or leave it empty for a dot.",
   techStack: "The logo wall in How I work. Each tool has a name, a logo (upload an SVG or pick one; free logos: devicon.dev and simpleicons.org) and a category, which is its layer: Models, Orchestration, Data or Ship. Tick learning for tools you're still picking up; they show dashed with a small label. Logos light up when a stage uses that tool.",
-  hero: "Switch extras on the first screen on or off. All are off by default for a calm first visit: side rail, name chip, the big portrait behind the 3D, the floating cards with dashed lines, and the small bar charts under the stats. The moving photo strip under the hero is on by default (showPhotoStrip); its photos come from Gallery.",
+  hero: "Switch extras on the first screen on or off. All are off by default for a calm first visit: side rail, name chip, the big portrait behind the 3D, the floating cards with dashed lines, and the small bar charts under the stats. The moving photo strip under the hero is on by default (showPhotoStrip); its photos come from Gallery. showAvatar turns on the 3D hologram of you; avatarImage is a cut-out photo with a transparent background (PNG), avatarLines are the speech-bubble lines it cycles through.",
   themes: "One theme is picked per visit, rotating through this list.",
   projects: "Featured projects show first. Leave Image empty to get a generated cover. Each card reads as a story: hook (one punchy line), then problem → built → result. Leave them empty to show the summary instead.",
   posts: "Paste LinkedIn post links with a title, excerpt and photo. Every post photo (plus Spotlight and Gallery photos) plays in the Moments slideshow.",
@@ -48,7 +48,7 @@ const HELP: Record<string, string> = {
 
 const REQUIRED_RESTORE = ["profile", "sections", "projects"];
 
-type Session = { admin: boolean; configured: boolean; publishing: string };
+type Session = { admin: boolean; configured: boolean; needsUser?: boolean; weak?: boolean; publishing: string };
 type Loaded = { session: Session; doc?: Doc; error?: string };
 
 async function fetchAll(): Promise<Loaded> {
@@ -204,7 +204,7 @@ export default function AdminPage() {
   }
 
   if (!session) return <Shell><Loader2 className="mx-auto mt-40 size-6 animate-spin" /></Shell>;
-  if (!session.admin) return <Login configured={session.configured} onDone={load} />;
+  if (!session.admin) return <Login configured={session.configured} needsUser={!!session.needsUser} weak={!!session.weak} onDone={load} />;
   if (!doc) return <Shell>{status.kind === "error" ? <p className="mt-40 text-center text-sm text-red-600">{status.msg}</p> : <Loader2 className="mx-auto mt-40 size-6 animate-spin" />}</Shell>;
 
   const github = session.publishing === "github";
@@ -311,8 +311,10 @@ function Shell({ children }: { children: React.ReactNode }) {
   return <div className="min-h-dvh bg-[#f4f4f2] text-[#111]">{children}</div>;
 }
 
-function Login({ configured, onDone }: { configured: boolean; onDone: () => void }) {
+function Login({ configured, needsUser, weak, onDone }: { configured: boolean; needsUser: boolean; weak: boolean; onDone: () => void }) {
   const [pw, setPw] = useState("");
+  const [user, setUser] = useState("");
+  const [show, setShow] = useState(false);
   const [err, setErr] = useState("");
   const [busy, setBusy] = useState(false);
   async function submit(e: React.FormEvent) {
@@ -320,7 +322,7 @@ function Login({ configured, onDone }: { configured: boolean; onDone: () => void
     setBusy(true);
     setErr("");
     try {
-      const res = await fetch("/api/admin/login", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ password: pw }) });
+      const res = await fetch("/api/admin/login", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ user, password: pw }) });
       if (res.ok) return onDone();
       setErr((await res.json().catch(() => ({}))).error || "Login failed");
     } catch {
@@ -336,10 +338,19 @@ function Login({ configured, onDone }: { configured: boolean; onDone: () => void
           <p className="font-dot text-3xl font-black tracking-wider">ADMIN</p>
           <p className="mt-1 text-sm text-black/55">Sign in to edit your portfolio.</p>
           {!configured && <p className="mt-4 rounded-xl bg-amber-100 p-3 text-sm text-amber-900">Set the <code>ADMIN_PASSWORD</code> environment variable first.</p>}
-          <input type="password" value={pw} onChange={(e) => setPw(e.target.value)} placeholder="Password" aria-label="Password" autoFocus autoComplete="current-password"
-            className="mt-5 w-full rounded-xl border border-black/10 bg-white px-4 py-3 text-sm outline-none focus:border-[var(--accent)]" />
+          {weak && <p className="mt-4 rounded-xl bg-amber-100 p-3 text-sm text-amber-900">Your <code>ADMIN_PASSWORD</code> is under 12 characters, so sign-in is blocked. Set a longer one in Vercel and redeploy.</p>}
+          {needsUser && (
+            <input value={user} onChange={(e) => setUser(e.target.value)} placeholder="Username" aria-label="Username" autoFocus autoComplete="username" autoCapitalize="none" spellCheck={false}
+              className="mt-5 w-full rounded-xl border border-black/10 bg-white px-4 py-3 text-sm outline-none focus:border-[var(--accent)]" />
+          )}
+          <div className={`relative ${needsUser ? "mt-3" : "mt-5"}`}>
+            <input type={show ? "text" : "password"} value={pw} onChange={(e) => setPw(e.target.value)} placeholder="Password" aria-label="Password" autoFocus={!needsUser} autoComplete="current-password"
+              className="w-full rounded-xl border border-black/10 bg-white py-3 pl-4 pr-16 text-sm outline-none focus:border-[var(--accent)]" />
+            <button type="button" onClick={() => setShow((v) => !v)} aria-label={show ? "Hide password" : "Show password"}
+              className="absolute inset-y-0 right-2 my-auto h-8 rounded-lg px-2 text-xs font-medium text-black/55 hover:bg-black/5">{show ? "Hide" : "Show"}</button>
+          </div>
           {err && <p className="mt-2 text-sm text-red-600">{err}</p>}
-          <button disabled={busy || !pw} className="mt-4 w-full rounded-xl bg-black py-3 text-sm font-medium text-white disabled:opacity-50">{busy ? "Signing in…" : "Sign in"}</button>
+          <button disabled={busy || !pw || (needsUser && !user)} className="mt-4 w-full rounded-xl bg-black py-3 text-sm font-medium text-white disabled:opacity-50">{busy ? "Signing in…" : "Sign in"}</button>
         </form>
       </div>
     </Shell>

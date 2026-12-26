@@ -21,16 +21,33 @@ function safeEqual(a: string, b: string) {
   return x.length === y.length && timingSafeEqual(x, y);
 }
 
-export function passwordMatches(input: string) {
+/** Production refuses passwords shorter than this, so a weak one can't be used by accident. */
+export const MIN_PASSWORD = 12;
+
+export function passwordTooWeak() {
+  const pw = process.env.ADMIN_PASSWORD ?? "";
+  return process.env.NODE_ENV === "production" && pw.length < MIN_PASSWORD;
+}
+
+/** Optional username (ADMIN_USER). When set, both must match. */
+export const usernameRequired = () => Boolean(process.env.ADMIN_USER);
+
+export function credentialsMatch(user: string, password: string) {
   const expected = process.env.ADMIN_PASSWORD;
   if (!expected) return false;
-  // Compare HMACs so the comparison is constant-time whatever the lengths.
-  return safeEqual(sign(`pw:${input}`), sign(`pw:${expected}`));
+  // Compare HMACs so the comparison is constant-time whatever the lengths; always check both.
+  const pwOk = safeEqual(sign(`pw:${password}`), sign(`pw:${expected}`));
+  const wantUser = process.env.ADMIN_USER;
+  const userOk = !wantUser || safeEqual(sign(`user:${user.trim().toLowerCase()}`), sign(`user:${wantUser.trim().toLowerCase()}`));
+  return pwOk && userOk;
 }
+
+/** Ties sessions to the current password: changing ADMIN_PASSWORD signs everyone out. */
+const pwPrint = () => sign(`pw:${process.env.ADMIN_PASSWORD ?? ""}`).slice(0, 16);
 
 export async function startSession() {
   const expires = Math.floor(Date.now() / 1000) + WEEK;
-  const token = `${expires}.${sign(`session:${expires}`)}`;
+  const token = `${expires}.${sign(`session:${expires}:${pwPrint()}`)}`;
   (await cookies()).set(COOKIE, token, {
     httpOnly: true,
     secure: process.env.NODE_ENV === "production",
@@ -50,5 +67,5 @@ export async function isAdmin() {
   if (!token) return false;
   const [expires, mac] = token.split(".");
   if (!expires || !mac || Number(expires) < Date.now() / 1000) return false;
-  return safeEqual(mac, sign(`session:${expires}`));
+  return safeEqual(mac, sign(`session:${expires}:${pwPrint()}`));
 }

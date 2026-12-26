@@ -66,7 +66,15 @@
     "showFloatingCards": false,
     "showStatBars": false,
     "showSocialRow": true,
-    "showPhotoStrip": true
+    "showPhotoStrip": true,
+    "showAvatar": true,
+    "avatarImage": "/media/avatar-cutout.png",
+    "avatarLines": [
+      "Hi, I'm Mounik 👋",
+      "I build forward-deployed AI.",
+      "LLMs, data and defence telemetry.",
+      "Tap me to chat."
+    ]
   },
   "themes": [
     {

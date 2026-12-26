@@ -108,7 +108,7 @@ export type SiteContent = {
   };
   /** label, title and intro override each section's heading; an empty intro hides it. */
   /** First-screen switches: turn hero extras on or off. */
-  hero?: { showRail?: boolean; showProfileChip?: boolean; showBackdropPortrait?: boolean; showFloatingCards?: boolean; showStatBars?: boolean; showSocialRow?: boolean; showPhotoStrip?: boolean };
+  hero?: { showRail?: boolean; showProfileChip?: boolean; showBackdropPortrait?: boolean; showFloatingCards?: boolean; showStatBars?: boolean; showSocialRow?: boolean; showPhotoStrip?: boolean; showAvatar?: boolean; avatarImage?: string; avatarLines?: string[] };
   sections: { id: string; label: string; visible: boolean; title?: string; intro?: string }[];
   /** The plain, ATS-friendly résumé at /resume. experienceLimit 0 shows every role. */
   resume?: {

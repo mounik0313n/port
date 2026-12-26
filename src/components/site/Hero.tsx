@@ -10,6 +10,10 @@ import { Github, Linkedin } from "./BrandIcons";
 import type { SiteContent } from "@/lib/types";
 import Logo from "./Logo";
 
+const HoloAvatar = dynamic(() => import("@/components/three/HoloAvatar"), {
+  ssr: false,
+  loading: () => <div className="absolute inset-0 grid place-items-center"><div className="size-40 rounded-full bg-accent/20 blur-2xl animate-pulse" /></div>,
+});
 const HeroScene = dynamic(() => import("@/components/three/HeroScene"), {
   ssr: false,
   loading: () => <div className="absolute inset-0 grid place-items-center"><div className="size-40 rounded-full bg-accent/20 blur-2xl animate-pulse" /></div>,
@@ -144,8 +148,8 @@ export default function Hero({ c, openChat }: { c: SiteContent; openChat: () => 
           {/* headline */}
           <div className="relative z-10 mt-8 max-w-xl sm:mt-12">
             <motion.p {...fade(0.2)} className="label">{p.location} · {p.role}</motion.p>
-            <motion.p {...fade(0.3)} className="mt-3 text-[clamp(2.6rem,7vw,5.6rem)] font-semibold leading-[0.95] tracking-[-0.04em]" aria-hidden>
-              {p.shortName} <span className="text-gradient">Prasad</span>
+            <motion.p {...fade(0.3)} className="mt-3 text-[clamp(2.5rem,6.2vw,5rem)] font-semibold leading-[0.95] tracking-[-0.04em]" aria-hidden>
+              {p.name.split(" ").slice(0, -1).join(" ")} <span className="text-gradient">{p.name.split(" ").slice(-1)[0]}</span>
             </motion.p>
             <motion.p {...fade(0.4)} className="mt-4 text-base text-ink/80 sm:text-xl">
               Building <Typing lines={p.taglines} />
@@ -159,7 +163,11 @@ export default function Hero({ c, openChat }: { c: SiteContent; openChat: () => 
 
           {/* 3D + connected nodes */}
           <div className="relative z-0 -mt-6 h-[340px] sm:h-[400px] lg:absolute lg:inset-0 lg:mt-0 lg:h-auto">
-            <div className="absolute inset-0 lg:left-[30%]"><HeroScene /></div>
+            <div className={`absolute inset-0 ${h.showAvatar !== false ? "lg:left-[44%]" : "lg:left-[30%]"}`}>
+              {h.showAvatar !== false
+                ? <HoloAvatar src={h.avatarImage || "/media/avatar-cutout.png"} lines={h.avatarLines?.length ? h.avatarLines : ["Hi, I'm Mounik"]} onActivate={openChat} />
+                : <HeroScene />}
+            </div>
             {h.showFloatingCards && <svg className="pointer-events-none absolute inset-0 hidden size-full lg:block" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden>
               {nodes.map((n, i) => (
                 <path key={i} className="dashed-link" fill="none" vectorEffect="non-scaling-stroke" strokeWidth={1.2}
@@ -214,7 +222,7 @@ export default function Hero({ c, openChat }: { c: SiteContent; openChat: () => 
           <motion.div {...fade(0.75)} className="glass relative col-span-2 flex min-h-[320px] flex-1 flex-col overflow-hidden !rounded-2xl p-4">
             <div className="flex items-start justify-between gap-2">
               <div>
-                <p className="text-base font-semibold leading-tight">{p.shortName} {p.name.split(" ").slice(-1)[0]}</p>
+                <p className="text-base font-semibold leading-tight">{p.name}</p>
                 <p className="mt-0.5 text-xs text-muted">{p.role}</p>
               </div>
               <span className="chip chip-accent shrink-0 !px-2 !py-0.5 !text-[0.6rem]">FDE-ready</span>
