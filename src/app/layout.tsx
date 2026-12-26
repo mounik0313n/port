@@ -24,8 +24,12 @@ const handle = twitterHandle(content);
 const shareImage = meta.ogImage
   ? [{ url: abs(content, meta.ogImage)!, width: 1200, height: 630, alt: `${profile.name}, ${profile.role}` }]
   : undefined;
+// Accept either the bare code or the whole <meta ... content="CODE" /> tag pasted from Google or Bing.
+const verifyCode = (v?: string) => (v ? (v.match(/content=["']([^"']+)["']/)?.[1] ?? v).trim() : "");
+const googleCode = verifyCode(meta.googleVerification);
+const bingCode = verifyCode(meta.bingVerification);
 const verificationOther: Record<string, string> = {};
-if (meta.bingVerification) verificationOther["msvalidate.01"] = meta.bingVerification;
+if (bingCode) verificationOther["msvalidate.01"] = bingCode;
 
 export const metadata: Metadata = {
   metadataBase: new URL(base),
@@ -62,11 +66,11 @@ export const metadata: Metadata = {
     follow: true,
     googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 },
   },
-  ...(meta.googleVerification || meta.bingVerification
+  ...(googleCode || bingCode
     ? {
         verification: {
-          ...(meta.googleVerification ? { google: meta.googleVerification } : {}),
-          ...(meta.bingVerification ? { other: verificationOther } : {}),
+          ...(googleCode ? { google: googleCode } : {}),
+          ...(bingCode ? { other: verificationOther } : {}),
         },
       }
     : {}),
