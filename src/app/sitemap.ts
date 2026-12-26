@@ -26,8 +26,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const entries: MetadataRoute.Sitemap = [
     { url: `${base}/`, lastModified, changeFrequency: "weekly", priority: 1, images: homeImages(content) },
     ...longForm,
-    { url: `${base}/llms.txt`, lastModified, changeFrequency: "weekly", priority: 0.4 },
-    { url: `${base}/llms-full.txt`, lastModified, changeFrequency: "weekly", priority: 0.4 },
+    ...(content.resume?.enabled ? [{ url: `${base}/resume`, lastModified, changeFrequency: "monthly" as const, priority: 0.7 }] : []),
+    ...(content.faq.length ? [{ url: `${base}/faq`, lastModified, changeFrequency: "monthly" as const, priority: 0.6 }] : []),
+    // llms.txt files stay out: they are for AI assistants (linked from robots.txt and the home page), not search results.
   ];
   const cv = abs(content, content.profile.cv);
   if (cv) entries.splice(1, 0, { url: cv, lastModified, changeFrequency: "monthly", priority: 0.6 });

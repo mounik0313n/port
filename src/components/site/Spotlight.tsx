@@ -19,7 +19,7 @@ export default function Spotlight({ s }: { s: SiteContent["spotlights"][number] 
       <AnimatePresence initial={false}>
         {n > 0 && (
           <motion.div key={i} className="absolute inset-0" initial={{ opacity: 0, scale: 1.06 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} transition={{ duration: 1.1, ease: "easeOut" }}>
-            <Image src={s.images[i]} alt="" fill sizes="(min-width:1024px) 50vw, 100vw" className="object-cover" />
+            <Image src={s.images[i]} alt={`${s.title}, photo ${i + 1} of ${n}`} fill sizes="(min-width:1024px) 50vw, 100vw" className="object-cover" />
           </motion.div>
         )}
       </AnimatePresence>

@@ -37,15 +37,7 @@ export const metadata: Metadata = {
   publisher: profile.name,
   keywords: keywords(content),
   category: "technology",
-  alternates: {
-    canonical: "/",
-    types: {
-      "text/plain": [
-        { url: "/llms.txt", title: `${profile.name}: summary for AI assistants` },
-        { url: "/llms-full.txt", title: `${profile.name}: full profile for AI assistants` },
-      ],
-    },
-  },
+  // No canonical here: each page sets its own, so /admin and the 404 page don't claim to be the home page.
   formatDetection: { telephone: false, email: false, address: false },
   openGraph: {
     type: "profile",

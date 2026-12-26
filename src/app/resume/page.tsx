@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Fragment, type ReactNode } from "react";
 import { content as c } from "@/lib/content";
+import { breadcrumbs, personId, shareImages, siteUrl, snippet, websiteId } from "@/lib/seo";
 import ResumeToolbar from "@/components/resume/ResumeToolbar";
 import { resumeCss } from "@/components/resume/styles";
 
@@ -11,12 +12,39 @@ import { resumeCss } from "@/components/resume/styles";
 const resume = c.resume;
 const { profile } = c;
 
+const resumeTitle = `${profile.name} · Résumé`;
+const resumeDescription = snippet(resume?.summary || c.meta.description);
+
 export const metadata: Metadata = {
-  title: { absolute: `Résumé · ${profile.name}` },
-  description: resume?.summary || c.meta.description,
+  title: { absolute: resumeTitle },
+  description: resumeDescription,
   alternates: { canonical: "/resume" },
   robots: { index: true, follow: true },
-  openGraph: { type: "profile", url: "/resume", title: `Résumé · ${profile.name}`, description: resume?.summary || c.meta.description },
+  openGraph: { type: "profile", url: "/resume", title: resumeTitle, description: resumeDescription, images: shareImages(c) },
+  twitter: { card: "summary_large_image", title: resumeTitle, description: resumeDescription, images: shareImages(c) },
+};
+
+// Ties this page to the same person entity as the home page.
+const resumeLd = () => {
+  const url = `${siteUrl(c)}/resume`;
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "ProfilePage",
+        "@id": `${url}#webpage`,
+        url,
+        name: resumeTitle,
+        description: resumeDescription,
+        inLanguage: "en-IN",
+        isPartOf: { "@id": websiteId(c) },
+        mainEntity: { "@id": personId(c) },
+        about: { "@id": personId(c) },
+        breadcrumb: { "@id": `${url}#breadcrumb` },
+      },
+      { ...breadcrumbs(c, [{ name: "Résumé", url }]), "@id": `${url}#breadcrumb` },
+    ],
+  };
 };
 
 /** "https://www.linkedin.com/in/x/" → "linkedin.com/in/x" */
@@ -83,6 +111,7 @@ export default function ResumePage() {
   return (
     <div className="rs-root light-scope">
       <style dangerouslySetInnerHTML={{ __html: resumeCss }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(resumeLd()).replace(/</g, "\\u003c") }} />
       <ResumeToolbar targetId="rs-body" />
       <div className="rs-scroll">
         <main className="rs-paper">

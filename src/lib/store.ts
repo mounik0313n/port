@@ -120,7 +120,7 @@ async function walk(dir: string, out: MediaFile[]) {
     const full = path.join(dir, e.name);
     if (e.isDirectory()) await walk(full, out);
     else if (MEDIA_EXT.test(e.name)) {
-      const rel = path.relative(path.join(process.cwd(), "public"), full).split(path.sep).join("/");
+      const rel = path.relative(path.join(/*turbopackIgnore: true*/ process.cwd(), "public"), full).split(path.sep).join("/");
       const size = await fs.stat(full).then((s) => s.size).catch(() => undefined);
       out.push({ url: `/${rel}`, preview: `/${rel}`, size });
     }
@@ -148,7 +148,9 @@ async function githubMedia(): Promise<MediaFile[]> {
 // files committed since the last deploy preview from the repo.
 export async function listMedia(): Promise<MediaFile[]> {
   const local: MediaFile[] = [];
-  for (const d of MEDIA_DIRS) await walk(path.join(process.cwd(), d), local);
+  // turbopackIgnore: scanning folders by name would make Vercel bundle the whole project into the
+  // server function. On Vercel the media list comes from GitHub (below); this scan is for local dev.
+  for (const d of MEDIA_DIRS) await walk(path.join(/*turbopackIgnore: true*/ process.cwd(), d), local);
   const byUrl = new Map(local.map((f) => [f.url, f]));
   if (githubMode()) {
     try {
@@ -171,8 +173,8 @@ export async function saveUpload(fileName: string, bytes: Buffer) {
   if (githubMode()) {
     await commitFile(rel, bytes.toString("base64"), `upload: ${clean}`);
   } else {
-    await fs.mkdir(path.join(process.cwd(), "public/uploads"), { recursive: true });
-    await fs.writeFile(path.join(process.cwd(), rel), bytes);
+    await fs.mkdir(path.join(/*turbopackIgnore: true*/ process.cwd(), "public/uploads"), { recursive: true });
+    await fs.writeFile(path.join(/*turbopackIgnore: true*/ process.cwd(), rel), bytes);
   }
   const url = "/" + rel.replace(/^public\//, "");
   // Until Vercel redeploys, a fresh upload only exists in the repo; give the admin a preview URL from there.

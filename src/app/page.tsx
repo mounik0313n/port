@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { content as c } from "@/lib/content";
 import { getRepos } from "@/lib/github";
 import { buildJsonLd } from "@/lib/schema";
@@ -13,6 +14,18 @@ import Footer from "@/components/site/Footer";
 import Marquee from "@/components/site/Marquee";
 import { Blog, CaseStudies } from "@/components/site/Writing";
 import { About, Collaborations, Experience, Faq, MomentsSection, GitHubRepos, Highlights, Posts, Research, Skills } from "@/components/site/Sections";
+
+export const metadata: Metadata = {
+  alternates: {
+    canonical: "/",
+    types: {
+      "text/plain": [
+        { url: "/llms.txt", title: `${c.profile.name}: summary for AI assistants` },
+        { url: "/llms-full.txt", title: `${c.profile.name}: full profile for AI assistants` },
+      ],
+    },
+  },
+};
 
 export const revalidate = 3600; // refresh live GitHub data hourly
 

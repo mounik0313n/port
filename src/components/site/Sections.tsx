@@ -227,7 +227,7 @@ export function Posts({ c, index }: P) {
             <a href={p.url} target="_blank" rel="noopener noreferrer" className="glass group flex h-full flex-col overflow-hidden transition hover:-translate-y-0.5">
               {p.image && (
                 <div className="relative aspect-[16/9] overflow-hidden">
-                  <Image src={p.image} alt="" fill sizes="(min-width:1024px) 33vw, 100vw" className="object-cover transition duration-700 group-hover:scale-105" />
+                  <Image src={p.image} alt={p.title} fill sizes="(min-width:1024px) 33vw, 100vw" className="object-cover transition duration-700 group-hover:scale-105" />
                 </div>
               )}
               <div className="flex flex-1 flex-col p-5">

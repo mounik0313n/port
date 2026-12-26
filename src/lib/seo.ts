@@ -186,3 +186,36 @@ export function plainText(s: string): string {
     .replace(/\r\n/g, "\n")
     .trim();
 }
+
+/** Search results cut titles at about 60 characters. Add " · Name" only when it still fits. */
+export function fitTitle(c: SiteContent, title: string, max = 60): string {
+  const withName = `${title} · ${c.profile.name}`;
+  return withName.length <= max ? withName : title;
+}
+
+/** Trim a description to a snippet-sized sentence (about 155 characters), on a word boundary. */
+export function snippet(text: string, max = 158): string {
+  const t = plainText(text).replace(/\s+/g, " ").trim();
+  if (t.length <= max) return t;
+  const cut = t.slice(0, max - 1);
+  return cut.slice(0, cut.lastIndexOf(" ")).replace(/[,;:·–-]+$/, "") + "…";
+}
+
+/** Share image for pages without their own: the admin's custom image, else the generated card. */
+export function shareImages(c: SiteContent, own?: string) {
+  const pick = own && !own.endsWith(".svg") ? own : c.meta.ogImage || "/opengraph-image";
+  return [{ url: abs(c, pick)!, width: 1200, height: 630, alt: `${c.profile.name}, ${c.profile.role}` }];
+}
+
+/** BreadcrumbList for a sub-page: Home → [middle] → page. */
+export function breadcrumbs(c: SiteContent, trail: { name: string; url: string }[]) {
+  const base = siteUrl(c);
+  const items = [{ name: c.profile.name, url: `${base}/` }, ...trail];
+  return {
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((it, i) => ({ "@type": "ListItem", position: i + 1, name: it.name, item: it.url })),
+  };
+}
+
+export const personId = (c: SiteContent) => `${siteUrl(c)}/#person`;
+export const websiteId = (c: SiteContent) => `${siteUrl(c)}/#website`;

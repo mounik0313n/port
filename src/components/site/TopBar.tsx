@@ -31,7 +31,7 @@ export default function TopBar({ c }: { c: SiteContent }) {
       {show && (
         <motion.header initial={{ y: -80, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: -80, opacity: 0 }} transition={{ type: "spring", damping: 26, stiffness: 240 }}
           className="fixed inset-x-0 top-3 z-40 flex justify-center px-3">
-          <nav aria-label="Main" className="glass flex max-w-full items-center gap-1 overflow-x-auto !rounded-full p-1.5">
+          <nav aria-label="Main" className="glass flex max-w-full items-center gap-1 overflow-x-auto !rounded-full p-1.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             <a href="#top" className="flex shrink-0 items-center gap-2 rounded-full bg-ink py-1 pl-1 pr-3 font-dot text-sm font-black tracking-wider text-white"><Logo className="size-7 text-ink" />{c.profile.brand}</a>
             {links.map((l) => (
               <a key={l.id} href={`#${l.id}`} aria-current={current === l.id ? "true" : undefined}

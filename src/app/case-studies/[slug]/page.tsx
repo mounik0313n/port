@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { content as c } from "@/lib/content";
+import { breadcrumbs, fitTitle, personId, shareImages, siteUrl, snippet, websiteId } from "@/lib/seo";
 import { caseStudies } from "@/lib/writing";
 import ArticleShell from "@/components/writing/ArticleShell";
 import Prose, { readingMinutes } from "@/components/writing/Prose";
@@ -17,34 +18,45 @@ const find = (slug: string) => caseStudies().find((x) => x.slug === slug);
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const x = find((await params).slug);
   if (!x) return {};
-  const title = x.seoTitle || x.title;
-  const description = x.seoDescription || x.summary;
+  const title = fitTitle(c, x.seoTitle || x.title);
+  const description = snippet(x.seoDescription || x.summary);
+  const images = shareImages(c, x.cover);
   return {
-    title,
+    title: { absolute: title },
     description,
     keywords: [...x.tags, ...x.stack],
     alternates: { canonical: `/case-studies/${x.slug}` },
-    openGraph: { type: "article", title, description, url: `/case-studies/${x.slug}`, images: x.cover && !x.cover.endsWith(".svg") ? [x.cover] : undefined, authors: [c.profile.name] },
-    twitter: { card: "summary_large_image", title, description },
+    openGraph: { type: "article", title, description, url: `/case-studies/${x.slug}`, images, authors: [c.profile.name] },
+    twitter: { card: "summary_large_image", title, description, images },
   };
 }
 
 export default async function CaseStudyPage({ params }: { params: Promise<{ slug: string }> }) {
   const x = find((await params).slug);
   if (!x) notFound();
-  const url = `${c.meta.url}/case-studies/${x.slug}`;
+  const url = `${siteUrl(c)}/case-studies/${x.slug}`;
   const ld = {
     "@context": "https://schema.org",
-    "@type": "Article",
-    "@id": `${url}#article`,
-    headline: x.title,
-    description: x.summary,
-    url,
-    image: x.cover ? `${c.meta.url}${x.cover}` : undefined,
-    author: { "@type": "Person", "@id": `${c.meta.url.replace(/\/$/, "")}/#person`, name: c.profile.name, url: c.meta.url },
-    keywords: [...x.tags, ...x.stack].join(", "),
-    about: x.client,
-    mainEntityOfPage: url,
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": `${url}#article`,
+        headline: x.title,
+        description: snippet(x.summary, 300),
+        url,
+        inLanguage: "en-IN",
+        image: shareImages(c, x.cover)[0].url,
+        author: { "@id": personId(c), "@type": "Person", name: c.profile.name, url: `${siteUrl(c)}/` },
+        publisher: { "@id": personId(c) },
+        isPartOf: { "@id": websiteId(c) },
+        keywords: [...x.tags, ...x.stack].join(", "),
+        about: x.client,
+        articleSection: "Case study",
+        mainEntityOfPage: url,
+        breadcrumb: { "@id": `${url}#breadcrumb` },
+      },
+      { ...breadcrumbs(c, [{ name: "Case studies", url: `${siteUrl(c)}/#caseStudies` }, { name: x.title, url }]), "@id": `${url}#breadcrumb` },
+    ],
   };
   return (
     <ArticleShell

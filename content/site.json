@@ -1126,11 +1126,27 @@
     },
     {
       "q": "What does Mounik Prasad Javvaji specialise in?",
-      "a": "Data analytics and business intelligence (Python, SQL, PostgreSQL, Power BI), generative AI (AWS Bedrock, Llama 3, LLMs, RAG, AI agents) and IoT telemetry analytics."
+      "a": "Forward-deployed AI and data engineering: turning a real user problem into a working system. That covers generative AI (AWS Bedrock, Llama 3, RAG, AI agents), data analytics and BI (Python, SQL, PostgreSQL, Power BI) and IoT telemetry for defence drones."
     },
     {
       "q": "Where has Mounik worked?",
       "a": "ZIVANEX Pvt. Ltd. (Python full-stack intern, Jul–Nov 2026), Reddix Tech Enterprises (R&D intern on VTOL systems and dashboards, Nov 2025–Jul 2026), the Indian Army (research intern, Jalandhar, Apr–Jul 2025) and Futurense Technologies (data science intern and team lead, Jun–Aug 2024)."
+    },
+    {
+      "q": "What did Mounik do with the Indian Army?",
+      "a": "He was a research intern with the Indian Army's 11 Corps Zone in Jalandhar (Apr–Jul 2025) through Team Reddix Tech, and received a Certificate of Appreciation for design and technical work that advanced operational readiness. At Reddix he went on to build Power BI dashboards from VTOL flight telemetry."
+    },
+    {
+      "q": "What projects has Mounik built?",
+      "a": "An LLM assessment generator on AWS Bedrock and Llama 3, first built at the AWS Prompt Builder Hackathon, that turns PDFs, slides and images into graded multiple-choice questions; VTOL telemetry dashboards for a defence programme; Nova, a fully offline local-LLM chatbot for desktop and Android; customer analytics across 4,000+ orders; and MED24, a live Flask platform."
+    },
+    {
+      "q": "What is Mounik's tech stack?",
+      "a": "Python and SQL (PostgreSQL, MySQL), AWS (Bedrock, EC2, IAM), Microsoft Azure, LLMs (Llama 3, Gemini), RAG and AI agents with LangChain, Flask and FastAPI services, Power BI, and Git and GitHub."
+    },
+    {
+      "q": "Where can I download Mounik's CV?",
+      "a": "A one-page PDF CV is at mounikprasadjavvaji.vercel.app/cv/Mounik_Prasad_Javvaji_CV.pdf, and a text version is at mounikprasadjavvaji.vercel.app/resume."
     },
     {
       "q": "What has Mounik published?",
@@ -1138,7 +1154,7 @@
     },
     {
       "q": "Is Mounik open to new roles?",
-      "a": "Yes. He is open to data engineering, AI/ML engineering and backend roles, plus research and freelance collaborations. Contact him at mounik0313n@gmail.com or through LinkedIn."
+      "a": "Yes. He is looking for forward-deployed engineering roles, plus AI/ML and data engineering roles, in India (on-site, hybrid or remote). Research and freelance collaborations are welcome too. Contact him at mounik0313n@gmail.com or through LinkedIn."
     },
     {
       "q": "Which certifications does Mounik hold?",
@@ -1605,7 +1621,7 @@
       ],
       "published": true,
       "featured": true,
-      "seoTitle": "",
+      "seoTitle": "VTOL telemetry dashboards for a defence programme",
       "seoDescription": ""
     },
     {
@@ -1653,7 +1669,7 @@
       ],
       "published": true,
       "featured": true,
-      "seoTitle": "",
+      "seoTitle": "Exam-ready MCQs from any document with AWS Bedrock",
       "seoDescription": ""
     }
   ],

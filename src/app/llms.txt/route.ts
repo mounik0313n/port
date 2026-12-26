@@ -39,6 +39,8 @@ export function GET() {
     "## Profile",
     link("Portfolio", `${base}/`, "one-page portfolio with experience, projects, research and awards"),
     link("CV (PDF)", abs(c, c.profile.cv)),
+    c.resume?.enabled ? link("Résumé (text)", `${base}/resume`, "plain-text CV with every role, project and publication") : null,
+    c.faq.length ? link("FAQ", `${base}/faq`, `${c.faq.length} short answers about ${c.profile.name}`) : null,
     link("LinkedIn", c.profile.linkedin),
     link("GitHub", c.profile.github),
     c.profile.email ? link("Email", `mailto:${c.profile.email}`) : null,

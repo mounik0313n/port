@@ -5,11 +5,14 @@ import type { SiteContent } from "@/lib/types";
 import { blogPosts, caseStudies, fmtDate } from "@/lib/writing";
 import Section from "./Section";
 import Reveal from "./Reveal";
+import { isVisible } from "@/lib/seo";
 
 type P = { c: SiteContent; index: number };
 
-export function CaseStudies({ index }: P) {
+export function CaseStudies({ c, index }: P) {
   const list = caseStudies();
+  // With the Blog section off, link the posts here so they are never orphaned pages.
+  const notes = isVisible(c, "blog") ? [] : blogPosts();
   if (!list.length) return null;
   return (
     <Section id="caseStudies" index={index} label="Case studies" title="Deployed, end to end." intro="Problem, what I built on the ground, and what changed.">
@@ -36,6 +39,17 @@ export function CaseStudies({ index }: P) {
           </Reveal>
         ))}
       </div>
+      {notes.length > 0 && (
+        <p className="mt-6 text-sm text-muted">
+          <span className="font-mono text-xs uppercase tracking-[0.16em]">Field notes</span>
+          {notes.map((x) => (
+            <span key={x.slug}>
+              <span className="px-2 text-ink/25">/</span>
+              <Link href={`/blog/${x.slug}`} className="text-ink/80 underline decoration-ink/20 underline-offset-4 transition hover:text-accent hover:decoration-accent">{x.title}</Link>
+            </span>
+          ))}
+        </p>
+      )}
     </Section>
   );
 }

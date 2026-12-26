@@ -46,7 +46,8 @@ export function buildJsonLd(c: SiteContent) {
   const schoolName = (s: string) => s.split(",")[0].trim();
 
   const current = currentRoles(c);
-  const knowsAbout = uniq([...c.about.focus, ...c.skills.flatMap((s) => s.items)]);
+  // Clean labels for machines: "Requirements → specs" reads as "Requirements to specs", "AWS Bedrock · Llama 3" as "AWS Bedrock, Llama 3".
+  const knowsAbout = uniq([...c.about.focus, ...c.skills.flatMap((s) => s.items)].map((k) => k.replace(/\s*→\s*/g, " to ").replace(/\s+·\s+/g, ", ").trim()));
 
   const person = {
     "@type": "Person",
