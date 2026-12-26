@@ -179,7 +179,7 @@ export default function Hero({ c, openChat }: { c: SiteContent; openChat: () => 
           </div>
 
           {/* minimal HUD cue in place of a second nav */}
-          <motion.a {...fade(0.9)} href="#about" className="relative z-10 mt-auto hidden w-fit items-center gap-3 font-mono text-[0.65rem] uppercase tracking-[0.3em] text-ink/55 transition hover:text-accent lg:flex">
+          <motion.a {...fade(0.9)} href="#experience" className="relative z-10 mt-auto hidden w-fit items-center gap-3 font-mono text-[0.65rem] uppercase tracking-[0.3em] text-ink/55 transition hover:text-accent lg:flex">
             <span className="relative h-8 w-5 rounded-full border border-ink/30"><span className="absolute left-1/2 top-1.5 h-1.5 w-0.5 -translate-x-1/2 animate-bounce rounded-full bg-accent" /></span>
             Scroll to explore
           </motion.a>

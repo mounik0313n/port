@@ -1545,31 +1545,23 @@
     "showPhone": false,
     "experienceLimit": 0,
     "pointsPerRole": 2,
-    "summary": "AI and Data Engineering graduate with four internships across data analytics, generative AI and defence R&D. I work in Python, SQL, AWS Bedrock and Power BI, and have built LLM-based assessment tools, customer analytics and real-time monitoring dashboards. Published in Springer Nature and CRC Press.",
+    "summary": "AI and data engineering graduate with four internships across data analytics, generative AI and defence R&D. Works in Python, SQL, AWS Bedrock and Power BI. Published in Springer Nature and CRC Press.",
     "skills": [
       {
-        "label": "Languages",
-        "value": "Python, SQL, Java"
+        "label": "Languages & Data",
+        "value": "Python, SQL (PostgreSQL, MySQL; CTEs, window functions), Java, Pandas, NumPy, EDA, statistics, feature engineering"
       },
       {
-        "label": "Data & Analytics",
-        "value": "PostgreSQL, MySQL, EDA, Statistical Analysis, Feature Engineering, Customer Segmentation, Advanced SQL (CTEs, Window Functions, Joins, Aggregations)"
+        "label": "AI & ML",
+        "value": "AWS Bedrock, LLMs (Llama 3, Gemini), prompt engineering, RAG, AI agents, LangChain, OCR"
       },
       {
-        "label": "AI & Machine Learning",
-        "value": "AWS Bedrock, Large Language Models (LLMs), Prompt Engineering, Retrieval-Augmented Generation (RAG), AI Agents, LangChain, OCR"
-      },
-      {
-        "label": "Cloud & Deployment",
+        "label": "Cloud & Delivery",
         "value": "AWS (Bedrock, EC2, IAM), Microsoft Azure, Flask, Gunicorn, Git, GitHub"
       },
       {
-        "label": "Visualization & Tools",
-        "value": "Power BI, Pandas, NumPy, Matplotlib"
-      },
-      {
-        "label": "Core Concepts",
-        "value": "Probability & Statistics, Data Modeling, KPI Reporting, Real-Time Analytics"
+        "label": "Analytics",
+        "value": "Power BI, KPI reporting, real-time dashboards, data modelling"
       }
     ],
     "projects": [
@@ -1588,22 +1580,13 @@
           "Segmented 4,000+ e-commerce records and wrote SQL with CTEs and window functions to find retention and revenue patterns.",
           "Built Power BI dashboards for customer behaviour and revenue tracking."
         ]
-      },
-      {
-        "title": "Real-Time Underwater UAV Telemetry System",
-        "tech": "Python, Power BI, IoT sensors",
-        "points": [
-          "Built real-time analytics for underwater UAV sensor telemetry with KPI tracking, anomaly detection and decision-support dashboards."
-        ]
       }
     ],
     "extra": [
       {
         "heading": "Achievements",
         "lines": [
-          "Gold, Robo Race; Silver, Robo Hockey; Bronze, Drone Soccer: TECHNOXIAN'25 World Robotics Championship (2026)",
-          "2nd place, RoboSoccer: ESYA'25, IIIT Delhi (2026)",
-          "Certificate of Appreciation, Indian Army, 11 Corps Zone (2025)"
+          "TECHNOXIAN'25 World Robotics Championship: Gold (Robo Race), Silver (Robo Hockey), Bronze (Drone Soccer). ESYA'25, IIIT Delhi: 2nd (RoboSoccer)."
         ]
       }
     ]

@@ -190,14 +190,7 @@ export default function ResumePage() {
 
             {c.certifications.length > 0 && (
               <Section title="Certifications">
-                <ul className="rs-ul">
-                  {c.certifications.map((x, i) => (
-                    <li key={i}>
-                      {x.name}
-                      {has(x.issuer) && <> – {x.issuer}</>}
-                    </li>
-                  ))}
-                </ul>
+                <p className="rs-p">{c.certifications.map((x) => (has(x.issuer) ? `${x.name} (${x.issuer})` : x.name)).join(" · ")}</p>
               </Section>
             )}
 
