@@ -2,10 +2,10 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
-// A4 at 96dpi is 794 × 1123px. The paper uses the same 12mm × 13mm margins as
+// A4 at 96dpi is 794 × 1123px. The paper uses the same 10mm × 13mm margins as
 // @page, so the content box on screen matches the printable area of one sheet.
 const MM = 96 / 25.4;
-const PAGE_CONTENT_HEIGHT = 1123 - 2 * 12 * MM;
+const PAGE_CONTENT_HEIGHT = 1123 - 2 * 10 * MM;
 
 export default function ResumeToolbar({ targetId }: { targetId: string }) {
   const [pages, setPages] = useState<number | null>(null);

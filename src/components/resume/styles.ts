@@ -23,11 +23,13 @@ html:has(.rs-root), html:has(.rs-root) body { background: #e6e6e6; }
 
 .rs-scroll { overflow-x: auto; }
 .rs-paper {
-  box-sizing: border-box; width: 210mm; min-height: 297mm; margin: 0 auto; padding: 12mm 13mm;
+  box-sizing: border-box; width: 210mm; min-height: 297mm; margin: 0 auto; padding: 10mm 13mm;
   background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.12), 0 6px 24px rgba(0,0,0,.08);
   color: #111;
   font-family: Charter, 'Bitstream Charter', 'Sitka Text', Cambria, Georgia, serif;
-  font-size: 10pt; line-height: 1.18;
+  font-size: 10pt; line-height: 1.15;
+  /* no fi/fl ligatures: ATS parsers read them as odd characters and miss words like "certification" */
+  font-variant-ligatures: none; font-feature-settings: "liga" 0, "clig" 0, "dlig" 0;
   -webkit-font-smoothing: auto;
 }
 .rs-paper * { box-sizing: border-box; }
@@ -39,7 +41,7 @@ html:has(.rs-root), html:has(.rs-root) body { background: #e6e6e6; }
 .rs-contact { margin: 3pt 0 0; text-align: center; font-size: 9pt; color: #222; }
 .rs-sep { padding: 0 .3em; color: #555; }
 
-.rs-section { margin-top: 6pt; }
+.rs-section { margin-top: 5pt; }
 .rs-h { margin: 0 0 3pt; padding-bottom: 1pt; border-bottom: .6pt solid #111; font-size: 10.5pt; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; break-after: avoid; page-break-after: avoid; }
 .rs-p { margin: 0; text-align: justify; hyphens: manual; }
 
@@ -58,7 +60,7 @@ html:has(.rs-root), html:has(.rs-root) body { background: #e6e6e6; }
 .rs-skills > li { margin: 0; }
 
 @media print {
-  @page { size: A4; margin: 12mm 13mm; }
+  @page { size: A4; margin: 10mm 13mm; }
   html, body, html:has(.rs-root), html:has(.rs-root) body { background: #fff !important; }
   body > :not(.rs-root):not(:has(.rs-root)) { display: none !important; }
   .rs-root { padding: 0; min-height: 0; }
