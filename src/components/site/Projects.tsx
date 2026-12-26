@@ -73,7 +73,7 @@ export default function Projects({ projects }: { projects: Project[] }) {
           {(all || cat !== "All" ? list : list.slice(0, 4)).map((p) => (
             <motion.div key={p.title} layout initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.96 }} transition={{ duration: 0.35 }}>
               <TiltCard className="h-full cursor-pointer">
-                <button onClick={() => setOpen(p)} className="group flex h-full w-full flex-col text-left" aria-label={`Open ${p.title}`}>
+                <button onClick={() => setOpen(p)} className="group flex h-full w-full flex-col text-left" aria-haspopup="dialog">
                   <div className="relative aspect-[16/9] overflow-hidden rounded-t-[var(--radius)]">
                     <Thumb p={p} />
                     <span className="absolute left-3 top-3 rounded-full bg-black/60 px-2.5 py-1 font-mono text-[10px] uppercase tracking-widest text-snow backdrop-blur">{p.category}</span>

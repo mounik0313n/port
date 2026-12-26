@@ -97,7 +97,7 @@ export function Research({ c, index }: P) {
               <p className="label">{p.publisher}</p>
               <p className="mt-1 font-mono text-[0.7rem] text-muted">{p.series}</p>
               <h3 className="mt-2 text-lg font-semibold leading-snug">{p.title}</h3>
-              {p.link && <a href={p.link} target="_blank" rel="noopener noreferrer" className="mt-auto inline-flex items-center gap-1 pt-4 text-sm font-medium text-accent">Read more <ArrowUpRight className="size-4" /></a>}
+              {p.link && <a href={p.link} target="_blank" rel="noopener noreferrer" className="mt-auto inline-flex items-center gap-1 pt-4 text-sm font-medium text-accent">Read more<span className="sr-only"> about {p.title}</span> <ArrowUpRight className="size-4" /></a>}
             </TiltCard>
           </Reveal>
         ))}

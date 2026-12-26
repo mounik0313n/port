@@ -31,7 +31,7 @@ export default function Spotlight({ s }: { s: SiteContent["spotlights"][number] 
         <p className="mt-3 max-w-xl text-sm leading-relaxed text-snow/80">{s.description}</p>
         <div className="mt-5 flex items-center justify-between gap-3">
           {s.link ? (
-            <a href={s.link} target="_blank" rel="noopener noreferrer" className="btn btn-accent !py-2 text-sm">{s.linkLabel || "Read more"} <ArrowUpRight className="size-4" /></a>
+            <a href={s.link} target="_blank" rel="noopener noreferrer" className="btn btn-accent !py-2 text-sm">{s.linkLabel || "Read more"}<span className="sr-only">: {s.title}</span> <ArrowUpRight className="size-4" /></a>
           ) : <span />}
           {n > 1 && (
             <div className="flex gap-1.5" aria-hidden>

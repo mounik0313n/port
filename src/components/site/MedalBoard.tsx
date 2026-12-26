@@ -17,7 +17,7 @@ function Disc({ medal }: { medal?: string }) {
   const m = MEDALS[medal ?? ""];
   if (m) return <span className="grid size-9 shrink-0 place-items-center rounded-full font-mono text-sm font-bold shadow-[inset_0_1px_0_rgba(255,255,255,.7),0_4px_10px_-4px_rgba(0,0,0,.35)]" style={{ background: m.face, color: m.ink }}>{m.rank}</span>;
   const I = medal === "honour" ? Award : Trophy;
-  return <span className={`grid size-9 shrink-0 place-items-center rounded-full ${medal === "honour" ? "bg-accent text-on-accent" : "border border-ink/15 bg-white text-ink"}`}><I className="size-4" strokeWidth={1.75} /></span>;
+  return <span className={`grid size-9 shrink-0 place-items-center rounded-full ${medal === "honour" ? "bg-accent-solid text-on-accent" : "border border-ink/15 bg-white text-ink"}`}><I className="size-4" strokeWidth={1.75} /></span>;
 }
 
 /** A 3D podium for the best gold, silver and bronze; it tilts with the pointer and rises into view. */
@@ -38,7 +38,7 @@ function Podium({ top }: { top: A[] }) {
           const delay = [0.15, 0, 0.3][k];
           return (
             <div key={a.title} className="flex flex-col items-stretch" style={{ transformStyle: "preserve-3d" }}>
-              <motion.a href={a.link || undefined} target={a.link ? "_blank" : undefined} rel="noopener noreferrer"
+              <motion.div
                 initial={{ opacity: 0, y: -40, rotateX: 30 }} animate={seen ? { opacity: 1, y: 0, rotateX: 0 } : {}}
                 transition={{ type: "spring", stiffness: 140, damping: 16, delay: 0.55 + delay }}
                 whileHover={{ y: -8, z: 40 }}
@@ -51,7 +51,8 @@ function Podium({ top }: { top: A[] }) {
                     <p className="mt-0.5 hidden text-xs text-snow/75 sm:block">{a.event}</p>
                   </div>
                 </div>
-              </motion.a>
+                {a.link && <a href={a.link} target="_blank" rel="noopener noreferrer" className="absolute inset-0 z-10" aria-label={`${a.title}, ${a.event}`} />}
+              </motion.div>
               {/* the step: a top face and a front face */}
               <motion.div initial={{ scaleY: 0 }} animate={seen ? { scaleY: 1 } : {}} transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1], delay }}
                 style={{ height: m.h, transformOrigin: "bottom" }} className="relative">

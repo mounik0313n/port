@@ -6,6 +6,7 @@ import { ArrowUpRight, Send, X } from "lucide-react";
 import type { SiteContent } from "@/lib/types";
 import { reply, type BotReply } from "@/lib/chatbot";
 import { useChat } from "./ChatContext";
+import { useDeferredMount } from "@/lib/useDeferredMount";
 
 const ChatOrb = dynamic(() => import("@/components/three/ChatOrb"), {
   ssr: false,
@@ -16,6 +17,8 @@ type Msg = { from: "bot" | "me"; text: string; link?: BotReply["link"] };
 
 export default function Chatbot({ bot }: { bot: SiteContent["chatbot"] }) {
   const { open, setOpen } = useChat();
+  // The launcher's 3D orb waits until the page is idle or touched; a flat dot stands in until then.
+  const orbReady = useDeferredMount(4000);
   const [msgs, setMsgs] = useState<Msg[]>([{ from: "bot", text: bot.greeting }]);
   const [input, setInput] = useState("");
   const [typing, setTyping] = useState(false);
@@ -54,9 +57,9 @@ export default function Chatbot({ bot }: { bot: SiteContent["chatbot"] }) {
             initial={{ scale: 0, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0, opacity: 0 }}
             onClick={() => setOpen(true)}
             className="glass fixed bottom-4 right-4 z-50 flex items-center gap-2 !rounded-full py-1.5 pl-1.5 pr-4 sm:bottom-6 sm:right-6"
-            aria-label="Open chat assistant"
+            aria-label="Ask me anything: open the chat assistant"
           >
-            <ChatOrb size={40} />
+            {orbReady || open ? <ChatOrb size={40} /> : <span aria-hidden className="block size-10 shrink-0 rounded-full bg-accent" />}
             <span className="text-sm font-medium">Ask me anything</span>
           </motion.button>
         )}
@@ -87,7 +90,7 @@ export default function Chatbot({ bot }: { bot: SiteContent["chatbot"] }) {
                     {m.link && (
                       <a href={m.link.url} onClick={() => m.link!.url.startsWith("#") && setOpen(false)}
                         {...(m.link.url.endsWith(".pdf") ? { download: true } : m.link.url.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                        className="mt-2 flex w-fit items-center gap-1 rounded-full bg-accent px-3 py-1 text-xs font-medium text-on-accent">
+                        className="mt-2 flex w-fit items-center gap-1 rounded-full bg-accent-solid px-3 py-1 text-xs font-medium text-on-accent">
                         {m.link.label} <ArrowUpRight className="size-3" />
                       </a>
                     )}
@@ -109,7 +112,7 @@ export default function Chatbot({ bot }: { bot: SiteContent["chatbot"] }) {
             <form onSubmit={(e) => { e.preventDefault(); send(input); }} className="flex gap-2 border-t border-white/70 p-3">
               <input ref={inputRef} value={input} onChange={(e) => setInput(e.target.value)} placeholder="Ask about projects, skills, CV…" aria-label="Your message"
                 className="flex-1 rounded-full border border-white bg-white/80 px-4 py-2 text-sm outline-none focus:border-accent" />
-              <button type="submit" className="grid size-10 place-items-center rounded-full bg-accent text-on-accent" aria-label="Send"><Send className="size-4" /></button>
+              <button type="submit" className="grid size-10 place-items-center rounded-full bg-accent-solid text-on-accent" aria-label="Send"><Send className="size-4" /></button>
             </form>
           </motion.div>
         )}

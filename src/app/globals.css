@@ -37,6 +37,13 @@
   color-scheme: light;
 }
 
+/* Filled accent surfaces (buttons, chips) carrying text: the accent nudged ~12% away from its text
+   colour, so every brand kit clears WCAG AA (4.5:1). White text → slightly darker; dark text → lighter. */
+:root { --accent-solid: var(--accent); }
+@supports (color: rgb(from red r g b)) {
+  :root { --accent-solid: color-mix(in oklab, var(--accent) 88%, rgb(from var(--on-accent) calc(255 - r) calc(255 - g) calc(255 - b))); }
+}
+
 /* Admin and the printable résumé are always light and neutral. */
 .light-scope {
   --bg: #e7e6e3;
@@ -63,6 +70,7 @@
   --color-accent-2: var(--accent-2);
   --color-snow: #ffffff;
   --color-on-accent: var(--on-accent);
+  --color-accent-solid: var(--accent-solid);
   --color-surface: var(--surface);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
@@ -136,8 +144,8 @@ html { scrollbar-width: thin; scrollbar-color: color-mix(in oklab, var(--ink) 22
 }
 
 .chip-accent {
-  background: var(--accent);
-  color: white;
+  background: var(--accent-solid);
+  color: var(--on-accent);
   border-color: transparent;
 }
 
@@ -163,7 +171,7 @@ html { scrollbar-width: thin; scrollbar-color: color-mix(in oklab, var(--ink) 22
 .btn:active { transform: translateY(0) scale(0.98); }
 .btn-dark { background: var(--ink); color: var(--bg); }
 .btn-dark:hover { box-shadow: 0 10px 24px -10px color-mix(in oklab, var(--accent) 70%, black); }
-.btn-accent { background: var(--accent); color: var(--on-accent); }
+.btn-accent { background: var(--accent-solid); color: var(--on-accent); }
 .btn-accent:hover { box-shadow: 0 0 0 1px color-mix(in oklab, var(--accent) 60%, transparent), 0 12px 32px -10px var(--accent); }
 .btn-ghost:hover { border-color: color-mix(in oklab, var(--accent) 45%, transparent); box-shadow: 0 0 24px -6px color-mix(in oklab, var(--accent) 45%, transparent); }
 .btn-ghost { background: var(--glass-strong); border: 1px solid var(--line); color: var(--ink); }
@@ -303,5 +311,5 @@ main > section:not(#top) .glass img { transition: transform .8s cubic-bezier(.22
 }
 
 /* keyboard users can jump past the hero */
-.skip-link { position: fixed; left: 12px; top: -60px; z-index: 80; padding: .6rem 1rem; border-radius: 999px; background: var(--accent); color: var(--on-accent); font-weight: 600; transition: top .2s ease; }
+.skip-link { position: fixed; left: 12px; top: -60px; z-index: 80; padding: .6rem 1rem; border-radius: 999px; background: var(--accent-solid); color: var(--on-accent); font-weight: 600; transition: top .2s ease; }
 .skip-link:focus { top: 12px; }

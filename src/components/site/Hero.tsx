@@ -10,6 +10,7 @@ import {
 import { Github, Linkedin } from "./BrandIcons";
 import type { SiteContent } from "@/lib/types";
 import Logo from "./Logo";
+import { useDeferredMount } from "@/lib/useDeferredMount";
 
 const DeployGlobe = dynamic(() => import("@/components/three/DeployGlobe"), {
   ssr: false,
@@ -24,9 +25,11 @@ const HeroScene = dynamic(() => import("@/components/three/HeroScene"), {
   loading: () => <div className="absolute inset-0 grid place-items-center"><div className="size-40 rounded-full bg-accent/20 blur-2xl animate-pulse" /></div>,
 });
 
+// Entrance: a short slide only. The text is visible from the very first paint (no opacity or blur
+// start), so phones show the name and intro before any JavaScript has run.
 const fade = (delay: number) => ({
-  initial: { opacity: 0, y: 18, filter: "blur(6px)" },
-  animate: { opacity: 1, y: 0, filter: "blur(0px)" },
+  initial: { y: 14 },
+  animate: { y: 0 },
   transition: { duration: 0.8, delay, ease: [0.22, 1, 0.36, 1] as const },
 });
 
@@ -83,6 +86,8 @@ export default function Hero({ c, openChat }: { c: SiteContent; openChat: () => 
   const photo = bento ? "none" : h.photo || "card";
   // Moving photo strip under the hero: the gallery photos (admin → Gallery), switch under Hero switches.
   const strip = h.showPhotoStrip !== false ? c.gallery.items.filter((g) => g.image) : [];
+  // The 3D scene loads on the first interaction or once the page is idle, never ahead of the text.
+  const show3d = useDeferredMount();
 
   return (
     <section id="top" className="relative isolate min-h-dvh overflow-hidden px-3 pb-10 pt-4 sm:px-6 lg:pt-8">
@@ -139,7 +144,7 @@ export default function Hero({ c, openChat }: { c: SiteContent; openChat: () => 
                 </span>
               </div>
             ) : (
-              <a href="#top" aria-label="Home" className="flex items-center gap-2.5">
+              <a href="#top" aria-label={`${p.brand}, back to top`} className="flex items-center gap-2.5">
                 <Logo className="size-10 text-ink" animate />
                 <span className="font-dot text-lg font-black tracking-wider">{p.brand}</span>
               </a>
@@ -205,7 +210,9 @@ export default function Hero({ c, openChat }: { c: SiteContent; openChat: () => 
               </motion.figure>
             )}
             <div className={`absolute inset-0 ${bento ? "lg:left-[50%] xl:left-[48%]" : "lg:left-[42%]"}`}>
-              {visual === "avatar"
+              {!show3d
+                ? <div className="absolute inset-0 grid place-items-center" aria-hidden><div className="size-48 rounded-full bg-accent/10 blur-2xl" /></div>
+                : visual === "avatar"
                 ? <HoloAvatar src={h.avatarImage || "/media/avatar-cutout.png"} lines={h.avatarLines?.length ? h.avatarLines : ["Hi, I'm Mounik"]} onActivate={openChat} />
                 : visual === "crystal" ? <HeroScene /> : <DeployGlobe />}
             </div>

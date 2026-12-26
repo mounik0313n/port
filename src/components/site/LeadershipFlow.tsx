@@ -60,7 +60,7 @@ export default function LeadershipFlow({ items }: { items: L[] }) {
               <div className="p-5">
                 <p className="line-clamp-3 text-sm leading-relaxed text-ink/70">{l.description}</p>
                 {l.link && front && (
-                  <a href={l.link} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-accent">Read more <ArrowUpRight className="size-3.5" /></a>
+                  <a href={l.link} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-accent">Read more<span className="sr-only"> about {l.role} at {l.title}</span> <ArrowUpRight className="size-3.5" /></a>
                 )}
               </div>
               {!front && <div className="absolute inset-0 bg-[var(--bg)]/25" />}
