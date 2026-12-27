@@ -398,14 +398,74 @@
       "result": "Used in VTOL integration work; the Army internship ended with a Certificate of Appreciation from 11 Corps Zone."
     },
     {
+      "title": "Grounded Docs Q&A",
+      "summary": "Document Q&A service: upload PDFs, Word or text files, ask a question, and get an answer where every claim cites a source chunk, or a plain \"not found in the documents\". Runs offline, or with Claude or AWS Bedrock (Llama 3).",
+      "category": "AI",
+      "tags": [
+        "RAG",
+        "FastAPI",
+        "Claude",
+        "AWS Bedrock",
+        "Evals"
+      ],
+      "image": "/media/covers/grounded-docs.svg",
+      "github": "https://github.com/mounik0313n/grounded-docs-qa",
+      "demo": "",
+      "featured": true,
+      "hook": "Answers you can check, or an honest \"not found\".",
+      "problem": "People don't trust a chatbot over their own documents when they can't see where an answer came from.",
+      "built": "FastAPI service with hybrid BM25 + TF-IDF retrieval, a provider switch (offline, Claude, Bedrock), citation and refusal guardrails, per-request latency and cost logs, and an eval set that gates CI.",
+      "result": "49 tests and an 18-question eval set pass in CI: hit@4 1.00, refusal accuracy 0.75, on a small self-written corpus."
+    },
+    {
+      "title": "SQL Insights Agent",
+      "summary": "Ask business questions in plain English: an agent explores a retail database, writes read-only SQL, retries on errors and answers with a chart, the SQL and a step-by-step trace.",
+      "category": "AI",
+      "tags": [
+        "AI Agents",
+        "Claude tool use",
+        "DuckDB",
+        "Streamlit",
+        "Evals"
+      ],
+      "image": "/media/covers/sql-agent.svg",
+      "github": "https://github.com/mounik0313n/sql-insights-agent",
+      "demo": "",
+      "featured": true,
+      "hook": "Analytics answers without writing SQL, safely.",
+      "problem": "Ops teams wait on analysts for simple questions, and letting an LLM run SQL on live data is risky.",
+      "built": "Claude tool-use loop (list tables, describe, run read-only SQL, chart) over a seeded 17.6k-row retail dataset, with SQL guardrails, PII masking, JSONL traces with latency and cost, and an eval set; offline rules mode as a fallback.",
+      "result": "102 tests pass in CI, including 27 blocked SQL-injection attempts; the offline fallback answers 18 of 21 eval cases. Live Claude mode is not yet evaluated."
+    },
+    {
+      "title": "Flight Telemetry Monitor",
+      "summary": "End-to-end UAV telemetry pipeline on simulated flights: DuckDB ingestion and validation, rule + statistical + IsolationForest anomaly detection, a replayable Streamlit dashboard and a read-only MCP server. An independent open re-creation, not defence data.",
+      "category": "IoT",
+      "tags": [
+        "Telemetry",
+        "Anomaly detection",
+        "DuckDB",
+        "Streamlit",
+        "MCP"
+      ],
+      "image": "/media/covers/flight-telemetry.svg",
+      "github": "https://github.com/mounik0313n/flight-telemetry-monitor",
+      "demo": "",
+      "featured": true,
+      "hook": "Catch a failing motor before the next flight.",
+      "problem": "Raw flight logs bury faults like battery sag, GPS dropout or motor imbalance in noise.",
+      "built": "Seeded simulator with labelled faults and realistic nuisance events, schema and data-quality checks, three detectors merged into events, F1 scoring, a dashboard with replay, grounded post-flight summaries and an MCP server for Claude.",
+      "result": "Overall F1 0.91 across five fault types on seeds not used for tuning; 53 tests in CI."
+    },
+    {
       "title": "Nova · Local-LLM Chatbot",
-      "summary": "Futuristic chat app with a Flask streaming API, SQLite history, Three.js UI and local Ollama models, packaged for desktop (Electron) and Android.",
+      "summary": "Chat app with a Flask streaming API, SQLite history, a Three.js interface and local Ollama models, with optional Gemini. Electron and Android wrappers are early scaffolds.",
       "category": "AI",
       "tags": [
         "Flask",
         "Ollama",
-        "Three.js",
-        "Electron"
+        "Gemini",
+        "Three.js"
       ],
       "image": "/media/covers/nova.svg",
       "github": "https://github.com/mounik0313n/Nova",
@@ -413,12 +473,12 @@
       "featured": true,
       "hook": "A chat assistant that never leaves your laptop.",
       "problem": "Cloud chatbots send every prompt off the device.",
-      "built": "Flask streaming API over local Ollama models, SQLite history and a Three.js interface, packaged with Electron and for Android.",
-      "result": "Fully offline chat with saved history on desktop and Android."
+      "built": "Flask streaming API over local Ollama models (optional Gemini), SQLite chat history and a Three.js interface.",
+      "result": "Runs fully offline on a laptop with saved history; no prompt leaves the device in Ollama mode."
     },
     {
       "title": "Customer Analytics & Revenue Intelligence",
-      "summary": "Statistical preprocessing, quantile segmentation and cohort analysis on 4,000+ e-commerce records, with advanced SQL (CTEs, window functions) and a Power BI dashboard for retention and revenue insight.",
+      "summary": "Statistical preprocessing, quantile segmentation and cohort analysis on 3,900 e-commerce purchases, with advanced SQL (CTEs, window functions) and a Power BI dashboard for retention and revenue insight.",
       "category": "Data",
       "tags": [
         "PostgreSQL",
@@ -430,10 +490,10 @@
       "github": "https://github.com/mounik0313n/customer-shopping-behavior-analysis",
       "demo": "",
       "featured": true,
-      "hook": "Who actually drives revenue, out of 4,000+ orders.",
+      "hook": "Who actually drives revenue, out of 3,900 purchases.",
       "problem": "Raw e-commerce orders don't say which customers are worth keeping.",
       "built": "Quantile segmentation and cohort analysis in Python, advanced SQL (CTEs, window functions) and a Power BI dashboard.",
-      "result": "Quantile segments and retention cohorts across 4,000+ orders, in a Power BI dashboard the business can act on."
+      "result": "Quantile segments and retention cohorts across 3,900 purchases, in a Power BI dashboard the business can act on."
     },
     {
       "title": "Underwater UAV Telemetry & Analytics",
@@ -539,7 +599,7 @@
         "Auth"
       ],
       "image": "/media/covers/crav.svg",
-      "github": "https://github.com/mounik0313n/crav",
+      "github": "https://github.com/mounik0313n/cravt",
       "demo": "",
       "featured": false,
       "hook": "",
@@ -612,7 +672,7 @@
         "OpenCV"
       ],
       "image": "/media/proj-food-waste.png",
-      "github": "https://github.com/mounik0313n/Food-waste-",
+      "github": "",
       "demo": "",
       "featured": false,
       "hook": "",
@@ -716,7 +776,7 @@
         "Document ingestion (PDF, DOCX, PPTX)",
         "REST APIs"
       ],
-      "proof": "Customer analytics on 4,000+ records · Contextual market basket analysis (AAIIC 2025)",
+      "proof": "Customer analytics on 3,900 purchases · Contextual market basket analysis (AAIIC 2025)",
       "learning": false,
       "image": "/media/covers/market-basket.svg",
       "imageCaption": "Contextual market basket analysis, AAIIC 2025"
@@ -1138,11 +1198,11 @@
     },
     {
       "q": "What projects has Mounik built?",
-      "a": "An LLM assessment generator on AWS Bedrock and Llama 3, first built at the AWS Prompt Builder Hackathon, that turns PDFs, slides and images into graded multiple-choice questions; VTOL telemetry dashboards for a defence programme; Nova, a fully offline local-LLM chatbot for desktop and Android; customer analytics across 4,000+ orders; and MED24, a live Flask platform."
+      "a": "Three end-to-end GenAI and data builds with tests, evals and CI: Grounded Docs Q&A (document answers with citations, on Claude, AWS Bedrock or offline), SQL Insights Agent (a Claude tool-use agent that writes read-only SQL with guardrails) and Flight Telemetry Monitor (UAV anomaly detection on simulated flights, with an MCP server). Before that: an LLM assessment generator on AWS Bedrock and Llama 3, first built at the AWS Prompt Builder Hackathon; VTOL telemetry dashboards for a defence programme; Nova, a local-LLM chatbot on Ollama; a customer analytics study of 3,900 purchases; and MED24, a Flask health platform."
     },
     {
       "q": "What is Mounik's tech stack?",
-      "a": "Python and SQL (PostgreSQL, MySQL), AWS (Bedrock, EC2, IAM), Microsoft Azure, LLMs (Llama 3, Gemini), RAG and AI agents with LangChain, Flask and FastAPI services, Power BI, and Git and GitHub."
+      "a": "Python and SQL (PostgreSQL, MySQL, DuckDB), AWS (Bedrock, EC2, IAM), Microsoft Azure, LLMs (Claude, Llama 3, Gemini) with RAG, tool-use agents, MCP and evals, LangChain, Flask, FastAPI and Streamlit services, Power BI, and Git, GitHub Actions and pytest."
     },
     {
       "q": "Where can I download Mounik's CV?",
@@ -1744,7 +1804,7 @@
         "title": "Customer Analytics and Revenue Intelligence",
         "tech": "Python, PostgreSQL, Pandas, Power BI",
         "points": [
-          "Segmented 4,000+ e-commerce records and wrote SQL with CTEs and window functions to find retention and revenue patterns.",
+          "Segmented 3,900 e-commerce purchases and wrote SQL with CTEs and window functions to find retention and revenue patterns.",
           "Built Power BI dashboards for customer behaviour and revenue tracking."
         ]
       }
