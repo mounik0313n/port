@@ -52,14 +52,17 @@ async function hashPassword(password: string, saltHex: string) {
   return createHmac("sha256", process.env.ADMIN_SECRET as string).update(raw).digest("hex");
 }
 
+/** ADMIN_PASSWORD without the spaces or line break a copy-paste into Vercel often adds. */
+const envPassword = () => (process.env.ADMIN_PASSWORD ?? "").trim();
+
 /** True when either a stored password or ADMIN_PASSWORD is set. */
 export async function isConfigured() {
-  return Boolean((await stored().catch(() => null)) || process.env.ADMIN_PASSWORD);
+  return Boolean((await stored().catch(() => null)) || envPassword());
 }
 
 export async function passwordTooWeak() {
   if (await stored().catch(() => null)) return false; // a stored password was checked when it was set
-  const pw = process.env.ADMIN_PASSWORD ?? "";
+  const pw = envPassword();
   return process.env.NODE_ENV === "production" && pw.length > 0 && pw.length < MIN_PASSWORD;
 }
 
@@ -69,10 +72,11 @@ export const usernameRequired = () => Boolean(process.env.ADMIN_USER);
 async function passwordMatches(password: string) {
   const file = await stored(); // throws if GitHub can't be read: never fall back to the old password
   if (file) return safeEqual(await hashPassword(password, file.salt), file.hash);
-  const expected = process.env.ADMIN_PASSWORD;
+  const expected = envPassword();
   if (!expected) return false;
-  // Compare HMACs so the comparison is constant-time whatever the lengths.
-  return safeEqual(sign(`pw:${password}`), sign(`pw:${expected}`));
+  // Compare HMACs so the comparison is constant-time whatever the lengths. Both sides are
+  // trimmed, so a stray space in Vercel or in the sign-in box doesn't lock you out.
+  return safeEqual(sign(`pw:${password.trim()}`), sign(`pw:${expected}`));
 }
 
 export async function credentialsMatch(user: string, password: string) {
@@ -132,7 +136,7 @@ export async function resetPassword(key: string, next: string) {
 /** Ties sessions to the current password: changing it signs every other session out. */
 async function pwPrint() {
   const file = await stored();
-  return sign(file ? `stored:${file.hash}` : `pw:${process.env.ADMIN_PASSWORD ?? ""}`).slice(0, 16);
+  return sign(file ? `stored:${file.hash}` : `pw:${envPassword()}`).slice(0, 16);
 }
 
 export async function startSession() {
