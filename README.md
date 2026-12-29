@@ -8,7 +8,7 @@ My personal site, built so I can run it like a small product: every word, projec
 
 - **Content-driven site.** All content lives in [`content/site.json`](content/site.json), typed by [`src/lib/types.ts`](src/lib/types.ts). Pages: home, case studies, blog posts, an ATS-friendly résumé (`/resume`) and an FAQ (`/faq`).
 - **Admin panel (`/admin`).** A generic field editor over the JSON. When `GITHUB_TOKEN` is set, saves and uploads are committed to this repo through the GitHub Contents API, and Vercel redeploys; without it, they write to local disk.
-- **Auth.** HMAC-signed session cookie; optional username; the admin password can be changed in the panel and is stored as scrypt + HMAC (peppered with `ADMIN_SECRET`, because this repo is public). Login and password changes are rate limited.
+- **Auth.** HMAC-signed session cookie; optional username; the admin password can be changed in the panel and is stored as scrypt + HMAC (peppered with `ADMIN_SECRET`, because this repo is public). Forgot password? works with a recovery key kept only in Vercel (`ADMIN_RECOVERY_KEY`). Login, password changes and resets are rate limited.
 - **Search and AI discoverability.** Per-page titles, descriptions and canonicals, JSON-LD (`Person`, `ProfilePage`, `Article`, `BlogPosting`, `FAQPage`, breadcrumbs), sitemap, robots rules that allow AI crawlers, `llms.txt` and `llms-full.txt`, generated Open Graph images.
 - **Rule-based chatbot.** Keyword rules from the content file; no LLM calls, no data leaves the page.
 - **3D hero.** react-three-fiber crystal, loaded only after the first interaction or when the browser is idle, so text paints first.
@@ -43,6 +43,7 @@ Without `GITHUB_TOKEN`, admin saves write to `content/site.json` on disk.
 | `ADMIN_USER` | Optional admin username |
 | `ADMIN_PASSWORD` | Initial admin password (12+ characters) |
 | `ADMIN_SECRET` | Signs sessions and peppers the stored password hash (32+ random characters) |
+| `ADMIN_RECOVERY_KEY` | Optional. Turns on **Forgot password?** on the sign-in screen: this key sets a new password without the old one (24+ random characters; keep it in a password manager) |
 | `GITHUB_TOKEN` | Fine-grained token with Contents read/write on this repo only; enables commit-on-save |
 | `GITHUB_REPO`, `GITHUB_BRANCH` | Target repo and branch for admin commits (defaults suit this repo) |
 

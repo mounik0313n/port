@@ -1,4 +1,4 @@
-import { canChangePassword, isAdmin, isConfigured, passwordTooWeak, usernameRequired } from "@/lib/auth";
+import { canChangePassword, canRecover, isAdmin, isConfigured, passwordTooWeak, usernameRequired } from "@/lib/auth";
 
 export async function GET() {
   return Response.json({
@@ -7,6 +7,7 @@ export async function GET() {
     needsUser: usernameRequired(),
     weak: await passwordTooWeak().catch(() => false),
     canChangePassword: canChangePassword(),
+    canRecover: canRecover(),
     publishing: process.env.GITHUB_TOKEN ? "github" : "local",
   });
 }

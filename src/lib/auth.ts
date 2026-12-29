@@ -82,18 +82,51 @@ export async function credentialsMatch(user: string, password: string) {
   return pwOk && userOk;
 }
 
+/** Why a new password can't be used, or null when it's fine. */
+function newPasswordProblem(next: string) {
+  if (next.length < MIN_PASSWORD) return `Use at least ${MIN_PASSWORD} characters.`;
+  if (next.length > 200) return "That password is too long.";
+  if (new Set(next).size < 6) return "Too repetitive. Mix more different characters.";
+  return null;
+}
+
+async function storePassword(next: string) {
+  const salt = randomBytes(16).toString("hex");
+  const file: AuthFile = { v: 1, kid: keyId(), salt, hash: await hashPassword(next, salt), changedAt: new Date().toISOString() };
+  return writeAuthFile(file);
+}
+
 /** Checks the current password, then stores the new one. Returns where it was saved. */
 export async function changePassword(current: string, next: string) {
   if (!canChangePassword()) throw new Error("Set a random ADMIN_SECRET of 32+ characters in Vercel to change the password here.");
   if (!(await passwordMatches(current))) return { ok: false as const, error: "Current password is wrong." };
-  if (next.length < MIN_PASSWORD) return { ok: false as const, error: `Use at least ${MIN_PASSWORD} characters.` };
-  if (next.length > 200) return { ok: false as const, error: "That password is too long." };
+  const problem = newPasswordProblem(next);
+  if (problem) return { ok: false as const, error: problem };
   if (next === current) return { ok: false as const, error: "The new password must be different." };
-  if (new Set(next).size < 6) return { ok: false as const, error: "Too repetitive. Mix more different characters." };
-  const salt = randomBytes(16).toString("hex");
-  const file: AuthFile = { v: 1, kid: keyId(), salt, hash: await hashPassword(next, salt), changedAt: new Date().toISOString() };
-  const where = await writeAuthFile(file);
-  return { ok: true as const, ...where };
+  return { ok: true as const, ...(await storePassword(next)) };
+}
+
+// ── Forgot password ─────────────────────────────────────────────────────────
+// ADMIN_RECOVERY_KEY is a long random key kept only in Vercel (and your password manager).
+// Whoever has it can set a new admin password from the sign-in screen without the old one,
+// so it is as sensitive as the password itself. It never leaves the server.
+
+export const MIN_RECOVERY_KEY = 24;
+
+/** Recovery needs a long ADMIN_RECOVERY_KEY, and ADMIN_SECRET to store the new password. */
+export const canRecover = () => canChangePassword() && (process.env.ADMIN_RECOVERY_KEY ?? "").trim().length >= MIN_RECOVERY_KEY;
+
+/** Sets a new password when the recovery key matches. On success also returns the username,
+ *  since someone who forgot the password may have forgotten that too. */
+export async function resetPassword(key: string, next: string) {
+  if (!canRecover()) throw new Error(`Password reset is off: set ADMIN_RECOVERY_KEY (${MIN_RECOVERY_KEY}+ random characters) and ADMIN_SECRET in Vercel, then redeploy.`);
+  const expected = (process.env.ADMIN_RECOVERY_KEY as string).trim();
+  if (!safeEqual(sign(`recovery:${key.trim()}`), sign(`recovery:${expected}`))) return { ok: false as const, error: "That recovery key is wrong." };
+  const problem = newPasswordProblem(next);
+  if (problem) return { ok: false as const, error: problem };
+  if (next.trim() === expected) return { ok: false as const, error: "Don't reuse the recovery key as your password." };
+  const where = await storePassword(next);
+  return { ok: true as const, ...where, user: process.env.ADMIN_USER?.trim() || null };
 }
 
 /** Ties sessions to the current password: changing it signs every other session out. */

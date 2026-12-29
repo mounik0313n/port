@@ -49,7 +49,7 @@ const HELP: Record<string, string> = {
 
 const REQUIRED_RESTORE = ["profile", "sections", "projects"];
 
-type Session = { admin: boolean; configured: boolean; needsUser?: boolean; weak?: boolean; canChangePassword?: boolean; publishing: string };
+type Session = { admin: boolean; configured: boolean; needsUser?: boolean; weak?: boolean; canChangePassword?: boolean; canRecover?: boolean; publishing: string };
 type Loaded = { session: Session; doc?: Doc; error?: string };
 
 async function fetchAll(): Promise<Loaded> {
@@ -206,7 +206,7 @@ export default function AdminPage() {
   }
 
   if (!session) return <Shell><Loader2 className="mx-auto mt-40 size-6 animate-spin" /></Shell>;
-  if (!session.admin) return <Login configured={session.configured} needsUser={!!session.needsUser} weak={!!session.weak} onDone={load} />;
+  if (!session.admin) return <Login configured={session.configured} needsUser={!!session.needsUser} weak={!!session.weak} canRecover={!!session.canRecover} onDone={load} />;
   if (!doc) return <Shell>{status.kind === "error" ? <p className="mt-40 text-center text-sm text-red-600">{status.msg}</p> : <Loader2 className="mx-auto mt-40 size-6 animate-spin" />}</Shell>;
 
   const github = session.publishing === "github";
@@ -384,7 +384,7 @@ function PasswordDialog({ canChange, github, onClose }: { canChange: boolean; gi
             <button disabled={!ready} className="mt-5 w-full rounded-xl bg-black py-3 text-sm font-medium text-white disabled:opacity-40">{busy ? "Saving…" : "Change password"}</button>
             <p className="mt-3 text-[11px] leading-relaxed text-black/45">
               {github ? "Saved to the repo as a salted hash locked with ADMIN_SECRET, never the password itself. " : "Saved to content/admin-auth.json as a salted hash. "}
-              Forgot it? Delete <code>content/admin-auth.json</code> in GitHub and the Vercel <code>ADMIN_PASSWORD</code> works again.
+              Forgot it? Use <b>Forgot password?</b> on the sign-in screen with your <code>ADMIN_RECOVERY_KEY</code>, or delete <code>content/admin-auth.json</code> in GitHub and the Vercel <code>ADMIN_PASSWORD</code> works again.
             </p>
           </>
         )}
@@ -397,7 +397,8 @@ function Shell({ children }: { children: React.ReactNode }) {
   return <div className="light-scope min-h-dvh bg-[#f4f4f2] text-[#111]">{children}</div>;
 }
 
-function Login({ configured, needsUser, weak, onDone }: { configured: boolean; needsUser: boolean; weak: boolean; onDone: () => void }) {
+function Login({ configured, needsUser, weak, canRecover, onDone }: { configured: boolean; needsUser: boolean; weak: boolean; canRecover: boolean; onDone: () => void }) {
+  const [forgot, setForgot] = useState(false);
   const [pw, setPw] = useState("");
   const [user, setUser] = useState("");
   const [show, setShow] = useState(false);
@@ -417,6 +418,7 @@ function Login({ configured, needsUser, weak, onDone }: { configured: boolean; n
       setBusy(false);
     }
   }
+  if (forgot) return <Recover canRecover={canRecover} onBack={() => setForgot(false)} onDone={onDone} />;
   return (
     <Shell>
       <div className="dot-grid grid min-h-dvh place-items-center p-4">
@@ -437,6 +439,82 @@ function Login({ configured, needsUser, weak, onDone }: { configured: boolean; n
           </div>
           {err && <p className="mt-2 text-sm text-red-600">{err}</p>}
           <button disabled={busy || !pw || (needsUser && !user)} className="mt-4 w-full rounded-xl bg-black py-3 text-sm font-medium text-white disabled:opacity-50">{busy ? "Signing in…" : "Sign in"}</button>
+          {configured && (
+            <button type="button" onClick={() => setForgot(true)} className="mt-3 w-full text-center text-xs font-medium text-black/55 underline-offset-2 hover:text-black hover:underline">Forgot password?</button>
+          )}
+        </form>
+      </div>
+    </Shell>
+  );
+}
+
+/** Forgot password: the recovery key from Vercel sets a new password and signs you in. */
+function Recover({ canRecover, onBack, onDone }: { canRecover: boolean; onBack: () => void; onDone: () => void }) {
+  const [key, setKey] = useState("");
+  const [next, setNext] = useState("");
+  const [confirmPw, setConfirmPw] = useState("");
+  const [show, setShow] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState("");
+  const [done, setDone] = useState<{ user: string | null } | null>(null);
+  const mismatch = confirmPw.length > 0 && confirmPw !== next;
+  const ready = canRecover && key.trim() && next.length >= 12 && next === confirmPw && !busy;
+
+  async function submit(e: React.FormEvent) {
+    e.preventDefault();
+    if (!ready) return;
+    setBusy(true);
+    setErr("");
+    const res = await fetch("/api/admin/recover", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ key, next }) }).catch(() => null);
+    const data = res ? await res.json().catch(() => ({})) : { error: "Network error. Try again." };
+    setBusy(false);
+    if (res?.ok) {
+      setKey(""); setNext(""); setConfirmPw("");
+      setDone({ user: data.user ?? null });
+    } else setErr(data.error || "Could not reset the password.");
+  }
+
+  const input = "w-full rounded-xl border border-black/10 bg-white px-4 py-3 text-sm outline-none focus:border-[var(--accent)]";
+  return (
+    <Shell>
+      <div className="dot-grid grid min-h-dvh place-items-center p-4">
+        <form onSubmit={submit} className="glass w-full max-w-sm p-7">
+          <p className="font-dot text-3xl font-black tracking-wider">RESET</p>
+          {done ? (
+            <>
+              <p className="mt-4 rounded-xl bg-emerald-50 p-3 text-sm text-emerald-800">
+                Password changed and you&apos;re signed in. Every other device was signed out.
+                {done.user && <> Your username is <b>{done.user}</b>.</>}
+              </p>
+              <button type="button" onClick={onDone} className="mt-4 w-full rounded-xl bg-black py-3 text-sm font-medium text-white">Open admin</button>
+            </>
+          ) : !canRecover ? (
+            <>
+              <p className="mt-1 text-sm text-black/55">Password reset isn&apos;t switched on yet.</p>
+              <div className="mt-4 space-y-2 rounded-xl bg-amber-100 p-3 text-sm text-amber-900">
+                <p>In Vercel → Settings → Environment Variables, add <code>ADMIN_RECOVERY_KEY</code> (24+ random characters, saved in your password manager) and redeploy. Then come back here.</p>
+                <p>Or set a new <code>ADMIN_PASSWORD</code> there and redeploy; if you ever changed the password in this admin, also delete <code>content/admin-auth.json</code> in GitHub.</p>
+              </div>
+            </>
+          ) : (
+            <>
+              <p className="mt-1 text-sm text-black/55">Enter your recovery key (<code>ADMIN_RECOVERY_KEY</code> in Vercel) and choose a new password.</p>
+              <input type={show ? "text" : "password"} value={key} onChange={(e) => setKey(e.target.value)} placeholder="Recovery key" aria-label="Recovery key" autoFocus autoComplete="off" autoCapitalize="none" spellCheck={false}
+                className={`mt-5 ${input}`} />
+              <input type={show ? "text" : "password"} value={next} onChange={(e) => setNext(e.target.value)} placeholder="New password (12+ characters)" aria-label="New password" autoComplete="new-password"
+                className={`mt-3 ${input}`} />
+              <input type={show ? "text" : "password"} value={confirmPw} onChange={(e) => setConfirmPw(e.target.value)} placeholder="Confirm new password" aria-label="Confirm new password" autoComplete="new-password"
+                className={`mt-3 ${input} ${mismatch ? "!border-red-400" : ""}`} />
+              {mismatch && <p className="mt-1 text-xs text-red-600">Passwords don&apos;t match.</p>}
+              {next.length > 0 && next.length < 12 && <p className="mt-1 text-xs text-black/50">Use at least 12 characters.</p>}
+              <label className="mt-3 flex items-center gap-2 text-xs text-black/60"><input type="checkbox" checked={show} onChange={(e) => setShow(e.target.checked)} /> Show</label>
+              {err && <p className="mt-2 text-sm text-red-600">{err}</p>}
+              <button disabled={!ready} className="mt-4 w-full rounded-xl bg-black py-3 text-sm font-medium text-white disabled:opacity-50">{busy ? "Saving…" : "Set new password"}</button>
+            </>
+          )}
+          {!done && (
+            <button type="button" onClick={onBack} className="mt-3 w-full text-center text-xs font-medium text-black/55 underline-offset-2 hover:text-black hover:underline">Back to sign in</button>
+          )}
         </form>
       </div>
     </Shell>
