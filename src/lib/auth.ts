@@ -139,9 +139,27 @@ async function pwPrint() {
   return sign(file ? `stored:${file.hash}` : `pw:${envPassword()}`).slice(0, 16);
 }
 
-export async function startSession() {
+// ── Sign in with GitHub ─────────────────────────────────────────────────────
+// A GitHub OAuth app (GITHUB_OAUTH_CLIENT_ID / GITHUB_OAUTH_CLIENT_SECRET in Vercel) proves who
+// you are; only the GitHub account with ADMIN_GITHUB_ID gets in. The numeric id is used, not the
+// username, because a username can be renamed and later taken by someone else.
+
+/** mounik0313n's GitHub account id. Override with ADMIN_GITHUB_ID. */
+const DEFAULT_GITHUB_ID = "112876521";
+export const allowedGithubId = () => (process.env.ADMIN_GITHUB_ID ?? "").trim() || DEFAULT_GITHUB_ID;
+
+export const githubReady = () =>
+  Boolean(process.env.GITHUB_OAUTH_CLIENT_ID?.trim() && process.env.GITHUB_OAUTH_CLIENT_SECRET?.trim() && (process.env.ADMIN_SECRET || process.env.ADMIN_PASSWORD));
+
+/** GitHub sessions are tied to the allowed account, so changing ADMIN_GITHUB_ID signs them out. */
+const githubPrint = () => sign(`github:${allowedGithubId()}`).slice(0, 16);
+
+export async function startSession(via: "password" | "github" = "password") {
   const expires = Math.floor(Date.now() / 1000) + WEEK;
-  const token = `${expires}.${sign(`session:${expires}:${await pwPrint()}`)}`;
+  const token =
+    via === "github"
+      ? `${expires}.gh.${sign(`session:gh:${expires}:${githubPrint()}`)}`
+      : `${expires}.${sign(`session:${expires}:${await pwPrint()}`)}`;
   (await cookies()).set(COOKIE, token, {
     httpOnly: true,
     secure: process.env.NODE_ENV === "production",
@@ -156,11 +174,17 @@ export async function endSession() {
 }
 
 export async function isAdmin() {
-  if (!(await isConfigured())) return false;
   const token = (await cookies()).get(COOKIE)?.value;
   if (!token) return false;
-  const [expires, mac] = token.split(".");
-  if (!expires || !mac || Number(expires) < Date.now() / 1000) return false;
+  const parts = token.split(".");
+  if (parts.length === 3 && parts[1] === "gh") {
+    const [expires, , mac] = parts;
+    if (!githubReady() || !expires || !mac || Number(expires) < Date.now() / 1000) return false;
+    return safeEqual(mac, sign(`session:gh:${expires}:${githubPrint()}`));
+  }
+  if (!(await isConfigured())) return false;
+  const [expires, mac] = parts;
+  if (parts.length !== 2 || !expires || !mac || Number(expires) < Date.now() / 1000) return false;
   try {
     return safeEqual(mac, sign(`session:${expires}:${await pwPrint()}`));
   } catch {

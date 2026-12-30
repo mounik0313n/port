@@ -58,7 +58,7 @@ const HELP: Record<string, string> = {
 
 const REQUIRED_RESTORE = ["profile", "sections", "projects"];
 
-type Session = { admin: boolean; configured: boolean; needsUser?: boolean; weak?: boolean; canChangePassword?: boolean; canRecover?: boolean; publishing: string };
+type Session = { admin: boolean; configured: boolean; needsUser?: boolean; weak?: boolean; canChangePassword?: boolean; canRecover?: boolean; github?: boolean; publishing: string };
 type Loaded = { session: Session; doc?: Doc; error?: string };
 
 async function fetchAll(): Promise<Loaded> {
@@ -215,7 +215,7 @@ export default function AdminPage() {
   }
 
   if (!session) return <Shell><Loader2 className="mx-auto mt-40 size-6 animate-spin" /></Shell>;
-  if (!session.admin) return <Login configured={session.configured} needsUser={!!session.needsUser} weak={!!session.weak} canRecover={!!session.canRecover} onDone={load} />;
+  if (!session.admin) return <Login configured={session.configured} needsUser={!!session.needsUser} weak={!!session.weak} canRecover={!!session.canRecover} github={!!session.github} onDone={load} />;
   if (!doc) return <Shell>{status.kind === "error" ? <p className="mt-40 text-center text-sm text-red-600">{status.msg}</p> : <Loader2 className="mx-auto mt-40 size-6 animate-spin" />}</Shell>;
 
   const github = session.publishing === "github";
@@ -415,8 +415,33 @@ function Shell({ children }: { children: React.ReactNode }) {
   return <div className="light-scope min-h-dvh bg-[#f4f4f2] text-[#111]">{children}</div>;
 }
 
-function Login({ configured, needsUser, weak, canRecover, onDone }: { configured: boolean; needsUser: boolean; weak: boolean; canRecover: boolean; onDone: () => void }) {
+const GH_ERRORS: Record<string, string> = {
+  denied: "GitHub sign-in was cancelled.",
+  expired: "That sign-in link expired. Try again.",
+  notallowed: "That GitHub account isn't allowed here. Sign in to GitHub as mounik0313n, then try again.",
+  failed: "GitHub sign-in didn't work. Try again.",
+  off: "Sign in with GitHub isn't set up yet.",
+};
+
+function GithubMark() {
+  return (
+    <svg viewBox="0 0 16 16" aria-hidden="true" className="size-4 fill-current">
+      <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z" />
+    </svg>
+  );
+}
+
+function Login({ configured, needsUser, weak, canRecover, github, onDone }: { configured: boolean; needsUser: boolean; weak: boolean; canRecover: boolean; github: boolean; onDone: () => void }) {
   const [forgot, setForgot] = useState(false);
+  const [usePassword, setUsePassword] = useState(!github);
+  const [ghError, setGhError] = useState("");
+  useEffect(() => {
+    // ?gh=… comes back from the GitHub sign-in when it didn't work; show it once, then tidy the URL.
+    const code = new URLSearchParams(window.location.search).get("gh");
+    if (!code) return;
+    setGhError(GH_ERRORS[code] || GH_ERRORS.failed); // eslint-disable-line react-hooks/set-state-in-effect
+    window.history.replaceState(null, "", window.location.pathname);
+  }, []);
   const [pw, setPw] = useState("");
   const [user, setUser] = useState("");
   const [show, setShow] = useState(false);
@@ -443,6 +468,19 @@ function Login({ configured, needsUser, weak, canRecover, onDone }: { configured
         <form onSubmit={submit} className="glass w-full max-w-sm p-7">
           <p className="font-dot text-3xl font-black tracking-wider">ADMIN</p>
           <p className="mt-1 text-sm text-black/55">Sign in to edit your portfolio.</p>
+          {github && (
+            <>
+              <a href="/api/admin/github" className="mt-5 flex w-full items-center justify-center gap-2 rounded-xl bg-black py-3 text-sm font-medium text-white hover:bg-black/85">
+                <GithubMark /> Sign in with GitHub
+              </a>
+              {ghError && <p role="alert" className="mt-2 text-sm text-red-600">{ghError}</p>}
+              {!usePassword && (
+                <button type="button" onClick={() => setUsePassword(true)} className="mt-3 w-full text-center text-xs font-medium text-black/55 underline-offset-2 hover:text-black hover:underline">Use password instead</button>
+              )}
+            </>
+          )}
+          {usePassword && (<>
+          {github && <p className="mt-5 text-center text-xs text-black/40">or with your password</p>}
           {!configured && <p className="mt-4 rounded-xl bg-amber-100 p-3 text-sm text-amber-900">Admin isn&apos;t set up yet. In Vercel, add <code>ADMIN_PASSWORD</code> (12+ characters) and <code>ADMIN_SECRET</code>, then redeploy.</p>}
           {configured && weak && <p className="mt-4 rounded-xl bg-amber-100 p-3 text-sm text-amber-900">Your <code>ADMIN_PASSWORD</code> is under 12 characters, so sign-in is blocked. Set a longer one in Vercel and redeploy.</p>}
           {needsUser && (
@@ -460,6 +498,7 @@ function Login({ configured, needsUser, weak, canRecover, onDone }: { configured
           {configured && (
             <button type="button" onClick={() => setForgot(true)} className="mt-3 w-full text-center text-xs font-medium text-black/55 underline-offset-2 hover:text-black hover:underline">Forgot password?</button>
           )}
+          </>)}
         </form>
       </div>
     </Shell>
