@@ -3,6 +3,7 @@ import { content as c } from "@/lib/content";
 import { shareImages } from "@/lib/seo";
 import KitShell from "@/components/kit/KitShell";
 import Prose from "@/components/writing/Prose";
+import { PAGE_DATES, longDate } from "@/lib/pageDates";
 
 const title = "Disclaimer";
 const description = "What the free Student Kit tools and guides can and cannot promise: CGPA and attendance results are estimates, the similarity checker is not an official plagiarism check, and more.";
@@ -14,7 +15,7 @@ export const metadata: Metadata = {
   openGraph: { type: "website", url: "/disclaimer", title, description, images: shareImages(c) },
 };
 
-const UPDATED = "30 December 2026";
+const UPDATED = longDate(PAGE_DATES.disclaimer);
 
 const body = `## The short version
 

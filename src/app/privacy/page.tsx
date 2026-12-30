@@ -3,6 +3,7 @@ import { content as c } from "@/lib/content";
 import { shareImages } from "@/lib/seo";
 import KitShell from "@/components/kit/KitShell";
 import Prose from "@/components/writing/Prose";
+import { PAGE_DATES, longDate } from "@/lib/pageDates";
 
 const title = "Privacy";
 const description = "What this site and its free Student Kit tools collect (almost nothing), where your data stays, and which outside services are used.";
@@ -14,7 +15,7 @@ export const metadata: Metadata = {
   openGraph: { type: "website", url: "/privacy", title, description, images: shareImages(c) },
 };
 
-const UPDATED = "30 December 2026";
+const UPDATED = longDate(PAGE_DATES.privacy);
 
 const body = `## The short version
 
