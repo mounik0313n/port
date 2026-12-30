@@ -1223,6 +1223,26 @@
     {
       "q": "What awards has Mounik won?",
       "a": "Gold in Robo Race, silver in Robo Hockey and bronze in Drone Soccer at the TECHNOXIAN'25 World Robotics Championship, 2nd in RoboSoccer at ESYA'25 (IIIT Delhi), a Certificate of Appreciation from the Indian Army's 11 Corps Zone, and recognition at LPU's Achievers' Meet two years running."
+    },
+    {
+      "q": "What products has Mounik Prasad Javvaji built?",
+      "a": "Three you can use today: the free Student Kit (résumé builder, ATS keyword check, CGPA and attendance calculators, cover letter builder and study timer), Saathi (a private, on-device life companion for Android and Windows) and the Alumnx Career Assistant, a live AI agent that answers from a knowledge base and matches résumés to jobs."
+    },
+    {
+      "q": "What is the Student Kit?",
+      "a": "A set of eleven free browser tools for students at mounikprasadjavvaji.vercel.app/student-kit: résumé builder, ATS keyword checker, CGPA and attendance calculators with university presets, cover letter builder, study timer, roadmap maker, PDF merger, flowchart maker, similarity checker and citation generator. No sign-up or ads, and data stays in the browser."
+    },
+    {
+      "q": "What can Mounik build for my team?",
+      "a": "Knowledge assistants that answer from your documents with citations, plain-English agents that query your data with read-only SQL, telemetry and operations dashboards, and AI tools for education. Each has a public project or case study behind it."
+    },
+    {
+      "q": "Is Mounik open to book chapter and research paper collaborations?",
+      "a": "Yes. Mounik has published chapters with Springer Nature (Studies in Big Data) and CRC Press and is open to co-authoring book chapters, review papers and research papers in AI, data and IoT, and to mentoring capstone projects. Reach out through the contact form."
+    },
+    {
+      "q": "Does Mounik write papers or projects for students?",
+      "a": "No. He mentors, reviews, edits and co-authors with real contribution and shared credit, but does not ghostwrite papers, theses or projects for someone else to submit. That is academic misconduct and usually fails at the viva or similarity check anyway."
     }
   ],
   "github": {
@@ -1247,6 +1267,7 @@
     "suggestions": [
       "Experience",
       "Top projects",
+      "Student Kit",
       "Skills",
       "Publications",
       "Download CV",
@@ -1527,6 +1548,68 @@
       },
       {
         "keywords": [
+          "student kit",
+          "student",
+          "students",
+          "tools",
+          "resume builder",
+          "cgpa",
+          "attendance",
+          "cover letter",
+          "ats",
+          "pdf",
+          "merge",
+          "flowchart",
+          "citation",
+          "roadmap",
+          "guide",
+          "guides"
+        ],
+        "answer": "The Student Kit has eleven free tools: résumé builder, ATS check, CGPA and attendance (with university presets), cover letter, study timer, roadmap maker, PDF merger, flowchart maker, similarity checker and citation generator. No sign-up; your data stays in your browser.",
+        "link": {
+          "label": "Open the Student Kit",
+          "url": "/student-kit"
+        }
+      },
+      {
+        "keywords": [
+          "product",
+          "products",
+          "saathi",
+          "app",
+          "solution",
+          "solutions",
+          "services",
+          "hire"
+        ],
+        "answer": "Products: the Student Kit, Saathi (a private life companion for Android and Windows) and the Alumnx Career Assistant. For teams I build knowledge assistants, ask-your-data agents, telemetry dashboards and education tools.",
+        "link": {
+          "label": "See products & solutions",
+          "url": "/products"
+        }
+      },
+      {
+        "keywords": [
+          "research",
+          "paper",
+          "papers",
+          "book chapter",
+          "chapter",
+          "review paper",
+          "capstone",
+          "co-author",
+          "plagiarism",
+          "publish",
+          "collaboration"
+        ],
+        "answer": "Yes, I'm open to co-authoring book chapters, review and research papers, and to mentoring capstone projects (with real contribution, not ghostwriting). The free guides and similarity checker help you start.",
+        "link": {
+          "label": "Research paper guide",
+          "url": "/guides/research-paper-guide"
+        }
+      },
+      {
+        "keywords": [
           "thanks",
           "thank",
           "great",
@@ -1552,6 +1635,13 @@
       "visible": true,
       "title": "Selected work.",
       "intro": ""
+    },
+    {
+      "id": "products",
+      "label": "Products",
+      "visible": true,
+      "title": "Products & solutions.",
+      "intro": "Things people can use today, and the kinds of systems I build for teams."
     },
     {
       "id": "skills",
@@ -1962,5 +2052,194 @@
   "brand": {
     "activeKit": "Ember Studio",
     "defaultMode": "system"
+  },
+  "products": [
+    {
+      "name": "Student Kit",
+      "tagline": "Eleven free tools for placements, semesters and research: résumé, ATS check, CGPA and attendance by university, roadmaps, PDFs, flowcharts, citations and originality checks.",
+      "category": "Tools",
+      "status": "Live",
+      "platforms": "Any browser",
+      "price": "Free",
+      "description": "No sign-up, no ads, no watermark. Everything runs in your browser and stays on your device; the résumé prints as a classic one-column PDF that ATS parsers read. Free guides cover final-year projects, research papers, book chapters and AI agents.",
+      "features": [
+        "Classic LaTeX-style résumé builder with PDF export",
+        "CGPA and attendance with university presets and sources",
+        "Week-by-week roadmap maker for 10 career tracks",
+        "PDF merger, flowchart maker and citation generator",
+        "Similarity checker against your own sources",
+        "Guides: capstone, research paper, book chapter, AI agents"
+      ],
+      "stack": [
+        "Next.js",
+        "TypeScript",
+        "Runs in your browser"
+      ],
+      "link": "/student-kit",
+      "linkLabel": "Open the kit",
+      "github": "",
+      "featured": true
+    },
+    {
+      "name": "Saathi",
+      "tagline": "A private life companion for phone and laptop.",
+      "category": "App",
+      "status": "Early access",
+      "platforms": "Android · Windows",
+      "price": "Free",
+      "description": "Plans your day, keeps reminders, tracks sleep, habits, goals and skills, and reviews each day overnight, entirely on your own devices. No accounts, no cloud, no tracking; the phone and laptop sync directly, end-to-end encrypted.",
+      "features": [
+        "Capture in under a second: widget, share sheet, voice",
+        "Day planner that explains every move",
+        "Reminders that survive reboots and timezone changes",
+        "Overnight review that drafts tomorrow",
+        "English, Telugu and Hindi"
+      ],
+      "stack": [
+        "Kotlin",
+        "Android",
+        "On-device AI",
+        "Encrypted sync"
+      ],
+      "link": "https://github.com/mounik0313n/lifeos/releases/latest",
+      "linkLabel": "Download",
+      "github": "",
+      "featured": true
+    },
+    {
+      "name": "Alumnx Career Assistant",
+      "tagline": "Knowledge-base answers and résumé-to-jobs matching in one chat.",
+      "category": "AI assistant",
+      "status": "Live demo",
+      "platforms": "Web",
+      "price": "",
+      "description": "Built for the Alumnx AI Labs FDE Talent Hunt. One Gemini agent with four tools answers from the knowledge base with citations, matches a pasted résumé to open jobs over MCP, and gives admins a dashboard of cost, quality and feedback.",
+      "features": [
+        "One agent, four tools, up to four calls a turn",
+        "Hybrid pgvector and full-text retrieval",
+        "About $0.001 per knowledge-base answer, measured",
+        "Guardrails: PII redaction and prompt-leak checks",
+        "Admin analytics: usage, quality, feedback vs AI sentiment"
+      ],
+      "stack": [
+        "Next.js",
+        "Gemini",
+        "MCP",
+        "Postgres + pgvector",
+        "Vercel"
+      ],
+      "link": "https://alumnx-fde-agent.vercel.app",
+      "linkLabel": "Try the demo",
+      "github": "https://github.com/mounik0313n/alumnx-fde-agent",
+      "featured": true
+    }
+  ],
+  "solutions": [
+    {
+      "title": "Knowledge assistants with citations",
+      "forWho": "Teams with policies, manuals or course material nobody can search.",
+      "outcome": "Answers grounded in your documents, with sources, guardrails and a measured cost per answer.",
+      "deliverables": [
+        "Hybrid retrieval tuned on your data",
+        "Cited answers, and \"I don't know\" when unsure",
+        "Eval set and cost report before launch"
+      ],
+      "proof": [
+        {
+          "label": "Grounded Docs Q&A",
+          "url": "https://github.com/mounik0313n/grounded-docs-qa"
+        },
+        {
+          "label": "Alumnx assistant",
+          "url": "https://alumnx-fde-agent.vercel.app"
+        }
+      ]
+    },
+    {
+      "title": "Ask-your-data agents",
+      "forWho": "Business and ops teams who wait on an analyst for every number.",
+      "outcome": "Plain-English questions become read-only SQL, with guardrails and PII masking.",
+      "deliverables": [
+        "Read-only SQL over your warehouse",
+        "Query guardrails and PII masking",
+        "Answers with the query shown"
+      ],
+      "proof": [
+        {
+          "label": "SQL Insights Agent",
+          "url": "https://github.com/mounik0313n/sql-insights-agent"
+        }
+      ]
+    },
+    {
+      "title": "Telemetry and operations dashboards",
+      "forWho": "Drone, hardware and IoT teams flying blind between tests.",
+      "outcome": "Ingest, anomaly flags and dashboards that people check every day.",
+      "deliverables": [
+        "Ingest pipeline from logs or sensors",
+        "Anomaly detection scored against labels",
+        "Live dashboard"
+      ],
+      "proof": [
+        {
+          "label": "Indian Army VTOL case study",
+          "url": "/case-studies/defence-vtol-telemetry"
+        },
+        {
+          "label": "Flight Telemetry Monitor",
+          "url": "https://github.com/mounik0313n/flight-telemetry-monitor"
+        }
+      ]
+    },
+    {
+      "title": "AI tools for education",
+      "forWho": "Colleges, ed-tech teams and trainers.",
+      "outcome": "Assessments, study tools and assistants that save teachers time and help students.",
+      "deliverables": [
+        "LLM question and assessment generation",
+        "Student-facing tools",
+        "Usage and quality tracking"
+      ],
+      "proof": [
+        {
+          "label": "LLM assessment generator",
+          "url": "/case-studies/llm-assessment-generator"
+        },
+        {
+          "label": "Student Kit",
+          "url": "/student-kit"
+        }
+      ]
+    },
+    {
+      "title": "Research and writing collaboration",
+      "forWho": "Students, researchers and faculty working on papers, book chapters or capstones.",
+      "outcome": "Open to co-authoring book chapters and review or research papers, and to mentoring capstone projects, with real contribution and honest credit.",
+      "deliverables": [
+        "Co-authoring book chapters, review and research papers",
+        "Capstone and final-year project mentoring",
+        "Similarity review and rewriting guidance before submission",
+        "Editing: structure, figures, references and journal fit"
+      ],
+      "proof": [
+        {
+          "label": "Springer Nature chapter",
+          "url": "https://www.linkedin.com/feed/update/urn:li:activity:7429719212430057473/"
+        },
+        {
+          "label": "CRC Press chapter",
+          "url": "https://www.linkedin.com/feed/update/urn:li:activity:7438199710978383872/"
+        },
+        {
+          "label": "Research paper guide",
+          "url": "/guides/research-paper-guide"
+        }
+      ]
+    }
+  ],
+  "studentKit": {
+    "enabled": true,
+    "title": "Free Student Kit",
+    "intro": "Lightweight tools for placements and semesters: build an ATS-friendly résumé, check it against a job description, work out your CGPA and attendance, write a cover letter and study in focused blocks. No sign-up, no ads, and nothing leaves your browser."
   }
 }

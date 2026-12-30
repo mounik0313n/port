@@ -6,7 +6,9 @@ My personal site, built so I can run it like a small product: every word, projec
 
 ## What it does
 
-- **Content-driven site.** All content lives in [`content/site.json`](content/site.json), typed by [`src/lib/types.ts`](src/lib/types.ts). Pages: home, case studies, blog posts, an ATS-friendly résumé (`/resume`) and an FAQ (`/faq`).
+- **Content-driven site.** All content lives in [`content/site.json`](content/site.json), typed by [`src/lib/types.ts`](src/lib/types.ts). Pages: home, case studies, blog posts, an ATS-friendly résumé (`/resume`), an FAQ (`/faq`), products (`/products`) and the Student Kit (`/student-kit`).
+- **Products & solutions (`/products`).** Product cards (Student Kit, Saathi, Alumnx Career Assistant) and the systems I build for teams, each with proof links; `SoftwareApplication` and `Service` structured data.
+- **Student Kit (`/student-kit`).** Six free tools that run entirely in the browser (no sign-up, nothing uploaded, saved in `localStorage`): ATS résumé builder with PDF export, ATS keyword checker, SGPA/CGPA calculator, attendance calculator, cover letter builder and a Pomodoro study timer. Each tool page has `WebApplication`, `HowTo` and `FAQPage` data and its own share image; the registry is [`src/lib/studentKit.ts`](src/lib/studentKit.ts).
 - **Admin panel (`/admin`).** A generic field editor over the JSON. When `GITHUB_TOKEN` is set, saves and uploads are committed to this repo through the GitHub Contents API, and Vercel redeploys; without it, they write to local disk.
 - **Auth.** HMAC-signed session cookie; optional username; the admin password can be changed in the panel and is stored as scrypt + HMAC (peppered with `ADMIN_SECRET`, because this repo is public). Forgot password? works with a recovery key kept only in Vercel (`ADMIN_RECOVERY_KEY`). Login, password changes and resets are rate limited.
 - **Search and AI discoverability.** Per-page titles, descriptions and canonicals, JSON-LD (`Person`, `ProfilePage`, `Article`, `BlogPosting`, `FAQPage`, breadcrumbs), sitemap, robots rules that allow AI crawlers, `llms.txt` and `llms-full.txt`, generated Open Graph images.

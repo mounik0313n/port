@@ -1,4 +1,5 @@
 import type { SiteContent } from "./types";
+import { productNodes } from "./kitSchema";
 import {
   BUILD_TIME,
   DEFAULT_LANGUAGES,
@@ -123,6 +124,8 @@ export function buildJsonLd(c: SiteContent) {
       ...c.spotlights.map((s) => s.title),
     ]),
     sameAs: sameAs(c),
+    owns: productNodes(c).products.map((p) => ({ "@id": p["@id"] })),
+    makesOffer: productNodes(c).services.map((s) => ({ "@type": "Offer", itemOffered: { "@id": s["@id"] } })),
   };
 
   const portraitNode = portrait
@@ -269,6 +272,8 @@ export function buildJsonLd(c: SiteContent) {
     },
     ...publications,
     projects,
+    ...productNodes(c).products,
+    ...productNodes(c).services,
     writing,
     showFaq
       ? {

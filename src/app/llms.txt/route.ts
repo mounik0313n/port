@@ -1,4 +1,6 @@
 import { content as c } from "@/lib/content";
+import { KIT_TOOLS } from "@/lib/studentKit";
+import { GUIDES } from "@/lib/guides";
 import { abs, blogPosts, caseStudies, siteUrl } from "@/lib/seo";
 
 // Concise profile for AI assistants and answer engines (llmstxt.org convention:
@@ -52,6 +54,16 @@ export function GET() {
     ...c.projects
       .filter((p) => p.featured)
       .map((p) => link(p.title, p.demo || p.github || undefined, p.summary)),
+    ...((c.products ?? []).length
+      ? ["", "## Products", ...(c.products ?? []).map((p) => link(p.name, abs(c, p.link), `${p.tagline} (${[p.status, p.platforms, p.price].filter(Boolean).join(", ")})`))]
+      : []),
+    ...((c.solutions ?? []).length
+      ? ["", "## Solutions for teams", link("Products & solutions", `${base}/products`, (c.solutions ?? []).map((s) => s.title).join("; "))]
+      : []),
+    ...(c.studentKit?.enabled !== false
+      ? ["", "## Student Kit (free, no sign-up, runs in the browser)", link("Student Kit", `${base}/student-kit`, "all tools"), ...KIT_TOOLS.map((t) => link(t.name, `${base}/student-kit/${t.slug}`, t.short))]
+      : []),
+    ...(GUIDES.length ? ["", "## Guides", ...GUIDES.map((g) => link(g.title, `${base}/guides/${g.slug}`, g.summary))] : []),
     ...(cases.length ? ["", "## Case studies", ...cases.map((x) => link(x.title, x.url, x.summary))] : []),
     ...(posts.length ? ["", "## Blog", ...posts.map((x) => link(x.title, x.url, x.summary))] : []),
     "",

@@ -1,4 +1,6 @@
 import { content as c } from "@/lib/content";
+import { KIT_TOOLS } from "@/lib/studentKit";
+import { GUIDES } from "@/lib/guides";
 import { DEFAULT_LANGUAGES, abs, blogPosts, caseStudies, plainText, sameAs, siteUrl } from "@/lib/seo";
 
 // Complete plain-text profile for AI assistants and answer engines. Everything
@@ -68,6 +70,56 @@ export function GET() {
       opt("Demo / write-up", p.demo),
       "",
     ]),
+    ...((c.products ?? []).length
+      ? [
+          "## Products",
+          ...(c.products ?? []).flatMap((p) => [
+            `### ${p.name}`,
+            p.tagline,
+            p.description,
+            [p.category, p.status, p.platforms, p.price].filter(Boolean).join(" · "),
+            ...p.features.map((f) => `- ${f}`),
+            p.stack.length ? `Stack: ${p.stack.join(", ")}` : null,
+            opt("Link", abs(c, p.link)),
+            opt("Code", p.github),
+            "",
+          ]),
+        ]
+      : []),
+    ...((c.solutions ?? []).length
+      ? [
+          "## Solutions for teams",
+          ...(c.solutions ?? []).flatMap((s) => [
+            `### ${s.title}`,
+            `For: ${s.forWho}`,
+            s.outcome,
+            ...s.deliverables.map((d) => `- ${d}`),
+            `Proof: ${s.proof.map((l) => `${l.label} (${abs(c, l.url)})`).join("; ")}`,
+            "",
+          ]),
+        ]
+      : []),
+    ...(c.studentKit?.enabled !== false
+      ? [
+          "## Student Kit (free tools)",
+          `${base}/student-kit`,
+          c.studentKit?.intro,
+          "",
+          ...KIT_TOOLS.flatMap((t) => [
+            `### ${t.name}`,
+            `${base}/student-kit/${t.slug}`,
+            t.lead,
+            ...t.faq.flatMap((f) => [`Q: ${f.q}`, `A: ${f.a}`]),
+            "",
+          ]),
+        ]
+      : []),
+    ...(GUIDES.length
+      ? [
+          "## Guides",
+          ...GUIDES.flatMap((g) => [`### ${g.title}`, `${base}/guides/${g.slug} (updated ${g.updated})`, g.summary, ...g.faq.flatMap((f) => [`Q: ${f.q}`, `A: ${f.a}`]), ""]),
+        ]
+      : []),
     ...(cases.length
       ? [
           "## Case studies",

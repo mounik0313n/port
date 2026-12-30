@@ -27,6 +27,28 @@ export type BlogPost = {
   published: boolean; seoTitle: string; seoDescription: string;
 };
 
+/** Something people can use today: an app, a live assistant or a free tool. */
+export type Product = {
+  name: string;
+  tagline: string;
+  /** App, Assistant, Tools… shown as a chip. */
+  category: string;
+  /** Live, Live demo, Early access, Beta… */
+  status: string;
+  platforms: string;
+  price: string;
+  description: string;
+  features: string[];
+  stack: string[];
+  link: string;
+  linkLabel: string;
+  github: string;
+  featured: boolean;
+};
+
+/** A kind of system I build for teams, with links that prove it. */
+export type Solution = { title: string; forWho: string; outcome: string; deliverables: string[]; proof: Link[] };
+
 export type SiteContent = {
   meta: {
     title: string;
@@ -108,6 +130,10 @@ export type SiteContent = {
   achievements: { title: string; event: string; date: string; image: string; medal?: string; link?: string }[];
   leadership: { title: string; role: string; date: string; description: string; image: string; link?: string }[];
   collaborations: { name: string; role: string; logo: string; website: string; description: string }[];
+  products?: Product[];
+  solutions?: Solution[];
+  /** Free browser tools at /student-kit. The tools themselves live in src/lib/studentKit.ts. */
+  studentKit?: { enabled: boolean; title: string; intro: string };
   caseStudies?: CaseStudy[];
   blog?: BlogPost[];
   posts: { title: string; excerpt: string; date: string; url: string; image: string; kind: string }[];

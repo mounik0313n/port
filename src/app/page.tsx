@@ -12,6 +12,7 @@ import Contact from "@/components/site/Contact";
 import Chatbot from "@/components/site/Chatbot";
 import Footer from "@/components/site/Footer";
 import Marquee from "@/components/site/Marquee";
+import ProductsSection from "@/components/site/ProductsSection";
 import { Blog, CaseStudies } from "@/components/site/Writing";
 import { About, Collaborations, Experience, Faq, MomentsSection, GitHubRepos, Highlights, Posts, Research, Skills } from "@/components/site/Sections";
 
@@ -43,6 +44,7 @@ export default async function Home() {
             <Projects projects={c.projects} />
           </Section>
         );
+      case "products": return <ProductsSection key={id} c={c} index={index} />;
       case "research": return <Research key={id} c={c} index={index} />;
       case "skills": return <Skills key={id} c={c} index={index} />;
       case "highlights": return <Highlights key={id} c={c} index={index} />;

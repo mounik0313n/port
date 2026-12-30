@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
+import Link from "next/link";
 import { Download } from "lucide-react";
 import type { SiteContent } from "@/lib/types";
 import Logo from "./Logo";
@@ -40,6 +41,9 @@ export default function TopBar({ c }: { c: SiteContent }) {
                 {current === l.id && <motion.span layoutId="nav-dot" className="absolute inset-x-3 -bottom-px h-0.5 rounded-full bg-accent" />}
               </a>
             ))}
+            {c.studentKit?.enabled !== false && (
+              <Link href="/student-kit" className="shrink-0 rounded-full px-3 py-1.5 text-sm text-ink/70 transition hover:bg-[var(--bg)] hover:text-ink">Student Kit</Link>
+            )}
             <ThemeToggle className="ml-1 !size-8" />
             <a href={c.profile.cv} download className="ml-1 flex shrink-0 items-center gap-1.5 rounded-full bg-accent px-3 py-1.5 text-sm font-medium text-on-accent"><Download className="size-3.5" /> CV</a>
           </nav>

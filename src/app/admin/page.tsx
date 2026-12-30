@@ -11,6 +11,7 @@ type Status = { kind: "idle" | "saving" | "ok" | "error" | "info"; msg?: string;
 const GROUPS: { title: string; keys: [string, string][] }[] = [
   { title: "Hero & banners", keys: [["profile", "Profile & hero"], ["hero", "Hero switches"], ["announcement", "Announcement banner"], ["marquee", "Moving banner"], ["stats", "Hero stats"], ["brand", "Brand kit (live)"], ["themes", "Brand kits"]] },
   { title: "Story", keys: [["about", "About"], ["experience", "Experience"], ["education", "Education"], ["projects", "Projects"]] },
+  { title: "Products", keys: [["products", "Products"], ["solutions", "Solutions"], ["studentKit", "Student Kit"]] },
   { title: "Proof", keys: [["publications", "Publications"], ["certifications", "Certifications"], ["skills", "How I work"], ["techStack", "Tech stack (layers)"], ["spotlights", "Spotlight stories"], ["gallery", "Photo banner"], ["achievements", "Achievements"], ["leadership", "Leadership & events"], ["showLeadership", "Show leadership carousel"], ["collaborations", "Collaborations"]] },
   { title: "Writing", keys: [["caseStudies", "Case studies"], ["blog", "Blog posts"]] },
   { title: "Feeds", keys: [["posts", "LinkedIn posts"], ["github", "GitHub feed"]] },
@@ -27,6 +28,9 @@ const HELP: Record<string, string> = {
   brand: "activeKit is the brand kit visitors see (pick \"rotate\" for a different kit each visit). defaultMode: system follows the visitor's device; dark or light forces it until they use the toggle.",
   themes: "Each brand kit is a font plus flat colours for dark and light mode: background, surface (cards), ink (text), accent and the text colour on accent buttons. accentLight / onAccentLight are used in light mode, for bright accents like lime or gold that need a darker shade on a light page. Rename a kit and pick it again under Brand kit.",
   projects: "Featured projects show first. Leave Image empty to get a generated cover. Each card reads as a story: hook (one punchy line), then problem → built → result. Leave them empty to show the summary instead.",
+  products: "Cards in Products & solutions and on /products. Link can be a page on this site (/student-kit) or a full URL; leave GitHub empty to hide the Code button. Untick featured to keep a product off the home page (it still shows on /products).",
+  solutions: "What you build for teams. Each has who it is for, the outcome, deliverables (shown on /products) and proof links to projects or case studies.",
+  studentKit: "The free tools at /student-kit. Title and intro show on the hub page; untick Enabled to hide the kit, its pages and its links. The tools themselves are code (src/lib/studentKit.ts).",
   posts: "Paste LinkedIn post links with a title, excerpt and photo. Every post photo (plus Spotlight and Gallery photos) plays in the Moments slideshow.",
   chatbot: "The assistant answers with the rule whose keywords best match the question.",
   sections: "Reorder with the arrows; turn sections on or off with Visible.",
