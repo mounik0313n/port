@@ -1,4 +1,5 @@
 "use client";
+import { track } from "@/components/site/Analytics";
 import { useEffect, useMemo, useState } from "react";
 import { Check, Pencil, Plus, Printer, RotateCcw, Trash2 } from "lucide-react";
 import { useLocal } from "@/components/kit/useLocal";
@@ -78,7 +79,7 @@ export default function RoadmapMaker() {
     patch({ modules: [...mods, m], edited: true });
     setEditing(m.id);
   };
-  const printIt = () => window.print();
+  const printIt = () => { track("roadmap:print"); window.print(); };
 
   const tpl = TEMPLATES.find((x) => x.id === s.templateId);
 
@@ -175,7 +176,7 @@ export default function RoadmapMaker() {
       </ol>
 
       <div id="roadmap-sheet" aria-hidden>
-        <h1 style={{ fontSize: "18pt", margin: "0 0 4pt" }}>{tpl?.name ?? "My"} roadmap</h1>
+        <p role="heading" aria-level={2} style={{ fontSize: "18pt", fontWeight: 700, margin: "0 0 4pt" }}>{tpl?.name ?? "My"} roadmap</p>
         <p style={{ margin: "0 0 10pt" }}>{s.level} · {s.hours} h/week · {total} h · {weeks.length} weeks from {fmt(startDate)}</p>
         {weeks.map((w) => (
           <div key={w.n} style={{ breakInside: "avoid", borderTop: "1px solid #999", padding: "5pt 0" }}>

@@ -3,6 +3,7 @@ import { Geist, Geist_Mono, Doto, Inter, Urbanist, Space_Grotesk, Poppins } from
 import { content } from "@/lib/content";
 import { abs, keywords, langTag, locale, nameParts, siteUrl, themeColor, twitterHandle } from "@/lib/seo";
 import "./globals.css";
+import Analytics from "@/components/site/Analytics";
 
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
@@ -123,6 +124,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <a href="#experience" className="skip-link">Skip to content</a>
         <div className="scroll-progress" aria-hidden />
         {children}
+        <Analytics />
       </body>
     </html>
   );

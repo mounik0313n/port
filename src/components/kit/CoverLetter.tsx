@@ -1,4 +1,5 @@
 "use client";
+import { track } from "@/components/site/Analytics";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Check, Copy, Download, FileText, RotateCcw } from "lucide-react";
 import { useLocal, readLocal } from "@/components/kit/useLocal";
@@ -96,6 +97,7 @@ export default function CoverLetter() {
     } catch { /* clipboard blocked */ }
   };
   const download = () => {
+    track("cover:download");
     const url = URL.createObjectURL(new Blob([text], { type: "text/plain;charset=utf-8" }));
     const a = document.createElement("a");
     a.href = url;
@@ -173,7 +175,7 @@ export default function CoverLetter() {
             {copied ? <Check className="size-4" /> : <Copy className="size-4" />} {copied ? "Copied" : "Copy"}
           </button>
           <button type="button" onClick={download} className={smallBtn}><Download className="size-3.5" /> Download .txt</button>
-          <button type="button" onClick={() => window.print()} className={smallBtn}><FileText className="size-3.5" /> Save as PDF</button>
+          <button type="button" onClick={() => { track("cover:pdf"); window.print(); }} className={smallBtn}><FileText className="size-3.5" /> Save as PDF</button>
           {c.custom !== null && (
             <button type="button" onClick={() => set({ ...c, custom: null })} className={smallBtn}><RotateCcw className="size-3.5" /> Reset to generated</button>
           )}

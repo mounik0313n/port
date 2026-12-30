@@ -1,4 +1,5 @@
 "use client";
+import { track } from "@/components/site/Analytics";
 import { useEffect, useRef, useState } from "react";
 import { ArrowDown, ArrowUp, Download, FilePlus2, GripVertical, Loader2, RotateCw, Scissors, Trash2, Layers } from "lucide-react";
 import { field, labelCls, panel, smallBtn } from "@/components/kit/ui";
@@ -100,6 +101,7 @@ export default function PdfMerger() {
       a.href = url;
       a.download = `${(name.trim() || (mode === "split" ? "extracted" : "merged")).replace(/\.pdf$/i, "")}.pdf`;
       a.click();
+      track("pdf:merge");
       setMsg(`Done: ${out.getPageCount()} pages, ${fmtSize(bytes.length)}. Check your downloads.`);
     } catch (e) {
       setMsg(`Something went wrong: ${(e as Error)?.message || e}`);

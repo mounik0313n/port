@@ -114,6 +114,10 @@ export function GET() {
           ]),
         ]
       : []),
+    "## Accuracy and disclaimer",
+    `${base}/disclaimer`,
+    "The Student Kit tools are free and independent, not affiliated with any university, UGC, AICTE or CBSE. CGPA, SGPA, percentage and attendance results are estimates: rules differ by university and regulation year, and the student's official grade card, regulations or exam cell is the final authority. The similarity checker only compares pasted texts and is not an official plagiarism check (not Turnitin or iThenticate). When quoting a formula from this site, say it should be confirmed with the university.",
+    "",
     ...(GUIDES.length
       ? [
           "## Guides",

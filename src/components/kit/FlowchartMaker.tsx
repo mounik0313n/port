@@ -1,4 +1,5 @@
 "use client";
+import { track } from "@/components/site/Analytics";
 import { useEffect, useRef, useState } from "react";
 import { Check, Copy, FileImage, FileCode2, Loader2 } from "lucide-react";
 import { useLocal } from "@/components/kit/useLocal";
@@ -71,6 +72,7 @@ let mermaidPromise: Promise<Mermaid> | null = null;
 const loadMermaid = () => (mermaidPromise ??= import("mermaid").then((m) => m.default));
 
 const download = (url: string, name: string) => {
+  track("flowchart:export");
   const a = document.createElement("a");
   a.href = url;
   a.download = name;

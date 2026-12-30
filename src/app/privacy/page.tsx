@@ -19,7 +19,7 @@ const UPDATED = longDate(PAGE_DATES.privacy);
 
 const body = `## The short version
 
-The Student Kit tools run in your browser. What you type into them (your résumé, grades, attendance, drafts, PDFs, diagrams, references) is processed on your device and saved only in your browser's local storage. I never receive it. There are no ads, no advertising cookies and no third-party trackers.
+The Student Kit tools run in your browser. What you type into them (your résumé, grades, attendance, drafts, PDFs, diagrams, references) is processed on your device and saved only in your browser's local storage. I never receive it. There are no ads, no cookies for tracking and no third-party trackers. The site keeps simple visit counts (below) without cookies or IP addresses.
 
 ## What stays on your device
 
@@ -32,6 +32,7 @@ The Student Kit tools run in your browser. What you type into them (your résum�
 - **Citation lookups.** When you click Fetch in the citation generator, the DOI you typed is sent to [Crossref](https://www.crossref.org/) to get the paper's details. Nothing else is sent.
 - **Contact form.** If you send a message, your name, email and message go to me by email through [Web3Forms](https://web3forms.com/).
 - **Share buttons.** WhatsApp and LinkedIn buttons open those services with the page link; they load nothing until you click.
+- **Visit counts.** When you open a page, the site records a count for that page, plus the referring website (only its domain, such as google.com), your country (worked out by the host from the connection, not stored as an address) and whether you're on a phone, tablet or computer. It also counts tool actions such as "résumé PDF downloaded" or "shared on WhatsApp", never their content. Nothing identifies you: no cookies, no IP addresses, no user IDs, and the counts are kept for about 13 months. They're stored with [Upstash](https://upstash.com/). Turn on "Do Not Track" in your browser and you won't be counted at all.
 - **Hosting.** The site is hosted on [Vercel](https://vercel.com/), which keeps standard server logs (such as IP address and pages requested) to run and protect the service.
 
 ## Accuracy

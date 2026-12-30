@@ -6,7 +6,7 @@ import Prose from "@/components/writing/Prose";
 import { PAGE_DATES, longDate } from "@/lib/pageDates";
 
 const title = "Disclaimer";
-const description = "What the free Student Kit tools and guides can and cannot promise: CGPA and attendance results are estimates, the similarity checker is not an official plagiarism check, and more.";
+const description = "What the free Student Kit tools can and cannot promise: CGPA and attendance results are estimates; the similarity checker is not an official plagiarism check.";
 
 export const metadata: Metadata = {
   title: { absolute: `Disclaimer · ${c.profile.name}` },

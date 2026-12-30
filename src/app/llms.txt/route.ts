@@ -63,6 +63,9 @@ export function GET() {
     ...(c.studentKit?.enabled !== false
       ? ["", "## Student Kit (free, no sign-up, runs in the browser)", link("Student Kit", `${base}/student-kit`, "all tools"), ...KIT_TOOLS.map((t) => link(t.name, `${base}/student-kit/${t.slug}`, t.short))]
       : []),
+    "",
+    "## Accuracy",
+    link("Disclaimer", `${base}/disclaimer`, "CGPA, attendance and similarity results are estimates; the university's own grade card and regulations are the final authority"),
     ...(GUIDES.length ? ["", "## Guides", ...GUIDES.map((g) => link(g.title, `${base}/guides/${g.slug}`, g.summary))] : []),
     ...(cases.length ? ["", "## Case studies", ...cases.map((x) => link(x.title, x.url, x.summary))] : []),
     ...(posts.length ? ["", "## Blog", ...posts.map((x) => link(x.title, x.url, x.summary))] : []),

@@ -2,6 +2,10 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Braces, Check, Download, ExternalLink, Eye, EyeOff, Loader2, LogOut, RefreshCw, RotateCcw, Save, Search, Upload, X, KeyRound } from "lucide-react";
 import Field, { pretty } from "@/components/admin/Field";
+import AnalyticsPanel from "@/components/admin/AnalyticsPanel";
+
+/** Not a content key: the sidebar entry for the analytics dashboard. */
+const ANALYTICS = "__analytics";
 
 type Json = string | number | boolean | null | Json[] | { [k: string]: Json };
 type Doc = Record<string, Json>;
@@ -20,6 +24,7 @@ const GROUPS: { title: string; keys: [string, string][] }[] = [
 ];
 
 const HELP: Record<string, string> = {
+  [ANALYTICS]: "Who visits the site and which Student Kit tools get used. Counts only: no cookies, no IP addresses.",
   profile: "Your name, role, rotating taglines, intro, portrait and CV file. Upload a new CV here to update every Download CV button.",
   announcement: "The pill shown above the banner. Turn it off with Enabled.",
   marquee: "The scrolling ticker under the banner. Add a logo to any item, or leave it empty for a dot.",
@@ -73,7 +78,7 @@ export default function AdminPage() {
   const [session, setSession] = useState<Session | null>(null);
   const [doc, setDoc] = useState<Doc | null>(null);
   const [saved, setSaved] = useState("");
-  const [active, setActive] = useState("profile");
+  const [active, setActive] = useState(ANALYTICS);
   const [raw, setRaw] = useState(false);
   const [rawText, setRawText] = useState("");
   const [status, setStatus] = useState<Status>({ kind: "idle" });
@@ -216,7 +221,7 @@ export default function AdminPage() {
   const github = session.publishing === "github";
   const canChange = !!session.canChangePassword;
   const btn = "inline-flex items-center gap-1.5 rounded-xl border border-black/10 bg-white px-3 py-2 text-sm transition hover:bg-black/[0.03] disabled:opacity-40";
-  const activeLabel = nav.flatMap((g) => g.keys).find(([k]) => k === active)?.[1] || pretty(active);
+  const activeLabel = active === ANALYTICS ? "Analytics" : nav.flatMap((g) => g.keys).find(([k]) => k === active)?.[1] || pretty(active);
 
   return (
     <Shell>
@@ -265,6 +270,15 @@ export default function AdminPage() {
                 <input value={filter} onChange={(e) => setFilter(e.target.value)} placeholder="Find a section" aria-label="Find a section" className="w-full bg-transparent text-sm outline-none" />
               </label>
               <nav className="flex gap-1 overflow-x-auto pb-1 lg:block lg:space-y-4 lg:pb-0">
+                {!filter && (
+                  <div className="flex gap-1 lg:block">
+                    <p className="hidden px-2 pb-1 text-[11px] font-semibold uppercase tracking-wider text-black/40 lg:block">Insights</p>
+                    <button onClick={() => setActive(ANALYTICS)} aria-current={active === ANALYTICS ? "page" : undefined}
+                      className={`block w-full shrink-0 whitespace-nowrap rounded-xl px-3 py-2 text-left text-sm transition ${active === ANALYTICS ? "bg-black text-white" : "hover:bg-black/5"}`}>
+                      Analytics
+                    </button>
+                  </div>
+                )}
                 {nav.map((g) => {
                   const keys = g.keys.filter(([k, l]) => k in doc && (l.toLowerCase().includes(filter.toLowerCase()) || k.toLowerCase().includes(filter.toLowerCase())));
                   if (!keys.length) return null;
@@ -283,11 +297,11 @@ export default function AdminPage() {
                 })}
               </nav>
             </aside>
-            <main className="mx-auto w-full min-w-0 max-w-4xl p-4 sm:p-8">
+            <main className={`mx-auto w-full min-w-0 p-4 sm:p-8 ${active === ANALYTICS ? "max-w-6xl" : "max-w-4xl"}`}>
               <h1 className="text-2xl font-semibold tracking-tight">{activeLabel}</h1>
               {HELP[active] && <p className="mt-1 text-sm text-black/55">{HELP[active]}</p>}
               <div className="mt-6">
-                {active in doc
+                {active === ANALYTICS ? <AnalyticsPanel /> : active in doc
                   ? <Field key={active} name={active} value={doc[active]} onChange={(v) => setDoc({ ...doc, [active]: v })} />
                   : <p className="text-sm text-black/50">This section is not in the content file.</p>}
               </div>

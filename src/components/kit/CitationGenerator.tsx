@@ -1,4 +1,5 @@
 "use client";
+import { track } from "@/components/site/Analytics";
 import { useMemo, useState } from "react";
 import { ArrowDown, ArrowUp, Check, Copy, Loader2, Pencil, Plus, Search, Trash2 } from "lucide-react";
 import { useLocal } from "@/components/kit/useLocal";
@@ -49,6 +50,7 @@ export default function CitationGenerator() {
   }, [s.list, s.style, numbered]);
 
   const fetchIt = async () => {
+    track("citation:doi");
     setDoiState({ busy: true, error: "" });
     try {
       const data = await fetchDoi(d.doi);

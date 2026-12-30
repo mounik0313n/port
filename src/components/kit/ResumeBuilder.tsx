@@ -1,4 +1,5 @@
 "use client";
+import { track } from "@/components/site/Analytics";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { ArrowDown, ArrowUp, ChevronDown, Download, Eye, FileJson, FileUp, Plus, RotateCcw, Sparkles, Trash2, X } from "lucide-react";
@@ -178,11 +179,13 @@ export default function ResumeBuilder() {
   const print = () => {
     const title = document.title;
     document.title = `${r.name.trim() || "Resume"} Resume`;
+    track("resume:pdf");
     window.print();
     document.title = title;
   };
 
   const exportJson = () => {
+    track("resume:json");
     const blob = new Blob([JSON.stringify(r, null, 2)], { type: "application/json" });
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);

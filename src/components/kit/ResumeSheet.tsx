@@ -129,7 +129,7 @@ function ClassicSheet({ r, id, print }: { r: ResumeData; id?: string; print: boo
   return (
     <Paper id={id} print={print} font={FONTS.latex} size="10pt">
       <div style={{ lineHeight: 1.25 }}>
-        {has(r.name) && <h1 className="text-center font-bold uppercase" style={{ fontSize: "22pt", lineHeight: 1.1 }}>{r.name}</h1>}
+        {has(r.name) && <p role="heading" aria-level={2} className="text-center font-bold uppercase" style={{ fontSize: "22pt", lineHeight: 1.1 }}>{r.name}</p>}
         {has(r.headline) && <p className="text-center" style={{ fontSize: "10.5pt", marginTop: "1pt" }}>{r.headline}</p>}
         {contact.length > 0 && <p className="text-center" style={{ marginTop: "2pt" }}>{join(contact)}</p>}
         {links.length > 0 && (
@@ -213,7 +213,7 @@ function ModernSheet({ r, id, print }: { r: ResumeData; id?: string; print: bool
   return (
     <Paper id={id} print={print} font={FONTS[r.font] ?? FONTS.sans} size="13px">
       <div className="leading-[1.4]">
-        {has(r.name) && <h1 className="text-[26px] font-bold leading-tight">{r.name}</h1>}
+        {has(r.name) && <p role="heading" aria-level={2} className="text-[26px] font-bold leading-tight">{r.name}</p>}
         {has(r.headline) && <p className="mt-0.5 text-[14px]">{r.headline}</p>}
         {contact && <p className="mt-1 text-[#333]">{contact}</p>}
         <div className="mt-3">{r.order.map((k) => sections[k] || null)}</div>
