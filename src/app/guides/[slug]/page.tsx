@@ -125,7 +125,10 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
         ))}
       </article>
 
-      <div className="mt-10"><ShareRow url={`${base}/guides/${g.slug}`} text={`${g.title}:`} /></div>
+      <p className="mt-10 text-sm leading-relaxed text-muted">
+        This guide is general advice from personal experience, not official guidance from any university, journal or employer. Your institution&apos;s and publisher&apos;s rules come first. <Link href="/disclaimer" className="underline underline-offset-4 hover:text-accent">Full disclaimer</Link>
+      </p>
+      <div className="mt-6"><ShareRow url={`${base}/guides/${g.slug}`} text={`${g.title}:`} /></div>
 
       {tools.length > 0 && (
         <section aria-labelledby="tools-title" className="mt-14">

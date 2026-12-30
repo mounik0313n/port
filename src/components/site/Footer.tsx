@@ -13,6 +13,7 @@ export default function Footer({ c }: { c: SiteContent }) {
           {c.studentKit?.enabled !== false && <Link href="/student-kit" className="hover:text-accent">Student Kit</Link>}
           <Link href="/guides" className="hover:text-accent">Guides</Link>
           <Link href="/privacy" className="hover:text-accent">Privacy</Link>
+          <Link href="/disclaimer" className="hover:text-accent">Disclaimer</Link>
           <Link href="/resume" className="hover:text-accent">Résumé</Link>
           <Link href="/faq" className="hover:text-accent">FAQ</Link>
           <a href={c.profile.github} target="_blank" rel="noopener noreferrer" className="hover:text-accent">GitHub</a>

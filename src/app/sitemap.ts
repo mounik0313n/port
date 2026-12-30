@@ -43,6 +43,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
         ]
       : []),
     { url: `${base}/privacy`, lastModified, changeFrequency: "yearly" as const, priority: 0.3 },
+    { url: `${base}/disclaimer`, lastModified, changeFrequency: "yearly" as const, priority: 0.3 },
     ...(content.faq.length ? [{ url: `${base}/faq`, lastModified, changeFrequency: "monthly" as const, priority: 0.6 }] : []),
     // llms.txt files stay out: they are for AI assistants (linked from robots.txt and the home page), not search results.
   ];

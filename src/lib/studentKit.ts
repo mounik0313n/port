@@ -26,6 +26,8 @@ export type KitTool = {
   category: string;
   steps: string[];
   faq: { q: string; a: string }[];
+  /** Shown under the tool: what it cannot promise. The full text is on /disclaimer. */
+  disclaimer: string;
 };
 
 export const KIT_TOOLS: KitTool[] = [
@@ -52,6 +54,7 @@ export const KIT_TOOLS: KitTool[] = [
       { q: "Where is my data stored?", a: "Only in your browser's local storage on this device. Nothing is uploaded. Use Export JSON to keep a backup or move it to another device." },
       { q: "How long should a fresher's résumé be?", a: "One page. Put education and projects first if you have little work experience, and keep each bullet to one or two lines." },
     ],
+    disclaimer: "You are responsible for everything on your résumé being true. A clean layout helps ATS software read it, but no résumé builder can guarantee a shortlist, an interview or a job.",
   },
   {
     slug: "ats-checker",
@@ -74,6 +77,7 @@ export const KIT_TOOLS: KitTool[] = [
       { q: "Should I aim for 100%?", a: "No. Aim to cover the must-have skills you really have. Stuffing keywords you can't back up hurts you in the interview." },
       { q: "Is my résumé uploaded?", a: "No. The comparison runs in your browser and nothing is stored on a server." },
     ],
+    disclaimer: "This is a keyword comparison, not a real applicant tracking system. Companies use different ATS software and settings, so a high match here does not guarantee your résumé passes theirs, and a low one does not mean it fails.",
   },
   {
     slug: "cgpa-calculator",
@@ -99,6 +103,7 @@ export const KIT_TOOLS: KitTool[] = [
       { q: "Is CGPA the average of SGPAs?", a: "Only if every semester has the same credits. Otherwise it is the credit-weighted average, which this calculator uses." },
       { q: "What SGPA do I need to reach my target CGPA?", a: "Needed SGPA = (target × total credits − current CGPA × credits done) ÷ credits remaining. If it is above 10, the target is out of reach; the planner tells you the best CGPA still possible." },
     ],
+    disclaimer: "Results are estimates. Grading, credit and CGPA-to-percentage rules differ by university, regulation year and even department, and they change. Use your official grade card or your exam cell's figure on any form, application or certificate.",
   },
   {
     slug: "attendance-calculator",
@@ -123,6 +128,7 @@ export const KIT_TOOLS: KitTool[] = [
       { q: "Is 75% attendance compulsory everywhere?", a: "No. 75% was the UGC 2003 norm and is still common, but since the UGC 2025 regulations each institution sets its own minimum: VTU asks 85% per course, Delhi University 66.67%, and many colleges count each subject separately. Your college's regulation decides." },
       { q: "What is attendance condonation?", a: "A one-time relaxation for a shortfall, usually for medical reasons and sometimes with a fee. For example, JNTUH can condone 65–75% through the College Academic Committee, and VTU's Vice-Chancellor can condone up to 10%. Below the condonation floor, you usually repeat the course or semester." },
     ],
+    disclaimer: "Results are estimates. Attendance rules (minimum percentage, per-subject or aggregate, condonation, medical leave) are set by your university and college and can change. Your college's own attendance record and rules are what count.",
   },
   {
     slug: "cover-letter",
@@ -144,6 +150,7 @@ export const KIT_TOOLS: KitTool[] = [
       { q: "How long should a cover letter be?", a: "Under 250 words, in three or four short paragraphs. Recruiters skim, so lead with your strongest proof." },
       { q: "Do I need a cover letter for an internship?", a: "Often it is optional, but a short, specific one helps when many applicants have similar résumés." },
     ],
+    disclaimer: "The template is a starting point. Edit it so every line is true and written in your own words, and check the company's name and role before you send it.",
   },
   {
     slug: "study-timer",
@@ -164,6 +171,7 @@ export const KIT_TOOLS: KitTool[] = [
       { q: "What is the Pomodoro technique?", a: "A time-management method: work in focused blocks (usually 25 minutes) separated by short breaks, with a longer break after every four blocks." },
       { q: "Does the timer keep running in another tab?", a: "Yes. It tracks the real end time, so it stays accurate even if the browser slows background tabs, and the tab title shows the time left." },
     ],
+    disclaimer: "A study aid only. Take breaks, sleep and look after your health; no timer replaces that.",
   },
   {
     slug: "roadmap-maker",
@@ -187,6 +195,7 @@ export const KIT_TOOLS: KitTool[] = [
       { q: "Are these roadmaps official?", a: "No. They are practical plans based on what entry-level job descriptions commonly ask for. Check a few real job posts for your target role and adjust the weeks." },
       { q: "Why does every week have something to build?", a: "Recruiters shortlist on proof. A small project or write-up each week turns learning into portfolio items you can put on your résumé." },
     ],
+    disclaimer: "Roadmaps and hour estimates are general guidance from one engineer's experience, not a guarantee of a job, an internship or a salary. Adjust them to your syllabus, your goals and the jobs you are applying for.",
   },
   {
     slug: "pdf-merger",
@@ -207,6 +216,7 @@ export const KIT_TOOLS: KitTool[] = [
       { q: "Are my PDFs uploaded?", a: "No. The merge runs in your browser with JavaScript; the files never leave your device. You can even disconnect from the internet after the page loads." },
       { q: "Why won't a PDF open?", a: "Password-protected or damaged PDFs can't be merged. Remove the password in a PDF reader you trust (if you are allowed to) and try again." },
     ],
+    disclaimer: "Files are processed on your device. Keep your original files, check the merged PDF before you submit it, and make sure you have the right to combine the documents you use.",
   },
   {
     slug: "flowchart-maker",
@@ -228,6 +238,7 @@ export const KIT_TOOLS: KitTool[] = [
       { q: "Do I need to learn a language?", a: "Only a few patterns: A --> B draws an arrow, A{Question?} draws a decision, and -->|yes| labels an arrow. The templates show each one." },
       { q: "Can I use the diagrams in my project report?", a: "Yes. They are yours. Export PNG for Word or Google Docs, or SVG if your report or paper needs vector images." },
     ],
+    disclaimer: "Check every diagram against your own logic before you submit it. The tool draws what you write; it does not check that your algorithm or process is correct.",
   },
   {
     slug: "similarity-checker",
@@ -250,6 +261,7 @@ export const KIT_TOOLS: KitTool[] = [
       { q: "What similarity percentage is acceptable?", a: "It depends on your institution and journal. Many Indian universities follow the UGC 2018 plagiarism regulations, where up to 10% similarity carries no penalty; journals often expect under 15–20% excluding references. Quoted and cited text is not plagiarism, but it still counts in raw scores." },
       { q: "Is my text uploaded?", a: "No. The comparison runs in your browser." },
     ],
+    disclaimer: "This only compares the texts you paste into it with each other. It is not Turnitin, iThenticate or any official plagiarism check, it does not search the internet or journals, and its score is not accepted by universities or publishers. Use it to find passages to rewrite and cite, never as proof of originality.",
   },
   {
     slug: "citation-generator",
@@ -270,6 +282,7 @@ export const KIT_TOOLS: KitTool[] = [
       { q: "Which citation style should I use?", a: "Use the one your department, guide or journal names. Engineering and computer science reports in India usually use IEEE; management and social sciences often use APA." },
       { q: "Where does the DOI lookup come from?", a: "From Crossref, the public registry that issues most DOIs. Only the DOI you type is sent to Crossref; always check the result against the paper." },
     ],
+    disclaimer: "Always check generated references against the official style guide (IEEE, APA, Harvard and so on) and your institution's or publisher's rules. DOI lookups depend on Crossref's records, which can be incomplete or wrong.",
   },
 ];
 

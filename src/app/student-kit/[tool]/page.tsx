@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowUpRight, Lock } from "lucide-react";
+import { AlertTriangle, ArrowUpRight, Lock } from "lucide-react";
 import { content as c } from "@/lib/content";
 import { KIT_TOOLS, findTool } from "@/lib/studentKit";
 import { ldScript, toolJsonLd } from "@/lib/kitSchema";
@@ -79,6 +79,11 @@ export default async function ToolPage({ params }: { params: Promise<{ tool: str
       </div>
 
       <div className="mt-8">{TOOLS[t.slug]?.()}</div>
+
+      <p role="note" className="mt-6 flex gap-2.5 rounded-xl border border-[var(--line)] p-3 text-sm leading-relaxed text-ink/80 print:hidden">
+        <AlertTriangle className="mt-0.5 size-4 shrink-0 text-accent" aria-hidden />
+        <span><strong className="font-semibold text-ink">Disclaimer:</strong> {t.disclaimer} <Link href="/disclaimer" className="underline underline-offset-4 hover:text-accent">Full disclaimer</Link></span>
+      </p>
 
       <div className="mt-8"><ShareRow url={`${siteUrl(c)}/student-kit/${t.slug}`} text={`Free ${t.name} for students (no sign-up):`} /></div>
 

@@ -35,7 +35,7 @@ The Student Kit tools run in your browser. What you type into them (your r√©sum√
 
 ## Accuracy
 
-The calculators follow published rules where they say so, but universities change regulations. Your grade card, academic regulations or exam cell is always the final authority. The similarity checker only compares the texts you paste; it is not an official plagiarism check.
+The calculators follow published rules where they say so, but universities change regulations. Your grade card, academic regulations or exam cell is always the final authority. The similarity checker only compares the texts you paste; it is not an official plagiarism check. See the [full disclaimer](/disclaimer).
 
 ## Contact
 
